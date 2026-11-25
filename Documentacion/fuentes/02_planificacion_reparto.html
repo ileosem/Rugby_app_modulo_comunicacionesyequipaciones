@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Planificación y reparto de trabajo – G4</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- ======================= PORTADA ======================= -->
+<div class="cover">
+  <div class="band">
+    <div class="sub">València Rugby Club · Grupo 4 (G4)</div>
+    <h1>Planificación, pasos a seguir y reparto del trabajo</h1>
+    <div style="font-size:15pt;">Comunicaciones y Equipaciones · del 25 de noviembre al 22 de diciembre de 2026</div>
+  </div>
+  <table class="meta">
+    <tr><td><b>Fecha:</b></td><td>25 de noviembre de 2026</td></tr>
+    <tr><td><b>Integrantes (5):</b></td><td><b>Irene</b> (Scrum Master), <b>Carlota</b>, <b>Juan Carlos</b>, <b>Giorgia</b> y <b>Nicolás</b></td></tr>
+    <tr><td><b>Arquitectura:</b></td><td>Base de datos propia + API REST propia por módulo + paquetes <b>NuGet</b> para compartir contratos y clientes entre módulos</td></tr>
+    <tr><td><b>Entrega 15 de diciembre:</b></td><td>Las 3 capas de G4 (BD, API REST, Interfaz) <b>+ Documento Word de DCU completado</b></td></tr>
+    <tr><td><b>Entrega 22 de diciembre:</b></td><td>Los cuatro módulos integrados y probados</td></tr>
+  </table>
+</div>
+
+<h2>Índice</h2>
+<ol>
+  <li>Punto de partida y arquitectura (API REST + BD propia + NuGet)</li>
+  <li>Hitos y calendario global</li>
+  <li>Qué cambia para G4 por los acuerdos de los Scrum Masters</li>
+  <li>Alcance que entregamos el 15 de diciembre (app + documento DCU)</li>
+  <li>Plan por sprints (resumen)</li>
+  <li>Reparto equitativo entre Irene, Carlota, Juan Carlos, Giorgia y Nicolás</li>
+  <li>Reparto del documento Word de DCU (para el 15 de diciembre)</li>
+  <li>Diagrama temporal (Gantt)</li>
+  <li>Ceremonias Scrum y forma de trabajar</li>
+  <li>Definición de Hecho (DoD) y plan B si falta tiempo</li>
+  <li>Ficha de entrega del 15 de diciembre (para rellenar)</li>
+</ol>
+
+<!-- ======================= 1 ======================= -->
+<h2>1. Punto de partida y arquitectura</h2>
+<div class="kpis">
+  <div class="kpi"><b>100 %</b><span>Análisis y diseño hechos</span></div>
+  <div class="kpi"><b>0 / 69</b><span>Tareas de código hechas</span></div>
+  <div class="kpi"><b>5</b><span>Personas (45–47 h c/u)</span></div>
+  <div class="kpi"><b>15 dic</b><span>Entrega 3 capas + Doc DCU</span></div>
+</div>
+<p>Todo el análisis y el diseño de G4 está terminado (ver <code>01_Informe_Estado_Proyecto_G4.pdf</code>). Falta <b>toda la implementación</b> (no existen <code>backend/</code> ni <code>frontend/</code>) y completar la memoria de la asignatura <b>Diseño Centrado en el Usuario (DCU)</b>.</p>
+
+<h3>Cómo funciona nuestra arquitectura (BD + API REST + NuGet)</h3>
+<ul>
+  <li><b>Base de datos propia de G4:</b> G4 tiene su propia base de datos con sus 6 tablas (<code>Noticia</code>, <code>Aviso</code>, <code>SolicitudContacto</code>, <code>Equipacion</code>, <code>HistorialEquipacion</code>, <code>IncidenciaMaterial</code>) + tabla de idempotencia. Ningún otro grupo accede directamente a nuestra BD, ni nosotros a la suya.</li>
+  <li><b>API REST propia de G4:</b> la base de datos de G4 solo se expone a través de nuestro propio API REST en .NET 10 (Minimal APIs, rutas <code>/api/v1/…</code>). Cada grupo (G1, G2, G3, G4) tiene su propio API REST independiente.</li>
+  <li><b>Paquetes NuGet para compartir código entre módulos:</b> en lugar de copiar y pegar clases o depender directamente de los proyectos de otros grupos, se crean paquetes NuGet (<code>.nupkg</code>) con los <b>contratos compartidos</b> (DTOs, modelos de eventos, interfaces/clientes HTTP tipados, validadores de token). Por ejemplo:
+    <ul>
+      <li><b>G1 publica NuGet de Identidad:</b> DTOs de usuario/rol/vínculo y cliente o middleware para validar tokens Bearer.</li>
+      <li><b>G4 publica NuGet de Eventos y Contratos G4:</b> esquemas de <code>evento.cambiado</code> (para G2) y <code>cuota.vence</code> (para G3), más los DTOs públicos de G4 si otro módulo los necesita.</li>
+      <li><b>G2 publica NuGet de Ámbitos (si se aprueba):</b> contrato para consultar si un entrenador tiene ámbito sobre un equipo.</li>
+    </ul>
+  </li>
+</ul>
+<div class="box info">En la <b>Guía paso a paso</b> (<code>03_Guia_Tareas_Paso_a_Paso_G4.pdf</code>) tenéis explicado cómo crear, empaquetar e instalar un paquete NuGet desde cero.</div>
+
+<!-- ======================= 2 ======================= -->
+<h2>2. Hitos y calendario global</h2>
+<table>
+  <tr><th>Fecha</th><th>Día</th><th>Hito</th><th>Qué entrega o cierra G4</th></tr>
+  <tr><td>25 nov</td><td>Mié</td><td>Arranque</td><td>Crear repo Git, repartir tareas, empezar Sprint 0</td></tr>
+  <tr><td><b>27 nov</b></td><td>Vie</td><td>Cierre urgente de choques 1, 3 y 7</td><td>Roles de G1, audiencia de tokens, formato <code>problem+json</code> y rutas <code>/api/v1/</code></td></tr>
+  <tr><td><b>30 nov</b></td><td>Lun</td><td><b>Contratos congelados y mocks publicados</b></td><td>OpenAPI de G4 + mock + <b>paquete NuGet de contratos de eventos v1.0</b></td></tr>
+  <tr><td>1–4 dic</td><td>Mar–Vie</td><td>Base de datos (máx. 4 días)</td><td>Las 6 entidades de G4 + EF Core + migraciones</td></tr>
+  <tr><td>8 dic</td><td>Mar</td><td><b>Festivo nacional</b></td><td>Semana de 4 días hábiles</td></tr>
+  <tr><td><b>9 dic</b></td><td>Mié</td><td>Identidad real de G1 disponible</td><td>Probar el API de G4 con tokens reales de G1</td></tr>
+  <tr><td>14 dic</td><td>Lun</td><td>Inicio de integración real</td><td>Conectar servicios reales donde existan</td></tr>
+  <tr><td><b>15 dic</b></td><td>Mar</td><td><b>ENTREGA PRINCIPAL DE G4</b></td><td>BD + API REST + Interfaz PWA/Web + <b>Documento Word DCU completo</b> + Ficha de entrega</td></tr>
+  <tr><td>14–18 dic</td><td>Lun–Vie</td><td>Integración entre grupos</td><td>Pruebas reales G1↔G4 y eventos G2/G3→G4</td></tr>
+  <tr><td>18–21 dic</td><td>Vie–Lun</td><td>Pruebas y corrección</td><td>Regresión, accesibilidad, evidencias del quickstart</td></tr>
+  <tr><td><b>22 dic</b></td><td>Mar</td><td><b>ENTREGA FINAL</b></td><td>Los 4 módulos integrados</td></tr>
+</table>
+
+<!-- ======================= 3 ======================= -->
+<h2 class="pb">3. Qué cambia para G4 por los acuerdos de los Scrum Masters</h2>
+<p>En la reunión de Scrum Masters del 24/11 se detectaron 11 choques entre las especificaciones. Los que afectan a G4:</p>
+<table>
+  <tr><th>#</th><th>Choque</th><th>Acuerdo / propuesta</th><th>Qué hace G4</th></tr>
+  <tr><td>1</td><td>Nombres de roles</td><td>Todos adoptan los de G1: <code>club_admin</code>, <code>coach</code>, <code>player</code>, <code>tutor</code>, <code>kit_staff</code></td><td><b>Irene</b> actualiza spec y políticas (N01)</td></tr>
+  <tr><td>2</td><td>Ámbitos (equipo/categoría)</td><td>G2 publica si un usuario tiene ámbito y G4 lo consume</td><td><b>Irene</b> cierra el contrato con G2; <b>Juan Carlos / Giorgia</b> lo consumen (N02)</td></tr>
+  <tr><td>3</td><td>Audiencia de los tokens</td><td>Una audiencia por API, mismo emisor y claves</td><td><b>Carlota / Irene</b> configuran la audiencia de G4 (N03)</td></tr>
+  <tr><td>4</td><td>Contactos de socios</td><td>G3 guarda correo/teléfono y los sirve a G4</td><td>No hace falta para el 15 dic (avisos van en la app)</td></tr>
+  <tr><td>5</td><td>Colectivos de socios</td><td>Vale la regla de G4 (emisor pasa lista de <code>userId</code>)</td><td>Sin cambios</td></tr>
+  <tr><td>6</td><td>Vínculo tutor–menor</td><td>G1 publica endpoint de vínculos por <code>userId</code></td><td><b>Irene / Juan Carlos</b> lo usan en el cliente de G1</td></tr>
+  <tr><td>7</td><td>Errores y rutas</td><td><code>application/problem+json</code> y <code>/api/v1/&lt;módulo&gt;</code></td><td><b>Carlota</b> actualiza el contrato REST y el middleware (N04, T005)</td></tr>
+  <tr><td>8</td><td>Avisos Conselleria</td><td>G4 hace solo creación manual hasta que G1 lo acepte</td><td>Para el 15 dic, solo avisos manuales</td></tr>
+  <tr><td>9</td><td><code>cuota.vence</code></td><td>G3 confirma esta semana; G4 usa eventos simulados</td><td><b>Juan Carlos</b> incluye el DTO en el NuGet de eventos y usa emisor simulado</td></tr>
+  <tr><td>10</td><td><code>evento.cambiado</code></td><td>G2 lo emite con <code>eventId</code> y destinatarios; si no, manual</td><td>Igual que fila 9</td></tr>
+  <tr><td>—</td><td>Constitución vigente</td><td>Confirmar v1.4.0</td><td><b>Irene</b> pide confirmación en el Scrum of Scrums del 27 nov (N05)</td></tr>
+</table>
+
+<!-- ======================= 4 ======================= -->
+<h2>4. Alcance que entregamos el 15 de diciembre</h2>
+<ol>
+  <li><b>Base de datos propia de G4</b> (EF Core + migraciones + datos ficticios de prueba).</li>
+  <li><b>API REST propia de G4</b> (12 endpoints bajo <code>/api/v1/</code>, Swagger/OpenAPI, errores <code>problem+json</code>, seguridad Bearer).</li>
+  <li><b>Paquetes NuGet de G4</b> publicados (contratos de eventos v1.0 + DTOs públicos para otros grupos).</li>
+  <li><b>Interfaz React + TypeScript (PWA móvil + vistas de gestión PC)</b> usando el sistema de diseño común y sus 4 temas.</li>
+  <li><b>Pruebas automatizadas</b> (xUnit de contrato e integración + Playwright E2E y accesibilidad).</li>
+  <li><b>Documento Word de la asignatura DCU</b> («Prototipo del Club de Rugby – Módulo de Comunicaciones y Equipaciones») completo con capturas reales, evaluación heurística, pruebas con usuarios y accesibilidad.</li>
+</ol>
+
+<!-- ======================= 5 ======================= -->
+<h2>5. Plan por sprints (resumen)</h2>
+<table>
+  <tr><th>Sprint</th><th>Fechas</th><th>Objetivo principal</th></tr>
+  <tr><td><b>Sprint 0</b><br>Contratos, repo y NuGet</td><td>25 nov – 30 nov</td><td>Repo Git creado; choques cerrados (27 y 30 nov); esqueletos .NET y React creados; OpenAPI + mock + <b>primer paquete NuGet de contratos</b> publicados.</td></tr>
+  <tr><td><b>Sprint 1</b><br>BD, seguridad y pruebas</td><td>1 dic – 6 dic</td><td><b>BD completa (1–4 dic)</b>; autenticación Bearer + roles G1; middleware <code>problem+json</code>; tests xUnit escritos antes que los endpoints; base visual del frontend + primeras pantallas.</td></tr>
+  <tr><td><b>Sprint 2</b><br>API, pantallas y Doc DCU</td><td>7 dic – 15 dic<br><i>(8 dic festivo)</i></td><td>Los 12 endpoints terminados; todas las pantallas terminadas; pruebas con mocks y con G1 real (desde 9 dic); pruebas de usuario/accesibilidad; <b>Documento Word DCU terminado el 15 dic</b>.</td></tr>
+  <tr><td><b>Sprint 3</b><br>Integración y entrega final</td><td>14 dic – 22 dic</td><td>Integración real con G1, G2 y G3; corregir fallos; pruebas finales (deriva de contrato, regresión, rendimiento); entrega final el 22 dic.</td></tr>
+</table>
+
+<!-- ======================= 6 ======================= -->
+<h2 class="pb">6. Reparto equitativo entre los 5 integrantes</h2>
+<p>Cada persona tiene entre <b>45 y 47 horas</b> estimadas hasta el 15 de diciembre (unas 15–16 h/semana), incluyendo tanto el desarrollo técnico como su parte del documento DCU. <b>Irene</b> hace menos código porque lleva la coordinación de Scrum Master, las reuniones entre grupos y la resolución de bloqueos.</p>
+
+<table>
+  <tr><th>Integrante</th><th>Rol y área principal</th><th>Lo que construye en código</th><th>Su parte del Doc DCU</th><th>Horas</th></tr>
+  <tr class="p1"><td><b>Irene</b><br><i>(Scrum Master)</i></td><td>Coordinación, seguridad, NuGet de G1 y calidad</td><td>Repo Git, cliente y mock de G1 (identidad/vínculos), políticas de autorización en servidor, pruebas de seguridad y regresión, ejecución de quickstart</td><td>Portada, Índice, Sec. 1, Sec. 2, Sec. 3, Sec. 4, Sec. 6 y Sec. 12–13</td><td><b>46 h</b></td></tr>
+  <tr class="p2"><td><b>Carlota</b></td><td>Backend base, NuGet de G4, Noticias, Contacto y Admin</td><td>Solución .NET 10, BD + EF Core + migraciones, <code>problem+json</code>, Swagger, paquete NuGet de contratos G4, API de Noticias (US1), Contacto (US1) y Admin (US5)</td><td>Sec. 7.4 (Noticias), apoyo en Sec. 6.3 y capturas de Swagger/Admin</td><td><b>46 h</b></td></tr>
+  <tr class="p3"><td><b>Juan Carlos</b></td><td>Avisos y Eventos (Backend + Frontend)</td><td>Entidad <code>Aviso</code> + idempotencia, NuGet de eventos (<code>evento.cambiado</code>, <code>cuota.vence</code>), adaptador de eventos, API de avisos, pantalla Centro de Avisos y pop-up urgente (US2)</td><td>Sec. 7 (Comunicaciones completa: 7.1 a 7.5 + ejemplo cambio de horario)</td><td><b>45 h</b></td></tr>
+  <tr class="p4"><td><b>Giorgia</b></td><td>Equipaciones e Incidencias (Backend + Frontend)</td><td>Entidades <code>Equipacion</code>, <code>HistorialEquipacion</code>, <code>IncidenciaMaterial</code>, ciclo de lavado/devolución, API de equipaciones e incidencias, pantallas de Equipación, «Pasar nota» y revisión (US3 y US4)</td><td>Sec. 8 (Equipaciones completa: 8.1 a 8.4 + ejemplo lavado tras partido)</td><td><b>47 h</b></td></tr>
+  <tr class="p5"><td><b>Nicolás</b></td><td>Frontend base, Sistema de diseño, Vistas públicas/Admin y Accesibilidad</td><td>Proyecto React/TS + Playwright, sistema de diseño común (4 temas), cliente API, pantallas de Noticias, formulario «Quiero unirme», Admin (noticias y cola de contactos), bloque de inicio para G1, pruebas E2E y WCAG</td><td>Sec. 5 (Diseño visual), Sec. 9 (Usabilidad), Sec. 10 (Accesibilidad), Sec. 11 (Evaluación + pruebas usuarios) y Anexos A y B</td><td><b>46 h</b></td></tr>
+</table>
+
+<h4>Parejas de revisión (para que nadie trabaje solo y todos sepan cómo va lo de los demás)</h4>
+<ul>
+  <li><b>Carlota ↔ Juan Carlos</b> se revisan sus Pull Requests de backend/eventos.</li>
+  <li><b>Giorgia ↔ Nicolás</b> se revisan sus Pull Requests de frontend y pantallas.</li>
+  <li><b>Irene</b> revisa siempre todo lo que toque permisos, tokens o contratos con otros grupos.</li>
+</ul>
+
+<!-- ======================= 7 ======================= -->
+<h2 class="pb">7. Reparto del documento Word de DCU (para el 15 de diciembre)</h2>
+<p>El documento Word tiene 13 secciones + 2 anexos. Así queda repartido para que se vaya rellenando en paralelo desde el 1 de diciembre y no quede todo para el último día:</p>
+<table>
+  <tr><th>Sección del Word DCU</th><th>Qué hay que escribir</th><th>Responsable</th><th>Cuándo</th></tr>
+  <tr><td>Portada, Índice, 1. Introducción</td><td>Problema del club, objetivo de la app, reparto G1–G4</td><td><b>Irene</b></td><td>1–4 dic</td></tr>
+  <tr><td>2. Usuarios de la aplicación</td><td>Los 5 perfiles (jugador adulto, menor/tutor, socio, entrenador, gestores)</td><td><b>Irene</b></td><td>1–4 dic</td></tr>
+  <tr><td>3. Cómo hemos construido el prototipo</td><td>Evolución, alta fidelidad interactivo, herramientas (React/TS/.NET/NuGet), unión de grupos, limitaciones</td><td><b>Irene</b> + <b>Nicolás</b></td><td>7–11 dic</td></tr>
+  <tr><td>4. Estructura y navegación</td><td>App móvil/PWA, barra inferior, qué ve cada perfil, web de gestión, barra demo de perfiles</td><td><b>Irene</b> + <b>Nicolás</b></td><td>7–11 dic</td></tr>
+  <tr><td>5. Diseño visual común</td><td>Colores (verde <code>#0F5B47</code>, naranja <code>#F28C1B</code>), Inter, 4 temas, componentes, responsive</td><td><b>Nicolás</b></td><td>4–7 dic</td></tr>
+  <tr><td>6. Presentación del módulo G4</td><td>Necesidades, roles en G4, relación con G1/G2/G3</td><td><b>Irene</b> + <b>Carlota</b></td><td>4–7 dic</td></tr>
+  <tr><td>7. Comunicaciones (7.1 a 7.5)</td><td>Enviar notificación, destinatarios, estimación, canal app/WhatsApp, errores, historial, campana, pop-up, noticias (7.4 Carlota), ejemplo cambio horario</td><td><b>Juan Carlos</b> (7.4 <b>Carlota</b>)</td><td>9–13 dic</td></tr>
+  <tr><td>8. Equipaciones (8.1 a 8.4)</td><td>Listado, personales vs reutilizables, fases de lavado/devolución, filtros, vista jugador, panel inicio, ejemplo lavado tras partido</td><td><b>Giorgia</b></td><td>9–13 dic</td></tr>
+  <tr><td>9. Decisiones de diseño y usabilidad</td><td>Organización de pantallas, color de estados, botones, textos, validación de formularios, iconos, responsive, coherencia</td><td><b>Nicolás</b> (apoyo Giorgia/JC)</td><td>11–13 dic</td></tr>
+  <tr><td>10. Accesibilidad del módulo</td><td>Contraste, no depender del color, teclado/foco, lectores de pantalla, errores en formularios, área táctil, lenguaje claro, equipo adaptado/menores, nivel WCAG 2.1 AA</td><td><b>Nicolás</b></td><td>11–14 dic</td></tr>
+  <tr><td>11. Evaluación del módulo</td><td>Tareas probadas, heurísticas de Nielsen, pruebas con usuarios (mín. 3–5 personas), problemas encontrados, cambios realizados</td><td><b>Nicolás</b> + <b>Irene</b> (pruebas entre todos)</td><td>12–14 dic</td></tr>
+  <tr><td>12. Conclusiones y 13. Bibliografía</td><td>Valoración del prototipo y de G4, mejoras futuras, referencias (Constitución, WCAG, Nielsen…)</td><td><b>Irene</b></td><td>14 dic</td></tr>
+  <tr><td>Anexo A (Capturas) y Anexo B (Evaluación)</td><td>Capturas reales de cada pantalla (móvil + PC + 4 temas) y plantillas/resultados de las pruebas con usuarios</td><td><b>Todos</b> envían sus capturas; <b>Nicolás</b> maqueta</td><td>13–14 dic</td></tr>
+</table>
+<div class="box warn"><b>Regla para el Word:</b> el <b>14 de diciembre por la noche</b> tiene que estar todo pegado en el documento único para revisarlo y entregarlo el <b>15 de diciembre</b>. En la sección 7.1.3/7.1.4 («estimación de destinatarios» y «canal WhatsApp»), explicad claramente qué está implementado (envío en la app con lista explícita) y qué queda como diseño futuro/simulado en el prototipo (estimación automática o WhatsApp).</div>
+
+<!-- ======================= 8 ======================= -->
+<h2 class="pb">8. Diagrama temporal (Gantt)</h2>
+<p class="small">Verde = trabajo · Naranja = hito/entrega · Azul = integración · Rojo = pruebas/corrección · Gris = finde/festivo</p>
+<table class="gantt">
+  <tr><th>Persona</th><th>25-27 nov</th><th>28-29</th><th>30 nov</th><th>1-4 dic</th><th>5-6</th><th>7 dic</th><th>8</th><th>9-11 dic</th><th>12-13</th><th>14 dic</th><th>15 dic</th><th>16-18 dic</th><th>19-20</th><th>21 dic</th><th>22 dic</th></tr>
+  <tr><td>Hitos</td><td class="a">27: choques</td><td class="h"></td><td class="a">Mocks+NuGet</td><td>BD</td><td class="h"></td><td></td><td class="h">Festivo</td><td class="a">9: G1 real</td><td class="h"></td><td class="b">Integr.</td><td class="a">3 capas+DCU</td><td class="b">Integr.</td><td class="h"></td><td class="r">Pruebas</td><td class="a">Final</td></tr>
+  <tr><td><b>Irene</b> (SM)</td><td class="g">Repo, N01/05</td><td class="h"></td><td class="g">Mock G1</td><td class="g">Auth, DCU 1-2</td><td class="h">Tests</td><td class="g">DCU 3-4</td><td class="h"></td><td class="g">G1 real, DCU 6</td><td class="h">Eval.</td><td class="b">DCU 12-13</td><td class="a">Ficha+DCU</td><td class="r">Regresión</td><td class="h"></td><td class="r">Quickstart</td><td class="a"></td></tr>
+  <tr><td><b>Carlota</b></td><td class="g">Sln .NET</td><td class="h"></td><td class="g">OpenAPI+NuGet</td><td class="g">BD+EF+Err</td><td class="h">Tests US1</td><td class="g">API US1</td><td class="h"></td><td class="g">API US5, DCU7.4</td><td class="h">Capt.</td><td class="b">Ajustes</td><td class="a">OK</td><td class="b">Integr.</td><td class="h"></td><td class="r">Fix</td><td class="a"></td></tr>
+  <tr><td><b>Juan Carlos</b></td><td class="g">Eventos T007</td><td class="h"></td><td class="g">NuGet Evt</td><td class="g">BD Aviso</td><td class="h">Tests US2</td><td class="g">API Avisos</td><td class="h"></td><td class="g">UI Avisos, DCU7</td><td class="h">Capt.</td><td class="b">Eventos</td><td class="a">OK</td><td class="b">Integr.</td><td class="h"></td><td class="r">Fix</td><td class="a"></td></tr>
+  <tr><td><b>Giorgia</b></td><td class="g">Apoyo .NET</td><td class="h"></td><td class="g">Revisión</td><td class="g">BD Equip/Inc</td><td class="h">Tests 3-4</td><td class="g">API Equip</td><td class="h"></td><td class="g">API Inc+UI, DCU8</td><td class="h">Capt.</td><td class="b">UI Inc</td><td class="a">OK</td><td class="b">Integr.</td><td class="h"></td><td class="r">Fix</td><td class="a"></td></tr>
+  <tr><td><b>Nicolás</b></td><td class="g">React+Playw</td><td class="h"></td><td class="g">Diseño</td><td class="g">API+Temas</td><td class="h">DCU 5</td><td class="g">UI Pública</td><td class="h"></td><td class="g">UI Admin, DCU9</td><td class="h">DCU10-11</td><td class="b">Anexos</td><td class="a">OK</td><td class="b">Rutas G1</td><td class="h"></td><td class="r">WCAG</td><td class="a"></td></tr>
+</table>
+
+<!-- ======================= 9 ======================= -->
+<h2>9. Ceremonias Scrum y forma de trabajar</h2>
+<table>
+  <tr><th>Ceremonia</th><th>Cuándo</th><th>Duración</th></tr>
+  <tr><td>Sprint Planning</td><td>25 nov (S0), 1 dic (S1), 7 dic (S2), 14 dic (S3)</td><td>45 min</td></tr>
+  <tr><td>Daily</td><td>Todos los días laborables (presencial o WhatsApp/Discord): qué hice, qué haré, bloqueos</td><td>10–15 min</td></tr>
+  <tr><td>Scrum of Scrums</td><td>Lunes y jueves (y 27 y 30 nov sin falta) — asiste <b>Irene</b></td><td>30 min</td></tr>
+  <tr><td>Sprint Review + Retro</td><td>30 nov, 6 dic, 15 dic, 22 dic</td><td>45 min</td></tr>
+</table>
+<ul>
+  <li>Una rama por tarea (ej. <code>feat/T025-noticias</code>), Pull Request con revisión de la pareja antes de hacer merge a <code>main</code>.</li>
+  <li>Nunca contraseñas, tokens ni datos personales reales en Git.</li>
+</ul>
+
+<!-- ======================= 10 ======================= -->
+<h2>10. Definición de Hecho (DoD) y plan B si falta tiempo</h2>
+<p><b>DoD:</b> compila sin errores, pasan las pruebas (incluidas de acceso denegado), cumple el contrato REST/NuGet, muestra estados de carga/vacío/error/éxito en español, usa el sistema de diseño común (4 temas), sin secretos ni datos reales, revisada por un compañero.</p>
+<p><b>Plan B (MoSCoW) si la semana del 7 dic (4 días + exámenes) va justa:</b></p>
+<ul>
+  <li><b>Imprescindible el 15 dic:</b> BD + API + UI de US1, US2 (avisos manuales + eventos simulados), US3, US4, seguridad en servidor, Documento Word DCU completo.</li>
+  <li><b>Si hay que recortar algo para el Sprint 3 (15–22 dic):</b> dejar las mediciones formales SC-003/SC-007 y pulido secundario para el 16–21 dic; usar eventos simulados si G2/G3 no tienen transporte listo.</li>
+</ul>
+
+<!-- ======================= 11 ======================= -->
+<h2 class="pb">11. Ficha de entrega del 15 de diciembre (para rellenar)</h2>
+<table>
+  <tr><th>Elemento</th><th>Previsto</th><th>Estado real (rellenar el 15 dic)</th></tr>
+  <tr><td>Base de datos</td><td>Noticia, Aviso, SolicitudContacto, Equipacion, HistorialEquipacion, IncidenciaMaterial + idempotencia</td><td><span class="fill"></span></td></tr>
+  <tr><td>API REST</td><td>12 endpoints <code>/api/v1/…</code> con Swagger y errores <code>problem+json</code></td><td><span class="fill"></span></td></tr>
+  <tr><td>Paquetes NuGet</td><td>Contratos de eventos v1.0 + DTOs G4 publicados; NuGet de G1 consumido</td><td><span class="fill"></span></td></tr>
+  <tr><td>Interfaz</td><td>Noticias, «Quiero unirme», avisos, equipación, incidencias, admin, bloque inicio</td><td><span class="fill"></span></td></tr>
+  <tr><td>Documento DCU</td><td>Word completo (Partes I y II + Evaluación + Anexos A y B)</td><td><span class="fill"></span></td></tr>
+  <tr><td>Probado con mocks / real</td><td>100 % con mocks · G1 real desde el 9 dic (si está disponible)</td><td><span class="fill"></span></td></tr>
+</table>
+
+<h4>Checklist rápido antes de entregar el 15 de diciembre</h4>
+<table>
+  <tr><th>#</th><th>Comprobación</th><th>Responsable</th><th>OK</th></tr>
+  <tr><td>1</td><td>BD creada con migraciones y datos ficticios cargados</td><td>Carlota</td><td>☐</td></tr>
+  <tr><td>2</td><td>Swagger abre con los 12 endpoints en <code>/api/v1/…</code></td><td>Carlota</td><td>☐</td></tr>
+  <tr><td>3</td><td>Paquetes NuGet publicados y consumidos sin errores de versión</td><td>Irene / Carlota / JC</td><td>☐</td></tr>
+  <tr><td>4</td><td>Noticias filtrables y formulario «Quiero unirme» guardando en BD</td><td>Carlota / Nicolás</td><td>☐</td></tr>
+  <tr><td>5</td><td>Avisos segmentados + eventos simulados sin duplicados</td><td>Juan Carlos</td><td>☐</td></tr>
+  <tr><td>6</td><td>Equipaciones reutilizables con historial e incidencias sin mutar prenda</td><td>Giorgia</td><td>☐</td></tr>
+  <tr><td>7</td><td>Permisos validados en servidor (401/403 correctos)</td><td>Irene</td><td>☐</td></tr>
+  <tr><td>8</td><td>4 temas visuales + móvil + accesibilidad comprobados</td><td>Nicolás</td><td>☐</td></tr>
+  <tr><td>9</td><td>Documento Word DCU completo con capturas y pruebas de usuario</td><td>Todos (maqueta Nicolás)</td><td>☐</td></tr>
+</table>
+</body>
+</html>

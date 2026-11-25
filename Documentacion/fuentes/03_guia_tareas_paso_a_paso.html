@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de tareas paso a paso – G4</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="cover">
+  <div class="band">
+    <div class="sub">València Rugby Club · Grupo 4 (G4)</div>
+    <h1>Guía de tareas paso a paso</h1>
+    <div style="font-size:15pt;">Explicado sencillo, en orden de ejecución, qué va en paralelo y qué espera a qué</div>
+  </div>
+  <table class="meta">
+    <tr><td><b>Equipo:</b></td><td>Irene (SM), Carlota, Juan Carlos, Giorgia y Nicolás</td></tr>
+    <tr><td><b>Cómo leer este documento:</b></td><td><b>1º)</b> Mira el apartado 1 para entender de un vistazo el orden y qué puedes hacer ya.<br><b>2º)</b> Busca tu nombre y sigue tus pasos uno a uno en orden.</td></tr>
+  </table>
+</div>
+
+<h2>Índice</h2>
+<ol>
+  <li><b>De un vistazo:</b> orden de ejecución, qué va en paralelo y qué está bloqueado</li>
+  <li><b>¿Qué me toca hacer a mí?</b> (resumen rápido por persona)</li>
+  <li>Diccionario rápido (para entender las palabras técnicas en 1 minuto)</li>
+  <li><b>Paso 0 (Hoy, 25–26 nov):</b> Preparar la carpeta compartida (Git)</li>
+  <li><b>Sprint 0 (25–30 nov):</b> Crear las cajas vacías y los acuerdos</li>
+  <li><b>Sprint 1 (1–6 dic):</b> Base de datos, permisos y pruebas</li>
+  <li><b>Sprint 2 (7–15 dic):</b> Programar las pantallas, la API y el Word de DCU</li>
+  <li><b>Sprint 3 (14–22 dic):</b> Conectar con los otros grupos y entrega final</li>
+  <li>Guía fácil para rellenar el Word de DCU (para el 15 de diciembre)</li>
+</ol>
+
+<!-- ======================= 1 ======================= -->
+<h2>1. De un vistazo: orden de ejecución y dependencias</h2>
+<p>Esta es la regla más importante para no pisarnos ni quedarnos parados:</p>
+
+<pre style="font-size:9pt; line-height:1.5;">
+[HOY 25-26 nov]  Irene crea el repositorio Git y sube todo
+        │
+        ▼
+[SPRINT 0: 25-30 nov]  ⚡ TODO ESTO SE HACE EN PARALELO A LA VEZ:
+   ├── Irene:      cierra acuerdos con G1/G2/G3 + hace el usuario falso de pruebas (mock G1)
+   ├── Carlota:    crea el esqueleto del servidor (Backend .NET) + documento de rutas (OpenAPI)
+   ├── Juan Carlos:crea el "paquete de mensajes" (NuGet) para G2 y G3
+   └── Nicolás:    crea el esqueleto de la web/app (Frontend React) + colores del club
+        │
+        ▼
+[SPRINT 1: 1-6 dic]  🔒 PRIMERO BASE DE DATOS (1-4 dic), LUEGO EN PARALELO:
+   ├── Paso 1 (1-3 dic): Carlota monta la Base de Datos central (🔒 Sin esto nadie guarda datos)
+   └── Paso 2 (3-6 dic, EN PARALELO):
+        ├── Irene:       pone el candado de seguridad (permisos según rol)
+        ├── Carlota:     tablas y pruebas de Noticias y Contacto
+        ├── Juan Carlos: tabla y pruebas de Avisos
+        ├── Giorgia:     tablas y pruebas de Equipaciones e Incidencias
+        └── Nicolás:     colores, temas (claro/oscuro) y conexión con el servidor
+        │
+        ▼
+[SPRINT 2: 7-15 dic]  ⚡ LOS 5 EN PARALELO (recuerda: 8 dic es festivo)
+   ├── Carlota:     programa Noticias, Contacto y Admin (servidor) + su parte del Word
+   ├── Juan Carlos: programa Avisos y Eventos (servidor + pantalla) + su parte del Word
+   ├── Giorgia:     programa Equipaciones e Incidencias (servidor + pantallas) + su parte del Word
+   ├── Nicolás:     programa pantallas de Noticias, Contacto, Admin + accesibilidad + maqueta el Word
+   └── Irene:       conecta con el G1 real (desde 9 dic) + pruebas con usuarios + entrega el 15 dic
+        │
+        ▼
+[SPRINT 3: 14-22 dic]  🔒 REQUIERE TENER EL SPRINT 2 TERMINADO
+   └── Conectar con G1/G2/G3 reales, corregir fallos y entrega final el 22 de diciembre
+</pre>
+
+<h3>Tabla de bloqueos: ¿Qué NO puede empezar hasta que termine otra cosa?</h3>
+<table>
+  <tr><th>Lo que quieres hacer</th><th>🔒 No puedes empezar hasta que…</th><th>¿Por qué?</th></tr>
+  <tr><td>Clonar y trabajar en equipo</td><td><b>Irene</b> cree el repositorio Git</td><td>Sin repo compartido cada uno tendría los archivos por separado</td></tr>
+  <tr><td>Crear tus tablas y pruebas (JC, Giorgia)</td><td><b>Carlota</b> cree la solución .NET y la Base de Datos base (T001, T014)</td><td>Todos los módulos guardan sus tablas dentro de la misma BD de G4</td></tr>
+  <tr><td>Probar si un rol tiene permiso o no</td><td><b>Irene</b> cree el usuario falso de G1 y los permisos (T012, T013)</td><td>Sin eso el servidor no sabe si quien entra es jugador o administrador</td></tr>
+  <tr><td>Conectar una pantalla con el servidor</td><td><b>Nicolás</b> haga el conector (<code>apiClient</code>) y el compañero termine ese endpoint</td><td>La pantalla necesita saber a qué dirección llamar y qué datos esperar</td></tr>
+  <tr><td>Hacer las capturas reales para el Word DCU</td><td>Las pantallas estén terminadas (aprox. 12–13 dic)</td><td>No puedes hacer capturas de una pantalla que aún no existe</td></tr>
+  <tr><td>Probar el login real (sin usuarios falsos)</td><td><b>G1</b> entregue su servidor real el 9 de diciembre</td><td>Si G1 se retrasa, seguimos con nuestros usuarios falsos (está permitido)</td></tr>
+</table>
+
+<!-- ======================= 2 ======================= -->
+<h2 class="pb">2. ¿Qué me toca hacer a mí? (Resumen rápido)</h2>
+<table>
+  <tr><th>Persona</th><th>En 1 frase, ¿qué es lo tuyo?</th><th>Empiezas el…</th></tr>
+  <tr class="p1"><td><b>Irene</b> (SM)</td><td>Crear el Git, hablar con los otros grupos, hacer el login falso de pruebas, poner los permisos y coordinar el Word y la entrega del 15 dic.</td><td>25 nov (ya)</td></tr>
+  <tr class="p2"><td><b>Carlota</b></td><td>Montar el servidor (.NET) y la Base de Datos, los errores estándar, el paquete de contratos de G4 y la parte de Noticias, «Quiero unirme» y Admin.</td><td>25 nov (ya)</td></tr>
+  <tr class="p3"><td><b>Juan Carlos</b></td><td>Hacer el paquete NuGet de eventos para G2/G3, toda la parte de Avisos (servidor + pantalla de campana y alertas) y explicar Comunicaciones en el Word.</td><td>25 nov (ya)</td></tr>
+  <tr class="p4"><td><b>Giorgia</b></td><td>Apoyar a Carlota al inicio y luego hacer toda la parte de Equipaciones (lavado, entregas) e Incidencias (servidor + pantallas) y explicarlo en el Word.</td><td>25 nov (apoyo) / 1 dic (suyo)</td></tr>
+  <tr class="p5"><td><b>Nicolás</b></td><td>Montar la web/app (React), los 4 temas de color, las pantallas de Noticias, «Quiero unirme» y Admin, comprobar accesibilidad y maquetar el Word.</td><td>25 nov (ya)</td></tr>
+</table>
+
+<!-- ======================= 3 ======================= -->
+<h2>3. Diccionario rápido (1 minuto)</h2>
+<ul>
+  <li><b>Base de Datos (BD):</b> El archivador donde se guardan los datos para que no se borren al apagar el ordenador. Cada grupo (G1, G2, G3, G4) tiene su propio archivador y nadie puede abrir el del vecino.</li>
+  <li><b>API REST (Endpoints):</b> La «ventanilla» por la que la web pide o envía datos a la base de datos. Cada ventanilla tiene una dirección (ej. <code>/api/v1/comunicacion/noticias</code>).</li>
+  <li><b>Paquete NuGet:</b> Una «cajita» con moldes de datos (clases C#) que subimos para que G2 y G3 la instalen en su proyecto y nos manden los avisos con el formato exacto que esperamos, sin errores de ortografía.</li>
+  <li><b>Mock (datos/usuario falso):</b> Un maniquí de pruebas. Como G1 todavía está haciendo el login real, usamos usuarios falsos de prueba (un jugador falso, un admin falso…) para poder probar nuestra app desde el día 1.</li>
+  <li><b>Test (prueba automática):</b> Un pequeño programa que pulsa botones o llama a la ventanilla automáticamente y nos avisa en rojo si algo se ha roto.</li>
+  <li><b>Pull Request (PR):</b> Pedir a un compañero que mire tu código antes de mezclarlo con el de todos, para no romper nada.</li>
+</ul>
+
+<!-- ======================= 4 ======================= -->
+<h2 class="pb">4. Paso 0: Preparar el repositorio Git (25–26 nov)</h2>
+<p><b>Responsable: Irene</b> (crea el sitio) → luego <b>todos</b> se lo descargan.</p>
+<ol>
+  <li><b>Irene:</b> entra en GitHub y pulsa «New repository» (ej. <code>valencia-rugby-g4</code>).</li>
+  <li>Abre PowerShell dentro de la carpeta del proyecto (<code>RUGBY-APP</code>) y copia estos comandos uno a uno (sirven para subir la documentación actual a GitHub y crear la rama de trabajo):
+    <pre>git init
+git branch -M main
+git add .
+git commit -m "Documentacion inicial G4"
+git remote add origin &lt;PEGA_AQUI_LA_URL_DE_GITHUB&gt;
+git push -u origin main
+git checkout -b 001-comunicacion-equipaciones
+git push -u origin 001-comunicacion-equipaciones</pre>
+  </li>
+  <li><b>Carlota, Juan Carlos, Giorgia y Nicolás:</b> instalad en vuestro ordenador <b>.NET 10 SDK</b>, <b>Node.js</b>, <b>Git</b> y <b>Visual Studio Code</b>. Descargad el proyecto y cread vuestra propia rama antes de tocar nada:
+    <pre>git clone &lt;URL_DEL_REPO&gt;
+git checkout 001-comunicacion-equipaciones
+git checkout -b feat/mi-nombre-tarea</pre>
+  </li>
+</ol>
+
+<!-- ======================= 5 ======================= -->
+<h2>5. Sprint 0 (25–30 nov): Crear las cajas vacías</h2>
+<p>⚡ <b>Los 4 bloques siguientes se hacen a la vez (en paralelo):</b></p>
+
+<h3>5.1 · Irene: Acuerdos con otros grupos + usuario falso de pruebas</h3>
+<ol>
+  <li>En las reuniones del 27 y 30 nov cierra los acuerdos con G1, G2 y G3 (tienes el guion en el documento 04).</li>
+  <li>Cuando Carlota cree las carpetas del servidor, crea el archivo <code>MockInfraestructuraClient.cs</code> con 6 usuarios falsos (uno por cada rol: admin, entrenador, jugador, familiar, material, y uno sin permiso) para que todos puedan probar sin esperar a G1.</li>
+  <li>Asegúrate de que ese archivo falso <b>solo funcione en modo desarrollo</b> (nunca en producción).</li>
+</ol>
+
+<h3>5.2 · Carlota (con apoyo de Giorgia): Crear el servidor (.NET)</h3>
+<ol>
+  <li>Abre PowerShell en la carpeta raíz del proyecto y pega esto para crear la solución de servidor y los dos proyectos de pruebas:
+    <pre>mkdir backend\src\modules\comunicacion-equipaciones -Force
+mkdir backend\tests\contract\comunicacion-equipaciones -Force
+mkdir backend\tests\integration\comunicacion-equipaciones -Force
+dotnet new sln -n ValenciaRugby.G4 -o backend
+dotnet new webapi -n ComunicacionEquipaciones.Api -o backend\src\modules\comunicacion-equipaciones --use-minimal-apis
+dotnet new xunit -n ComunicacionEquipaciones.ContractTests -o backend\tests\contract\comunicacion-equipaciones
+dotnet new xunit -n ComunicacionEquipaciones.IntegrationTests -o backend\tests\integration\comunicacion-equipaciones
+dotnet sln backend\ValenciaRugby.G4.sln add backend\src\modules\comunicacion-equipaciones\ComunicacionEquipaciones.Api.csproj
+dotnet sln backend\ValenciaRugby.G4.sln add backend\tests\contract\comunicacion-equipaciones\ComunicacionEquipaciones.ContractTests.csproj
+dotnet sln backend\ValenciaRugby.G4.sln add backend\tests\integration\comunicacion-equipaciones\ComunicacionEquipaciones.IntegrationTests.csproj</pre>
+  </li>
+  <li>Crea dentro de <code>backend\src\modules\comunicacion-equipaciones\</code> estas carpetas vacías para tener orden: <code>api</code>, <code>application</code>, <code>domain</code>, <code>integrations\infraestructura</code>, <code>integrations\events\g2</code>, <code>integrations\events\g3</code>, <code>mocks</code>, <code>persistence</code>, <code>validation</code>.</li>
+  <li><b>Comprobación:</b> ejecuta <code>dotnet test backend\ValenciaRugby.G4.sln</code>. Si pone «Correcto / Passed», ya está listo.</li>
+</ol>
+
+<h3>5.3 · Juan Carlos: Crear el paquete NuGet de mensajes para G2 y G3</h3>
+<ol>
+  <li>Crea una «cajita» de código compartido (Class Library):
+    <pre>dotnet new classlib -n ValenciaRugby.G4.Contracts -o backend\src\contracts\ValenciaRugby.G4.Contracts
+dotnet sln backend\ValenciaRugby.G4.sln add backend\src\contracts\ValenciaRugby.G4.Contracts\ValenciaRugby.G4.Contracts.csproj</pre>
+  </li>
+  <li>Dentro crea 3 clases muy simples (solo los nombres de los campos):
+    <ul>
+      <li><code>EventoCambiadoV1</code>: <code>eventId</code>, <code>destinatarios</code> (lista de textos), <code>texto</code>.</li>
+      <li><code>CuotaVenceV1</code>: <code>eventId</code>, <code>userId</code>, <code>fecha</code>.</li>
+      <li><code>BloqueInicioEquipacionDto</code>: resumen de prendas para la portada de G1.</li>
+    </ul>
+  </li>
+  <li>Genera el archivo <code>.nupkg</code> (el paquete NuGet):
+    <pre>dotnet pack backend\src\contracts\ValenciaRugby.G4.Contracts\ValenciaRugby.G4.Contracts.csproj -c Release -o ./nupkgs</pre>
+  </li>
+  <li><b>Comprobación:</b> dentro de la carpeta <code>nupkgs</code> aparece el archivo <code>ValenciaRugby.G4.Contracts.1.0.0.nupkg</code>. Pásalo a G2 y G3 (por GitHub Packages o carpeta compartida).</li>
+</ol>
+
+<h3>5.4 · Nicolás: Crear la web/app (React + Playwright)</h3>
+<ol>
+  <li>En PowerShell, en la raíz del proyecto, crea la app web y el sistema de pruebas visuales:
+    <pre>npm create vite@latest frontend -- --template react-ts
+cd frontend
+npm install
+npm install -D @playwright/test vite-plugin-pwa
+npx playwright install</pre>
+  </li>
+  <li>Crea las carpetas <code>src/modules/comunicacion-equipaciones/{api,i18n,ui}</code> y <code>tests/e2e/comunicacion-equipaciones</code>.</li>
+  <li><b>Comprobación:</b> ejecuta <code>npm run dev</code> y abre la dirección web que sale en pantalla; debes ver la página de inicio de Vite/React.</li>
+</ol>
+
+<!-- ======================= 6 ======================= -->
+<h2 class="pb">6. Sprint 1 (1–6 dic): Base de datos, seguridad y pruebas</h2>
+
+<h3>Paso 1 (1–3 dic) · 🔒 Carlota crea la Base de Datos y los errores comunes</h3>
+<p><i>Mientras Carlota hace esto, Irene prepara las reglas de permisos, Nicolás monta los colores de la web y Juan Carlos/Giorgia diseñan sus tablas en papel.</i></p>
+<ol>
+  <li>Instala en el proyecto API el conector de la base de datos acordada (Entity Framework Core).</li>
+  <li>Crea el archivo <code>ComunicacionEquipacionesDbContext.cs</code> (el mapa de nuestras 6 tablas + tabla de eventos ya procesados).</li>
+  <li>Crea <code>ApiErrorMiddleware.cs</code> para que cuando algo falle, el servidor devuelva siempre un mensaje limpio en formato <code>problem+json</code> con nuestro código estable (ej. <code>PERMISO_INSUFICIENTE</code>).</li>
+  <li>Configura en <code>Program.cs</code> que la API pida un «carnet digital» (token Bearer) en las rutas privadas.</li>
+  <li><b>Comprobación:</b> ejecuta <code>dotnet ef migrations add InitialCreate</code> y <code>dotnet ef database update</code>. Deben crearse las tablas sin errores.</li>
+</ol>
+
+<h3>Paso 2 (3–6 dic) · ⚡ Todos en paralelo: sus tablas y sus pruebas</h3>
+<table>
+  <tr><th>Quién</th><th>Qué hace paso a paso</th><th>Cómo sabe que está bien</th></tr>
+  <tr><td><b>Irene</b></td><td>1. Crea <code>AuthorizationPolicies.cs</code>: dice qué rol puede entrar en qué ruta.<br>2. Crea <code>FoundationContractTests.cs</code>: prueba que si alguien intenta hacerse pasar por admin enviando un dato falso desde el navegador, el servidor le dice <code>403 Prohibido</code>.</td><td>El test de «acceso falso denegado» pasa en verde.</td></tr>
+  <tr><td><b>Carlota</b></td><td>1. Crea las tablas/clases <code>Noticia.cs</code> y <code>SolicitudContacto.cs</code>.<br>2. Crea noticias y contactos falsos en español para probar (ninguno con datos de menores reales).<br>3. Escribe los tests de listar noticias y enviar contacto.</td><td><code>dotnet ef database update</code> actualiza la BD con las 2 tablas.</td></tr>
+  <tr><td><b>Juan Carlos</b></td><td>1. Crea <code>Aviso.cs</code> con una regla de «no repetir mismo evento».<br>2. Crea avisos y eventos falsos de prueba.<br>3. Escribe los tests de leer avisos, crear aviso urgente y no duplicar eventos.</td><td>La BD tiene la tabla <code>Avisos</code> y los tests existen (aunque fallen hasta programar el endpoint).</td></tr>
+  <tr><td><b>Giorgia</b></td><td>1. Crea <code>Equipacion.cs</code>, <code>HistorialEquipacion.cs</code> e <code>IncidenciaMaterial.cs</code>.<br>2. Crea prendas falsas de prueba (camisetas reutilizables, pantalones personales…).<br>3. Escribe los tests de consultar prenda, ciclo de lavado e incidencias.</td><td>La BD tiene las 3 tablas y cada cambio de ropa exige guardar una línea en el historial.</td></tr>
+  <tr><td><b>Nicolás</b></td><td>1. Crea <code>apiClient.ts</code> (el mensajero que hablará con el servidor).<br>2. Pone los colores de la Constitución (verde <code>#0F5B47</code>, naranja <code>#F28C1B</code>) y el botón para cambiar entre <b>Claro, Oscuro, Alto Contraste y Automático</b>.<br>3. Crea los textos en español (<code>es.json</code>).</td><td>Al abrir la web puedes cambiar entre los 4 temas y los colores cambian al instante.</td></tr>
+</table>
+
+<!-- ======================= 7 ======================= -->
+<h2 class="pb">7. Sprint 2 (7–15 dic): Programar todo y rellenar el Word</h2>
+<div class="box warn">⚡ <b>Todo el equipo trabaja en paralelo.</b> El martes <b>8 de diciembre es festivo</b>. Objetivo: terminar el código el viernes 11 / sábado 12 para dedicar el 13–14 a capturas, pruebas con usuarios y el Word de DCU.</div>
+
+<table>
+  <tr><th>Quién</th><th>Pasos a seguir</th><th>Cómo comprobar que funciona</th></tr>
+  <tr><td><b>Carlota</b></td><td>
+    1. Programa el listado y detalle de noticias públicas (<code>GET /noticias</code>, <code>GET /noticias/{id}</code>).<br>
+    2. Programa el envío del formulario «Quiero unirme» (<code>POST /solicitudes-contacto</code>) comprobando que hay nombre de adulto, email o teléfono y casilla de privacidad marcada.<br>
+    3. Programa las rutas de Administrador (<code>POST /noticias</code>, <code>GET /solicitudes-contacto</code>, <code>PATCH .../estado</code>).
+  </td><td>Los tests de Carlota pasan en verde. En Swagger, si entras sin permiso a ver contactos te da error <code>401/403</code>.</td></tr>
+
+  <tr><td><b>Juan Carlos</b></td><td>
+    1. Programa el lector de avisos (<code>GET /avisos</code>) filtrando para que cada usuario solo vea los suyos y nunca los caducados.<br>
+    2. Programa la creación manual de avisos (<code>POST /avisos</code>) exigiendo fecha de caducidad si es urgente.<br>
+    3. Programa el receptor de eventos de G2/G3 (con comprobación de no duplicar).<br>
+    4. Crea la pantalla de <b>Centro de Avisos</b> (campana, lista de avisos y ventana emergente si hay uno urgente).
+  </td><td>Mandar el mismo evento falso dos veces solo crea 1 aviso. La ventana emergente se ve bien en tamaño móvil.</td></tr>
+
+  <tr><td><b>Giorgia</b></td><td>
+    1. Programa la consulta de equipación (<code>GET /equipaciones/{userId}</code>): jugador ve la suya, familiar la del menor validado.<br>
+    2. Programa el cambio de estado de prendas (<code>PATCH /equipaciones/{id}/estado</code>) solo para personal de material, obligando a pasar por lavado si es reutilizable.<br>
+    3. Programa crear incidencia (<code>POST /incidencia</code>) sin cambiar el estado de la prenda, y resolverla (<code>PATCH /incidencia/{id}/estado</code>).<br>
+    4. Crea las pantallas de <b>Mi Equipación</b>, <b>Pasar nota de incidencia</b> y <b>Panel de material</b>.
+  </td><td>Al reportar una rotura se crea la incidencia «abierta» pero la camiseta sigue «asignada». Solo material ve el botón de «En lavado».</td></tr>
+
+  <tr><td><b>Nicolás</b></td><td>
+    1. Crea las pantallas de <b>Noticias</b> (con filtros General/Base/Senior) y el formulario <b>«Quiero unirme»</b>.<br>
+    2. Crea las pantallas de <b>Admin</b> (crear noticia + lista de solicitudes de contacto).<br>
+    3. Crea el «bloque de inicio» de equipación para G1.<br>
+    4. Pasa las pruebas automáticas de <b>accesibilidad</b> (teclado, contraste, móvil y los 4 temas) y junta las capturas en el Word de DCU.
+  </td><td>Puedes entrar en Noticias, filtrar, abrir una jornada, pulsar «Quiero unirme» y enviar la solicitud hasta que se guarda en la BD.</td></tr>
+
+  <tr><td><b>Irene</b></td><td>
+    1. Desde el 9 dic, prueba a conectar nuestro servidor con el de G1 real.<br>
+    2. Organiza las <b>pruebas con 3–5 usuarios</b> (que intenten ver una noticia, leer un aviso y poner una incidencia en el móvil) y apunta los fallos.<br>
+    3. Rellena la ficha de entrega del <b>15 de diciembre</b> y revisa que el Word de DCU esté completo.
+  </td><td>Todo el checklist de entrega del 15 de diciembre está marcado en verde.</td></tr>
+</table>
+
+<!-- ======================= 8 ======================= -->
+<h2>8. Sprint 3 (14–22 dic): Conectar con los otros grupos y entrega final</h2>
+<ol>
+  <li><b>14–18 dic (Integración):</b> Irene, Carlota y Juan Carlos cambian la dirección de pruebas por la real de G1. Si G2 y G3 tienen listos sus eventos reales, los conectamos; si no, hacemos la demo con nuestro emisor simulado. Nicolás mete nuestras pantallas dentro del menú general de G1.</li>
+  <li><b>18–21 dic (Pruebas finales):</b> Irene pasa las pruebas de regresión de permisos y los 12 escenarios del <code>quickstart.md</code>. Juan Carlos comprueba que ningún contrato haya cambiado. Todos arreglan los últimos fallos.</li>
+  <li><b>22 dic:</b> Entrega final de los 4 módulos juntos.</li>
+</ol>
+
+<!-- ======================= 9 ======================= -->
+<h2 class="pb">9. Guía fácil para rellenar el Word de DCU (15 de diciembre)</h2>
+<p>Para que no tengáis que pensar qué poner en cada título del Word, aquí tenéis el guion exacto:</p>
+<table>
+  <tr><th>Apartado del Word</th><th>Quién</th><th>Qué escribir (resumen muy claro)</th></tr>
+  <tr><td><b>1. Introducción</b> (1.1–1.3)</td><td>Irene</td><td>El club hoy usa WhatsApp/Excel y se pierden mensajes y camisetas. La app lo unifica en web pública, web de gestión PC y app móvil. Poner tabla con G1, G2, G3 y G4.</td></tr>
+  <tr><td><b>2. Usuarios</b> (2.1–2.5)</td><td>Irene</td><td>Explicar en un párrafo cada uno: Jugador adulto, Menor + Tutor (menor sin pagos, tutor ve avisos/ropa del menor), Socio no jugador, Entrenador, Admin y Personal de material.</td></tr>
+  <tr><td><b>3. Cómo construimos el prototipo</b></td><td>Irene + Nicolás</td><td>De bocetos iniciales al prototipo funcional conectado a BD. Alta fidelidad, interactivo y vertical en G4. Herramientas: React, .NET 10, NuGet. Explicar qué sigue simulado (Conselleria/WhatsApp).</td></tr>
+  <tr><td><b>4. Estructura y navegación</b></td><td>Irene + Nicolás</td><td>Barra inferior del móvil (Inicio, Calendario, Cuotas, Noticias, Perfil + Equipos en entrenador), menú lateral en PC y selector de perfil para demostraciones.</td></tr>
+  <tr><td><b>5. Diseño visual común</b></td><td>Nicolás</td><td>Verde <code>#0F5B47</code>, naranja <code>#F28C1B</code>, colores de estado, letra Inter, los 4 modos de tema (claro, oscuro, alto contraste, automático) y adaptación móvil/PC.</td></tr>
+  <tr><td><b>6. Presentación de G4</b></td><td>Irene + Carlota</td><td>Qué problemas resuelve G4, tabla de quién puede hacer qué y cómo pide usuarios/eventos a G1/G2/G3 sin copiarles sus datos.</td></tr>
+  <tr><td><b>7. Comunicaciones</b> (7.1–7.5)</td><td>Juan Carlos (7.4 Carlota)</td><td>Explicar el formulario de enviar aviso, los destinatarios, qué está implementado (app) y qué es diseño futuro (WhatsApp/estimación), historial, campana, pop-up, noticias (7.4) y el ejemplo paso a paso de un entrenador avisando de cambio de hora (7.5).</td></tr>
+  <tr><td><b>8. Equipaciones</b> (8.1–8.4)</td><td>Giorgia</td><td>Listado de prendas, personales vs reutilizables, las fases (asignada → por lavar → en lavado → lista → entregada), filtros, vista del jugador, resumen en Inicio y el ejemplo de lavar camisetas tras un partido (8.4).</td></tr>
+  <tr><td><b>9. Diseño y usabilidad</b></td><td>Nicolás</td><td>Cómo se ordenan las pantallas, por qué cada estado lleva color + texto, mensajes de ayuda, validación de formularios, iconos (megáfono, camiseta, campana) y adaptación a móvil.</td></tr>
+  <tr><td><b>10. Accesibilidad</b></td><td>Nicolás</td><td>Contraste y modo alto contraste, no depender del color, uso con teclado, lectores de pantalla, errores claros en formularios, botones grandes en móvil (≥44 px), lenguaje sencillo (para rugby adaptado, menores y tutores) y nivel WCAG 2.1 AA.</td></tr>
+  <tr><td><b>11. Evaluación</b></td><td>Nicolás + Irene</td><td>Las 3 tareas probadas, revisión con las 10 reglas de Nielsen, prueba con 3–5 usuarios reales/compañeros, qué problemas salieron y qué cambiasteis para arreglarlos.</td></tr>
+  <tr><td><b>12. Conclusiones y 13. Bibliografía</b></td><td>Irene</td><td>Qué ha salido bien, mejoras futuras (Conselleria automática, WhatsApp real) y fuentes (Constitución, WCAG 2.1, Nielsen).</td></tr>
+  <tr><td><b>Anexos A y B</b></td><td>Todos (maqueta Nicolás)</td><td><b>Anexo A:</b> capturas reales de todas las pantallas (móvil + PC + temas). <b>Anexo B:</b> hoja de preguntas de las pruebas con usuarios y resultados.</td></tr>
+</table>
+
+</body>
+</html>
