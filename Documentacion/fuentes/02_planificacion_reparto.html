@@ -24,22 +24,25 @@
 </div>
 
 <h2>Índice</h2>
-<ol>
-  <li>Punto de partida y arquitectura (API REST + BD propia + NuGet)</li>
-  <li>Hitos y calendario global</li>
-  <li>Qué cambia para G4 por los acuerdos de los Scrum Masters</li>
-  <li>Alcance que entregamos el 15 de diciembre (app + documento DCU)</li>
-  <li>Plan por sprints (resumen)</li>
-  <li>Reparto equitativo entre Irene, Carlota, Juan Carlos, Giorgia y Nicolás</li>
-  <li>Reparto del documento Word de DCU (para el 15 de diciembre)</li>
-  <li>Diagrama temporal (Gantt)</li>
-  <li>Ceremonias Scrum y forma de trabajar</li>
-  <li>Definición de Hecho (DoD) y plan B si falta tiempo</li>
-  <li>Ficha de entrega del 15 de diciembre (para rellenar)</li>
+<ol class="toc">
+<li><a href="#sec-1">1. Punto de partida y arquitectura</a>
+<ul>
+<li><a href="#sec-2">Cómo funciona nuestra arquitectura (BD + API REST + NuGet)</a></li>
+</ul></li>
+<li><a href="#sec-3">2. Hitos y calendario global</a></li>
+<li><a href="#sec-4">3. Qué cambia para G4 por los acuerdos de los Scrum Masters</a></li>
+<li><a href="#sec-5">4. Alcance que entregamos el 15 de diciembre</a></li>
+<li><a href="#sec-6">5. Plan por sprints (resumen)</a></li>
+<li><a href="#sec-7">6. Reparto equitativo entre los 5 integrantes</a></li>
+<li><a href="#sec-8">7. Reparto del documento Word de DCU (para el 15 de diciembre)</a></li>
+<li><a href="#sec-9">8. Diagrama temporal (Gantt)</a></li>
+<li><a href="#sec-10">9. Ceremonias Scrum y forma de trabajar</a></li>
+<li><a href="#sec-11">10. Definición de Hecho (DoD) y plan B si falta tiempo</a></li>
+<li><a href="#sec-12">11. Checklist interno de control para el 15 de diciembre (no se entrega aparte)</a></li>
 </ol>
 
 <!-- ======================= 1 ======================= -->
-<h2>1. Punto de partida y arquitectura</h2>
+<h2 id="sec-1">1. Punto de partida y arquitectura</h2>
 <div class="kpis">
   <div class="kpi"><b>100 %</b><span>Análisis y diseño hechos</span></div>
   <div class="kpi"><b>0 / 69</b><span>Tareas de código hechas</span></div>
@@ -50,7 +53,7 @@
 
 <div class="box danger"><b>Cumplimiento obligatorio de la Constitución (v1.4.0):</b> todo el equipo debe usar exactamente el stack oficial (<b>.NET 10 / C# 14 Minimal APIs</b>, <b>EF Core</b>, <b>OAuth 2.0 Bearer</b>, <b>OpenAPI/Swagger</b>, <b>React + TypeScript</b>, <b>xUnit</b>, <b>Playwright</b>) y trabajar según sus reglas: contrato antes que código, BD propia sin leer tablas de otros grupos, validación de permisos en servidor, sistema de diseño común en los 4 temas (WCAG 2.1 AA), estados de carga/vacío/éxito/error en español y cero secretos o datos personales reales.</div>
 
-<h3>Cómo funciona nuestra arquitectura (BD + API REST + NuGet)</h3>
+<h3 id="sec-2">Cómo funciona nuestra arquitectura (BD + API REST + NuGet)</h3>
 <ul>
   <li><b>Base de datos propia de G4:</b> G4 tiene su propia base de datos con sus 6 tablas (<code>Noticia</code>, <code>Aviso</code>, <code>SolicitudContacto</code>, <code>Equipacion</code>, <code>HistorialEquipacion</code>, <code>IncidenciaMaterial</code>) + tabla de idempotencia. Ningún otro grupo accede directamente a nuestra BD, ni nosotros a la suya.</li>
   <li><b>API REST propia de G4:</b> la base de datos de G4 solo se expone a través de nuestro propio API REST en .NET 10 (Minimal APIs, rutas <code>/api/v1/…</code>). Cada grupo (G1, G2, G3, G4) tiene su propio API REST independiente.</li>
@@ -65,7 +68,7 @@
 <div class="box info">En la <b>Guía paso a paso</b> (<code>03_Guia_Tareas_Paso_a_Paso_G4.pdf</code>) tenéis explicado cómo crear, empaquetar e instalar un paquete NuGet desde cero.</div>
 
 <!-- ======================= 2 ======================= -->
-<h2>2. Hitos y calendario global</h2>
+<h2 id="sec-3">2. Hitos y calendario global</h2>
 <table>
   <tr><th>Fecha</th><th>Día</th><th>Hito</th><th>Qué entrega o cierra G4</th></tr>
   <tr><td>25 nov</td><td>Mié</td><td>Arranque</td><td>Crear repo Git, repartir tareas, empezar Sprint 0</td></tr>
@@ -82,7 +85,7 @@
 </table>
 
 <!-- ======================= 3 ======================= -->
-<h2 class="pb">3. Qué cambia para G4 por los acuerdos de los Scrum Masters</h2>
+<h2 class="pb" id="sec-4">3. Qué cambia para G4 por los acuerdos de los Scrum Masters</h2>
 <p>En la reunión de Scrum Masters del 24/11 se detectaron 11 choques entre las especificaciones. Los que afectan a G4:</p>
 <table>
   <tr><th>#</th><th>Choque</th><th>Acuerdo / propuesta</th><th>Qué hace G4</th></tr>
@@ -100,7 +103,7 @@
 </table>
 
 <!-- ======================= 4 ======================= -->
-<h2>4. Alcance que entregamos el 15 de diciembre</h2>
+<h2 id="sec-5">4. Alcance que entregamos el 15 de diciembre</h2>
 <ol>
   <li><b>Base de datos propia de G4</b> (EF Core + migraciones + datos ficticios de prueba).</li>
   <li><b>API REST propia de G4</b> (12 endpoints bajo <code>/api/v1/</code>, Swagger/OpenAPI, errores <code>problem+json</code>, seguridad Bearer).</li>
@@ -111,7 +114,7 @@
 </ol>
 
 <!-- ======================= 5 ======================= -->
-<h2>5. Plan por sprints (resumen)</h2>
+<h2 id="sec-6">5. Plan por sprints (resumen)</h2>
 <table>
   <tr><th>Sprint</th><th>Fechas</th><th>Objetivo principal</th></tr>
   <tr><td><b>Sprint 0</b><br>Dependencias, repo y NuGet</td><td>25 nov – 30 nov</td><td><b>1º (25–27 nov):</b> resolver choques con G1/G2/G3 y actualizar nombres de roles, rutas <code>/api/v1/</code> y errores <code>problem+json</code> en G4 + crear repo Git y carpetas vacías.<br><b>2º (28–30 nov):</b> publicar OpenAPI + mock G1 + <b>paquete NuGet de contratos</b> ya con los nombres definitivos.</td></tr>
@@ -121,7 +124,7 @@
 </table>
 
 <!-- ======================= 6 ======================= -->
-<h2 class="pb">6. Reparto equitativo entre los 5 integrantes</h2>
+<h2 class="pb" id="sec-7">6. Reparto equitativo entre los 5 integrantes</h2>
 <p>Cada persona tiene entre <b>45 y 47 horas</b> estimadas hasta el 15 de diciembre (unas 15–16 h/semana), incluyendo tanto el desarrollo técnico como su parte del documento DCU. <b>Irene</b> hace menos código porque lleva la coordinación de Scrum Master, las reuniones entre grupos y la resolución de bloqueos.</p>
 
 <table>
@@ -133,6 +136,15 @@
   <tr class="p5"><td><b>Nicolás</b></td><td>Frontend base, Sistema de diseño, Vistas públicas y Accesibilidad</td><td>Proyecto React/TS + Playwright, sistema de diseño común (4 temas), cliente API, pantallas de Noticias y «Quiero unirme», bloque de inicio para G1, pruebas E2E y WCAG</td><td>Sec. 3.1–3.2–3.5, Sec. 5 (Diseño visual), Sec. 9 (Usabilidad), Sec. 10 (Accesibilidad), Sec. 11 (Evaluación) y Anexos A y B</td><td><b>45 h</b></td></tr>
 </table>
 
+<div class="box warn"><b>Ajustes añadidos tras ejecutar <code>/speckit-analyze</code> (25/11):</b>
+<ul>
+  <li><b>C1 (Crítico – Copias de seguridad):</b> <b>Carlota</b> añade en Sprint 3 (antes de datos reales, <code>T069</code>) una prueba documentada de copia y restauración de la BD de G4.</li>
+  <li><b>C2 (Crítico – Logs sin datos personales):</b> <b>Carlota + Irene</b> añaden en Sprint 1 filtro en logs/errores para que nunca salga email ni teléfono en trazas.</li>
+  <li><b>C3 (6º perfil mock de G1):</b> <b>Irene</b> confirma con G1 el 6º usuario de prueba (p. ej. <code>member</code> / socio no jugador).</li>
+  <li><b>I1 (Ruta de test):</b> <b>Juan Carlos</b> unifica <code>T031</code> y <code>T038</code> en <code>AvisoSourceAndIdempotencyTests.cs</code>.</li>
+  <li><b>U1–U3 (Evidencias SC-006/007/008):</b> <b>Irene/JC</b> prueban caída de G1, G2 y G3 por separado; <b>Nicolás/Irene</b> separan las pruebas humanas (Word DCU Sec. 11) de Playwright y guardan evidencia del checklist visual por pantalla y 4 temas.</li>
+</ul></div>
+
 <h4>Parejas de revisión (para que nadie trabaje solo y todos sepan cómo va lo de los demás)</h4>
 <ul>
   <li><b>Carlota ↔ Juan Carlos</b> se revisan sus Pull Requests de backend/eventos.</li>
@@ -141,7 +153,7 @@
 </ul>
 
 <!-- ======================= 7 ======================= -->
-<h2 class="pb">7. Reparto del documento Word de DCU (para el 15 de diciembre)</h2>
+<h2 class="pb" id="sec-8">7. Reparto del documento Word de DCU (para el 15 de diciembre)</h2>
 <p>El documento Word tiene 13 secciones + 2 anexos. <b>No hay que esperar al código:</b> las partes teóricas (1, 2, 5, 6 y base de 7 y 8) se empiezan <b>en paralelo desde hoy (25 nov)</b> mientras se cierran dependencias o se construye el backend, y solo las capturas y pruebas de usuario esperan al final:</p>
 <table>
   <tr><th>Sección del Word DCU</th><th>Qué hay que escribir</th><th>Responsable</th><th>Cuándo</th></tr>
@@ -162,7 +174,7 @@
 <div class="box warn"><b>Regla para el Word:</b> el <b>14 de diciembre por la noche</b> tiene que estar todo pegado en el documento único para revisarlo y entregarlo el <b>15 de diciembre</b>. En la sección 7.1.3/7.1.4 («estimación de destinatarios» y «canal WhatsApp»), explicad claramente qué está implementado (envío en la app con lista explícita) y qué queda como diseño futuro/simulado en el prototipo (estimación automática o WhatsApp).</div>
 
 <!-- ======================= 8 ======================= -->
-<h2 class="pb">8. Diagrama temporal (Gantt)</h2>
+<h2 class="pb" id="sec-9">8. Diagrama temporal (Gantt)</h2>
 <p class="small">Verde = trabajo · Naranja = hito/entrega · Azul = integración · Rojo = pruebas/corrección · Gris = finde/festivo</p>
 <table class="gantt">
   <tr><th>Persona</th><th>25-27 nov</th><th>28-29</th><th>30 nov</th><th>1-4 dic</th><th>5-6</th><th>7 dic</th><th>8</th><th>9-11 dic</th><th>12-13</th><th>14 dic</th><th>15 dic</th><th>16-18 dic</th><th>19-20</th><th>21 dic</th><th>22 dic</th></tr>
@@ -175,7 +187,7 @@
 </table>
 
 <!-- ======================= 9 ======================= -->
-<h2>9. Ceremonias Scrum y forma de trabajar</h2>
+<h2 id="sec-10">9. Ceremonias Scrum y forma de trabajar</h2>
 <table>
   <tr><th>Ceremonia</th><th>Cuándo</th><th>Duración</th></tr>
   <tr><td>Sprint Planning</td><td>25 nov (S0), 1 dic (S1), 7 dic (S2), 14 dic (S3)</td><td>45 min</td></tr>
@@ -189,7 +201,7 @@
 </ul>
 
 <!-- ======================= 10 ======================= -->
-<h2>10. Definición de Hecho (DoD) y plan B si falta tiempo</h2>
+<h2 id="sec-11">10. Definición de Hecho (DoD) y plan B si falta tiempo</h2>
 <p><b>DoD:</b> compila sin errores, pasan las pruebas (incluidas de acceso denegado), cumple el contrato REST/NuGet, muestra estados de carga/vacío/error/éxito en español, usa el sistema de diseño común (4 temas), sin secretos ni datos reales, revisada por un compañero.</p>
 <p><b>Plan B (MoSCoW) si la semana del 7 dic (4 días + exámenes) va justa:</b></p>
 <ul>
@@ -198,7 +210,7 @@
 </ul>
 
 <!-- ======================= 11 ======================= -->
-<h2 class="pb">11. Checklist interno de control para el 15 de diciembre (no se entrega aparte)</h2>
+<h2 class="pb" id="sec-12">11. Checklist interno de control para el 15 de diciembre (no se entrega aparte)</h2>
 <div class="box info"><b>Nota:</b> el único documento que se entrega el 15 de diciembre es el de <b>DCU (en formato Word o PDF)</b>. Esta tabla es solo una lista de comprobación interna para que Irene verifique que todo está listo ese día.</div>
 <table>
   <tr><th>Elemento</th><th>Previsto</th><th>Estado real (rellenar el 15 dic)</th></tr>

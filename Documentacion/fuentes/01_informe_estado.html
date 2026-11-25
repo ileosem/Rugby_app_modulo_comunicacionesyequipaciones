@@ -44,6 +44,8 @@
   .pb { page-break-before: always; }
   pre { background: #F3F6F5; border: 1px solid #DFE6E3; border-radius: 8px; padding: 8px; font-size: 8.5pt; white-space: pre-wrap; }
   .small { font-size: 8.5pt; color: #5B6862; }
+  .toc { line-height: 1.7; }
+  .toc a { color: #0F5B47; text-decoration: none; border-bottom: 1px dotted #5B6862; }
 </style>
 </head>
 <body>
@@ -69,24 +71,70 @@
 <!-- ======================= ÍNDICE ======================= -->
 <h2>Índice</h2>
 <ol class="toc">
-  <li>Resumen ejecutivo</li>
-  <li>Contexto del proyecto y del equipo</li>
-  <li>Inventario de lo que existe en la carpeta del proyecto</li>
-  <li>Estado del flujo de trabajo Spec Kit</li>
-  <li>Constitución del proyecto (reglas comunes a todos los grupos)</li>
-  <li>Especificación funcional de G4</li>
-  <li>Modelo de datos y ciclos de estado</li>
-  <li>Contratos de API REST y de eventos</li>
-  <li>Plan técnico de implementación</li>
-  <li>Backlog de tareas (69 tareas) y estado</li>
-  <li>Decisiones pendientes y bloqueos (puertas de liberación)</li>
-  <li>Riesgos, incoherencias y observaciones detectadas<br>12 bis. Acuerdos de coordinación entre Scrum Masters (24/11)</li>
-  <li>Próximos pasos recomendados para el siguiente sprint</li>
-  <li>Glosario</li>
+<li><a href="#sec-1">1. Resumen ejecutivo</a></li>
+<li><a href="#sec-2">2. Contexto del proyecto y del equipo</a>
+<ul>
+<li><a href="#sec-3">2.1 El producto</a></li>
+<li><a href="#sec-4">2.2 Reparto en cuatro grupos</a></li>
+<li><a href="#sec-5">2.3 Metodología y herramientas</a></li>
+<li><a href="#sec-6">2.4 Cronología conocida</a></li>
+</ul></li>
+<li><a href="#sec-7">3. Inventario de lo que existe en la carpeta del proyecto</a></li>
+<li><a href="#sec-8">4. Estado del flujo de trabajo Spec Kit</a></li>
+<li><a href="#sec-9">5. Constitución del proyecto</a>
+<ul>
+<li><a href="#sec-10">5.1 Los 11 principios</a></li>
+<li><a href="#sec-11">5.2 Contratos compartidos entre grupos</a></li>
+<li><a href="#sec-12">5.3 Restricciones técnicas clave</a></li>
+<li><a href="#sec-13">5.4 Sistema de diseño (resumen)</a></li>
+<li><a href="#sec-14">5.5 Puertas de calidad (no se acepta una integración si…)</a></li>
+</ul></li>
+<li><a href="#sec-15">6. Especificación funcional de G4</a>
+<ul>
+<li><a href="#sec-16">6.1 Alcance</a></li>
+<li><a href="#sec-17">6.2 Decisiones tomadas en las sesiones de aclaración</a></li>
+<li><a href="#sec-18">6.3 Historias de usuario</a></li>
+<li><a href="#sec-19">6.4 Requisitos funcionales (27)</a></li>
+<li><a href="#sec-20">6.5 Matriz de permisos</a></li>
+<li><a href="#sec-21">6.6 Códigos de error estándar</a></li>
+<li><a href="#sec-22">6.7 Casos límite definidos</a></li>
+<li><a href="#sec-23">6.8 Criterios de éxito medibles</a></li>
+</ul></li>
+<li><a href="#sec-24">7. Modelo de datos y ciclos de estado</a>
+<ul>
+<li><a href="#sec-25">7.1 Entidades propias de G4</a></li>
+<li><a href="#sec-26">7.2 Ciclos de estado</a></li>
+</ul></li>
+<li><a href="#sec-27">8. Contratos de API REST y de eventos</a>
+<ul>
+<li><a href="#sec-28">8.1 Los 12 endpoints REST</a></li>
+<li><a href="#sec-29">8.2 Frontera con G1</a></li>
+<li><a href="#sec-30">8.3 Eventos de G2 y G3 (borrador v1.0)</a></li>
+</ul></li>
+<li><a href="#sec-31">9. Plan técnico de implementación</a>
+<ul>
+<li><a href="#sec-32">9.1 Estructura de carpetas objetivo (aún no creada)</a></li>
+<li><a href="#sec-33">9.2 Comprobación contra la Constitución (hecha en el plan)</a></li>
+<li><a href="#sec-34">9.3 Decisiones técnicas ya tomadas (research.md)</a></li>
+</ul></li>
+<li><a href="#sec-35">10. Backlog de tareas (69) y estado</a>
+<ul>
+<li><a href="#sec-36">10.1 Resumen por fase</a></li>
+<li><a href="#sec-37">10.2 Orden de dependencias</a></li>
+<li><a href="#sec-38">10.3 Detalle de tareas</a></li>
+</ul></li>
+<li><a href="#sec-39">11. Decisiones pendientes y bloqueos</a></li>
+<li><a href="#sec-40">12. Riesgos, incoherencias y observaciones detectadas</a></li>
+<li><a href="#sec-41">12 bis. Acuerdos de coordinación entre Scrum Masters (24/11/2026)</a></li>
+<li><a href="#sec-42">13. Próximos pasos recomendados para el siguiente sprint</a>
+<ul>
+<li><a href="#sec-43">Cómo usar Spec Kit para continuar</a></li>
+</ul></li>
+<li><a href="#sec-44">14. Glosario</a></li>
 </ol>
 
 <!-- ======================= 1 ======================= -->
-<h2>1. Resumen ejecutivo</h2>
+<h2 id="sec-1">1. Resumen ejecutivo</h2>
 <p>El equipo G4 ha completado toda la <b>fase documental</b> del módulo «Comunicaciones y Equipaciones»: existe una constitución común del proyecto (v1.4.0), una especificación funcional detallada y aclarada, un plan técnico, el modelo de datos, los contratos de API y de eventos, una guía de validación (quickstart) y un backlog de 69 tareas ordenadas por fases e historias de usuario.</p>
 <p><b>Todavía no se ha escrito código de la aplicación.</b> No existen las carpetas <code>backend/</code> ni <code>frontend/</code>, ni proyectos .NET, ni <code>package.json</code>, ni pruebas. Las 69 tareas del backlog están sin marcar (pendientes). El propio documento <code>quickstart.md</code> lo confirma: «todavía no hay proyectos .csproj/.sln, package.json o configuración Playwright».</p>
 
@@ -109,11 +157,11 @@
 </ul></div>
 
 <!-- ======================= 2 ======================= -->
-<h2>2. Contexto del proyecto y del equipo</h2>
-<h3>2.1 El producto</h3>
+<h2 id="sec-2">2. Contexto del proyecto y del equipo</h2>
+<h3 id="sec-3">2.1 El producto</h3>
 <p>Se está construyendo un <b>sistema de gestión para el València Rugby Club</b> con tres canales: web pública (noticias, eventos abiertos, vías de registro), web de gestión para PC (administración) y una PWA móvil para socios y jugadores (con una vista específica para entrenadores). El club usa instalaciones públicas de terceros y su modelo económico principal son las cuotas (no hay venta de entradas).</p>
 
-<h3>2.2 Reparto en cuatro grupos</h3>
+<h3 id="sec-4">2.2 Reparto en cuatro grupos</h3>
 <table>
   <tr><th>Grupo</th><th>Módulo</th><th>Es propietario de</th></tr>
   <tr><td>G1</td><td>Infraestructura</td><td>Identidad única, usuarios, registro, login, sesión, 2FA, roles y permisos, vínculo tutor–menor, ficha base, licencias, seguros, documentos, estructura común (navegación)</td></tr>
@@ -123,7 +171,7 @@
 </table>
 <p>G4 <b>no</b> es propietario de identidades, roles, equipos, deportistas, socios, cuotas, pagos ni facturación; solo guarda referencias opacas (por ejemplo, <code>userId</code>).</p>
 
-<h3>2.3 Metodología y herramientas</h3>
+<h3 id="sec-5">2.3 Metodología y herramientas</h3>
 <ul>
   <li><b>Spec Kit</b> v1.3.4.dev0 con integración <b>GitHub Copilot</b> (skills en <code>.github/skills/</code>) y scripts PowerShell (<code>.specify/scripts/powershell/</code>).</li>
   <li>Flujo de Spec Kit: <i>constitution → specify → clarify → plan → tasks → analyze → implement</i>. Cada paso genera documentos en <code>specs/001-comunicacion-equipaciones/</code>.</li>
@@ -131,7 +179,7 @@
   <li>Stack obligatorio (fijado por la Constitución): <b>React + TypeScript</b> (frontend PWA), <b>.NET 10 / C# 14 con ASP.NET Core Minimal APIs</b> (backend), <b>Entity Framework Core</b>, <b>OAuth 2.0 Bearer</b>, <b>OpenAPI/Swagger</b>, pruebas con <b>xUnit</b> y <b>Playwright</b>.</li>
 </ul>
 
-<h3>2.4 Cronología conocida</h3>
+<h3 id="sec-6">2.4 Cronología conocida</h3>
 <table>
   <tr><th>Fecha</th><th>Hito</th></tr>
   <tr><td>10/11/2026</td><td>Inicialización de Spec Kit e instalación de skills de Copilot</td></tr>
@@ -141,7 +189,7 @@
 </table>
 
 <!-- ======================= 3 ======================= -->
-<h2 class="pb">3. Inventario de lo que existe en la carpeta del proyecto</h2>
+<h2 class="pb" id="sec-7">3. Inventario de lo que existe en la carpeta del proyecto</h2>
 <p>La carpeta contiene <b>39 archivos</b>, todos de documentación o configuración de Spec Kit. No hay código fuente de la aplicación.</p>
 <table>
   <tr><th>Ruta</th><th>Contenido / para qué sirve</th><th>Estado</th></tr>
@@ -162,7 +210,7 @@
 </table>
 
 <!-- ======================= 4 ======================= -->
-<h2>4. Estado del flujo de trabajo Spec Kit</h2>
+<h2 id="sec-8">4. Estado del flujo de trabajo Spec Kit</h2>
 <table>
   <tr><th>Paso</th><th>Qué produce</th><th>Estado</th><th>Evidencia</th></tr>
   <tr><td>1. Constitution</td><td>Reglas comunes</td><td><span class="tag t-ok">Hecho</span></td><td><code>constitution.md</code> v1.4.0 (ratificación pendiente)</td></tr>
@@ -171,15 +219,15 @@
   <tr><td>4. Checklist</td><td>Calidad de la spec</td><td><span class="tag t-ok">Hecho</span></td><td><code>checklists/requirements.md</code></td></tr>
   <tr><td>5. Plan</td><td>Diseño técnico y artefactos</td><td><span class="tag t-ok">Hecho</span></td><td><code>plan.md</code>, <code>research.md</code>, <code>data-model.md</code>, <code>contracts/</code>, <code>quickstart.md</code></td></tr>
   <tr><td>6. Tasks</td><td>Backlog ejecutable</td><td><span class="tag t-ok">Hecho</span></td><td><code>tasks.md</code> (69 tareas)</td></tr>
-  <tr><td>7. Analyze</td><td>Revisión de coherencia spec–plan–tasks</td><td><span class="tag t-pend">No consta</span></td><td>El checklist recomienda ejecutar <code>/speckit-analyze</code>; no hay informe guardado</td></tr>
+  <tr><td>7. Analyze</td><td>Revisión de coherencia spec–plan–tasks</td><td><span class="tag t-ok">Hecho (25/11)</span></td><td>Cobertura 39/39 (100 %); detectados 2 críticos (C1 copias, C2 logs), 5 medios (C3, I1, U1–U3) y 2 bajos (I2, D1)</td></tr>
   <tr><td>8. Implement</td><td>Código y pruebas</td><td><span class="tag t-no">No iniciado</span></td><td>No existen <code>backend/</code> ni <code>frontend/</code></td></tr>
 </table>
 
 <!-- ======================= 5 ======================= -->
-<h2 class="pb">5. Constitución del proyecto</h2>
+<h2 class="pb" id="sec-9">5. Constitución del proyecto</h2>
 <p>Documento normativo común a G1–G4. Prevalece sobre cualquier documento de módulo. Versión <b>1.4.0</b>, última enmienda 11/11/2026, <b>fecha de ratificación: pendiente de aprobación del equipo</b>.</p>
 
-<h3>5.1 Los 11 principios</h3>
+<h3 id="sec-10">5.1 Los 11 principios</h3>
 <table>
   <tr><th>#</th><th>Principio</th><th>Qué exige en la práctica</th></tr>
   <tr><td>I</td><td>Fidelidad al dominio y control del alcance</td><td>No gestionar instalaciones de terceros ni venta de entradas; distinguir socio ≠ federado; equipaciones reutilizables con trazabilidad; cada funcionalidad declara su módulo</td></tr>
@@ -195,7 +243,7 @@
   <tr><td>XI</td><td>Integración progresiva con datos simulados</td><td>Mocks en español, con la misma forma que lo real, nunca como vía de autorización; datos ficticios</td></tr>
 </table>
 
-<h3>5.2 Contratos compartidos entre grupos</h3>
+<h3 id="sec-11">5.2 Contratos compartidos entre grupos</h3>
 <table>
   <tr><th>Contrato</th><th>Lo define</th><th>Lo usan</th><th>Contenido</th><th>Mientras no exista</th></tr>
   <tr><td>Identidad</td><td>G1</td><td>G2, G3, G4</td><td><code>userId</code>, <code>rol</code>, ámbitos (tokens OAuth 2.0)</td><td>6 usuarios de prueba fijos con tokens simulados</td></tr>
@@ -203,7 +251,7 @@
   <tr><td>Bloques de inicio</td><td>G1</td><td>G2, G3, G4 entregan</td><td>Un bloque por módulo en la pantalla inicial (G4 aporta el de equipación)</td><td>Bloques de relleno</td></tr>
 </table>
 
-<h3>5.3 Restricciones técnicas clave</h3>
+<h3 id="sec-12">5.3 Restricciones técnicas clave</h3>
 <ul>
   <li>Frontend React + TypeScript independiente del backend; Node.js solo para herramientas.</li>
   <li>Backend .NET 10 / C# 14, Minimal APIs (sin controladores MVC).</li>
@@ -213,10 +261,10 @@
   <li>SignalR solo si un requisito lo justifica. WhatsApp solo como complemento.</li>
 </ul>
 
-<h3>5.4 Sistema de diseño (resumen)</h3>
+<h3 id="sec-13">5.4 Sistema de diseño (resumen)</h3>
 <p>Verde institucional <code>#0F5B47</code>, acento naranja <code>#F28C1B</code>, tipografía Inter (14 px base), tarjetas con radio 15–16 px, navegación inferior en móvil y menú lateral en gestión. Colores semánticos: éxito <code>#1B8A57</code>, error <code>#D2352E</code>, información <code>#1F4F96</code>. Todo se consume mediante tokens CSS (<code>--brand</code>, <code>--accent</code>, <code>--surface</code>…); los módulos no pueden escribir hexadecimales propios. Incluye un checklist de aceptación visual obligatorio para cada pantalla.</p>
 
-<h3>5.5 Puertas de calidad (no se acepta una integración si…)</h3>
+<h3 id="sec-14">5.5 Puertas de calidad (no se acepta una integración si…)</h3>
 <ol>
   <li>Permite acceder a datos fuera del rol o ámbito.</li>
   <li>Un mock difiere en forma de la respuesta real.</li>
@@ -228,12 +276,12 @@
 </ol>
 
 <!-- ======================= 6 ======================= -->
-<h2 class="pb">6. Especificación funcional de G4</h2>
+<h2 class="pb" id="sec-15">6. Especificación funcional de G4</h2>
 
-<h3>6.1 Alcance</h3>
+<h3 id="sec-16">6.1 Alcance</h3>
 <p>G4 es propietario de: <b>noticias</b>, <b>agenda pública</b> (jornadas de puertas abiertas y actos institucionales), <b>avisos y alertas</b> (manuales, de la Conselleria vía G1 y derivados de eventos de G2/G3), <b>solicitudes de contacto</b> del formulario «Quiero unirme», <b>inventario de equipaciones</b> con su ciclo de vida, e <b>incidencias de material</b>.</p>
 
-<h3>6.2 Decisiones tomadas en las sesiones de aclaración</h3>
+<h3 id="sec-17">6.2 Decisiones tomadas en las sesiones de aclaración</h3>
 <table>
   <tr><th>Fecha</th><th>Pregunta</th><th>Decisión</th></tr>
   <tr><td>23/11</td><td>¿Quién cambia el estado de una equipación o resuelve/rechaza una incidencia?</td><td>Solo <code>personal_material</code></td></tr>
@@ -248,7 +296,7 @@
   <tr><td>24/11</td><td>Estados de seguimiento de una solicitud</td><td><code>recibida</code> → <code>en_seguimiento</code> → <code>cerrada</code>, registrada por el administrador</td></tr>
 </table>
 
-<h3>6.3 Historias de usuario</h3>
+<h3 id="sec-18">6.3 Historias de usuario</h3>
 <table>
   <tr><th>ID</th><th>Historia</th><th>Prioridad</th><th>Prueba independiente</th><th>Escenarios</th></tr>
   <tr><td>US1</td><td><b>Consultar noticias y agenda pública.</b> Un visitante lista y filtra noticias (general/base/senior), abre el detalle y envía una solicitud «Quiero unirme» sin iniciar sesión</td><td>P1 (MVP)</td><td>Con datos simulados, listar, filtrar, abrir y enviar solicitud sin sesión</td><td>6</td></tr>
@@ -258,7 +306,7 @@
   <tr><td>US5</td><td><b>Gestionar publicaciones y material.</b> Admin crea noticias y gestiona contactos; entrenador/admin emiten avisos; material actualiza equipaciones</td><td>P3</td><td>Peticiones positivas y negativas por rol en cada escritura</td><td>6</td></tr>
 </table>
 
-<h3>6.4 Requisitos funcionales (27)</h3>
+<h3 id="sec-19">6.4 Requisitos funcionales (27)</h3>
 <table>
   <tr><th>ID</th><th>Requisito (resumen)</th></tr>
   <tr><td>FR-001</td><td>Listar noticias públicas y filtrar por general, base y senior</td></tr>
@@ -290,7 +338,7 @@
   <tr><td>FR-027</td><td>Estado real por unidad; trazabilidad de asignación, devolución y limpieza en prendas reutilizables</td></tr>
 </table>
 
-<h3>6.5 Matriz de permisos</h3>
+<h3 id="sec-20">6.5 Matriz de permisos</h3>
 <table>
   <tr><th>Operación</th><th>Público</th><th>Jugador / familiar</th><th>Entrenador</th><th>Personal material</th><th>Admin</th></tr>
   <tr><td>Leer noticias publicadas</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
@@ -308,7 +356,7 @@
   <tr><td>Seguimiento de contacto</td><td>No</td><td>No</td><td>No</td><td>No</td><td>Sí</td></tr>
 </table>
 
-<h3>6.6 Códigos de error estándar</h3>
+<h3 id="sec-21">6.6 Códigos de error estándar</h3>
 <table>
   <tr><th>HTTP</th><th>Código</th><th>Uso</th></tr>
   <tr><td>400</td><td><code>VALIDACION_INVALIDA</code></td><td>Campo ausente, formato o valor fuera de catálogo</td></tr>
@@ -321,7 +369,7 @@
 </table>
 <p>Forma del cuerpo de error: <code>{ "error": { "codigo": "...", "mensaje": "...", "campos": [] } }</code></p>
 
-<h3>6.7 Casos límite definidos</h3>
+<h3 id="sec-22">6.7 Casos límite definidos</h3>
 <ul>
   <li>Valores fuera de catálogo o <code>limit</code> fuera de rango → 400.</li>
   <li>Aviso urgente sin <code>expiraEn</code> o sin destinatarios explícitos → 400. Aviso a colectivo sin lista de <code>userId</code> → 400.</li>
@@ -332,7 +380,7 @@
   <li>El familiar necesita que G1 confirme la relación en cada operación; G4 no guarda el vínculo.</li>
 </ul>
 
-<h3>6.8 Criterios de éxito medibles</h3>
+<h3 id="sec-23">6.8 Criterios de éxito medibles</h3>
 <table>
   <tr><th>ID</th><th>Criterio</th><th>¿Medible ya?</th></tr>
   <tr><td>SC-001</td><td>100 % de noticias filtrables por general/base/senior</td><td>Sí, con pruebas</td></tr>
@@ -350,8 +398,8 @@
 </table>
 
 <!-- ======================= 7 ======================= -->
-<h2 class="pb">7. Modelo de datos y ciclos de estado</h2>
-<h3>7.1 Entidades propias de G4</h3>
+<h2 class="pb" id="sec-24">7. Modelo de datos y ciclos de estado</h2>
+<h3 id="sec-25">7.1 Entidades propias de G4</h3>
 <table>
   <tr><th>Entidad</th><th>Campos principales</th><th>Catálogos / reglas</th></tr>
   <tr><td><b>Noticia</b></td><td>id, titulo, resumen, contenido, categoria, tipo, imagenUrl, cta {texto, url, externo}, autorUserId, publicada, fechaPublicacion, fechaActualizacion</td><td>categoria: general · base · senior. tipo: noticia · jornada_puertas_abiertas · acto_institucional. Solo <code>publicada=true</code> es pública</td></tr>
@@ -362,7 +410,7 @@
   <tr><td><b>IncidenciaMaterial</b></td><td>id, equipacionId, userIdReportante, userIdDeportista, tipo, descripcion, prioridad, estado, creadaEn, resueltaEn</td><td>tipo: rotura · desperfecto · perdida · talla_incorrecta · otro. prioridad: normal · urgente</td></tr>
 </table>
 
-<h3>7.2 Ciclos de estado</h3>
+<h3 id="sec-26">7.2 Ciclos de estado</h3>
 <h4>Equipación reutilizable</h4>
 <pre>limpia_lista → asignada → pendiente_devolucion → pendiente_lavar → en_lavado → limpia_lista
 (otros estados posibles: pendiente, incidencia, baja)
@@ -379,8 +427,8 @@
 · Solo administrador. Se registran actor y fecha. Cualquier otra transición → 409.</pre>
 
 <!-- ======================= 8 ======================= -->
-<h2>8. Contratos de API REST y de eventos</h2>
-<h3>8.1 Los 12 endpoints REST</h3>
+<h2 id="sec-27">8. Contratos de API REST y de eventos</h2>
+<h3 id="sec-28">8.1 Los 12 endpoints REST</h3>
 <table>
   <tr><th>Método</th><th>Ruta</th><th>Quién</th><th>Para qué</th></tr>
   <tr><td>GET</td><td><code>/api/comunicacion/noticias</code></td><td>Público</td><td>Listar noticias/agenda (filtro <code>categoria</code>, <code>page</code>, <code>limit</code> ≤100)</td></tr>
@@ -398,10 +446,10 @@
 </table>
 <p>Convenciones: colecciones con <code>items, page, limit, total</code>; fechas ISO 8601 con zona; IDs opacos; el <code>userId</code>/rol siempre se toma de la sesión, nunca del cliente. Cada endpoint debe tener como mínimo 5 tipos de prueba: válida, payload incorrecto, sin autenticar, rol/ámbito no autorizado y dependencia caída.</p>
 
-<h3>8.2 Frontera con G1</h3>
+<h3 id="sec-29">8.2 Frontera con G1</h3>
 <p>G4 consume de G1 por REST: identidad autenticada (<code>userId</code>, rol, ámbito), validación de la relación familiar–deportista y alertas normalizadas de la Conselleria (<code>origen=fuente_conselleria</code> con <code>fuenteExternaId</code>). G4 nunca llama a la Conselleria directamente.</p>
 
-<h3>8.3 Eventos de G2 y G3 (borrador v1.0)</h3>
+<h3 id="sec-30">8.3 Eventos de G2 y G3 (borrador v1.0)</h3>
 <table>
   <tr><th>Evento</th><th>Emisor</th><th>Payload</th><th>G4 lo convierte en</th></tr>
   <tr><td><code>evento.cambiado</code></td><td>G2</td><td><code>{eventId, destinatarios[], texto}</code></td><td>Aviso <code>origen=evento_g2</code>, <code>tipo=actividad</code>, destinatarios = <code>userIdsDestino</code></td></tr>
@@ -411,8 +459,8 @@
 <div class="box warn">El campo <code>eventId</code> en <code>cuota.vence</code> es una <b>propuesta de G4</b>: la Constitución solo define <code>{userId, fecha}</code>. G3 tiene que aprobarlo antes de la integración real.</div>
 
 <!-- ======================= 9 ======================= -->
-<h2 class="pb">9. Plan técnico de implementación</h2>
-<h3>9.1 Estructura de carpetas objetivo (aún no creada)</h3>
+<h2 class="pb" id="sec-31">9. Plan técnico de implementación</h2>
+<h3 id="sec-32">9.1 Estructura de carpetas objetivo (aún no creada)</h3>
 <pre>backend/
 ├── ValenciaRugby.G4.sln
 ├── src/modules/comunicacion-equipaciones/
@@ -427,7 +475,7 @@ frontend/
 ├── src/modules/comunicacion-equipaciones/ (api/ · i18n/ · ui/)
 └── tests/ (acceptance/ · e2e/)</pre>
 
-<h3>9.2 Comprobación contra la Constitución (hecha en el plan)</h3>
+<h3 id="sec-33">9.2 Comprobación contra la Constitución (hecha en el plan)</h3>
 <table>
   <tr><th>Puerta</th><th>Resultado</th><th>Motivo</th></tr>
   <tr><td>Fidelidad al dominio y alcance</td><td><span class="tag t-ok">PASS</span></td><td>Seis entidades propias, sin asumir datos de otros</td></tr>
@@ -444,7 +492,7 @@ frontend/
 </table>
 <p>Conclusión del plan: <b>diseño alineado y listo para generar tareas; la salida a producción no está autorizada hasta cerrar las puertas condicionales.</b></p>
 
-<h3>9.3 Decisiones técnicas ya tomadas (research.md)</h3>
+<h3 id="sec-34">9.3 Decisiones técnicas ya tomadas (research.md)</h3>
 <ul>
   <li>Diseño contract-first con el stack obligatorio; el proveedor de base de datos lo decide el proyecto, no G4.</li>
   <li>Las vistas consumen el sistema de diseño compartido; no hay tema propio de G4.</li>
@@ -458,10 +506,10 @@ frontend/
 </ul>
 
 <!-- ======================= 10 ======================= -->
-<h2 class="pb">10. Backlog de tareas (69) y estado</h2>
+<h2 class="pb" id="sec-35">10. Backlog de tareas (69) y estado</h2>
 <div class="box info">Estado actual: <b>ninguna tarea está completada</b> (todas aparecen como <code>[ ]</code> en <code>tasks.md</code>). <code>[P]</code> = se puede hacer en paralelo con otras tareas. Las pruebas se escriben antes que la implementación en cada historia.</div>
 
-<h3>10.1 Resumen por fase</h3>
+<h3 id="sec-36">10.1 Resumen por fase</h3>
 <table>
   <tr><th>Fase</th><th>Contenido</th><th>Tareas</th><th>Nº</th><th>Hechas</th></tr>
   <tr><td>1. Setup</td><td>Esqueletos y decisiones de proyecto</td><td>T001–T009</td><td>9</td><td>0</td></tr>
@@ -475,7 +523,7 @@ frontend/
   <tr><td colspan="3"><b>Total</b></td><td><b>69</b></td><td><b>0</b></td></tr>
 </table>
 
-<h3>10.2 Orden de dependencias</h3>
+<h3 id="sec-37">10.2 Orden de dependencias</h3>
 <pre>Fase 1 → Fase 2
             ├── US1 (P1) ──┐
             ├── US2 (P1) ──┤
@@ -484,7 +532,7 @@ frontend/
             US1…US5 → Fase 8 (Polish)</pre>
 <p>US1, US2 y US3 pueden hacerse en paralelo tras la Fase 2. US4 necesita el modelo de equipación de US3; US5 necesita los modelos de noticia y contacto de US1.</p>
 
-<h3>10.3 Detalle de tareas</h3>
+<h3 id="sec-38">10.3 Detalle de tareas</h3>
 <h4>Fase 1 – Setup</h4>
 <table>
   <tr><th>ID</th><th>Tarea</th><th>Estado</th></tr>
@@ -595,7 +643,7 @@ frontend/
 </table>
 
 <!-- ======================= 11 ======================= -->
-<h2 class="pb">11. Decisiones pendientes y bloqueos</h2>
+<h2 class="pb" id="sec-39">11. Decisiones pendientes y bloqueos</h2>
 <p>Estas decisiones <b>no se pueden resolver dentro del código</b> (Principio X). Algunas bloquean solo la integración real o la salida a producción; el desarrollo con mocks puede avanzar.</p>
 <table>
   <tr><th>#</th><th>Decisión</th><th>Responsable</th><th>Qué bloquea</th><th>Tarea</th></tr>
@@ -621,7 +669,7 @@ frontend/
 </ul>
 
 <!-- ======================= 12 ======================= -->
-<h2>12. Riesgos, incoherencias y observaciones detectadas</h2>
+<h2 id="sec-40">12. Riesgos, incoherencias y observaciones detectadas</h2>
 <p>Revisando todos los documentos he encontrado estos puntos, que conviene tratar en la próxima reunión del equipo:</p>
 <table>
   <tr><th>#</th><th>Observación</th><th>Impacto</th><th>Recomendación</th></tr>
@@ -630,14 +678,14 @@ frontend/
   <tr><td>3</td><td>La Constitución v1.4.0 <b>no está ratificada</b> (fecha de ratificación «TODO»)</td><td><span class="tag t-pend">Medio</span></td><td>Pedir la aprobación formal del equipo/profesor</td></tr>
   <tr><td>4</td><td>Transporte de eventos: la Constitución nombra Azure Service Bus; la spec de G4 decide no presuponerlo</td><td><span class="tag t-pend">Medio</span></td><td>Cerrar en T007 y actualizar ambos documentos</td></tr>
   <tr><td>5</td><td><code>research.md</code> enlaza una guía <code>club-rugby-design-system</code> (<code>../../SKILL.md</code>) que <b>no está en la carpeta</b></td><td><span class="tag t-pend">Medio</span> – el sistema de diseño solo está descrito en la Constitución</td><td>Localizar el archivo o la librería de componentes compartida y decidir quién la mantiene</td></tr>
-  <tr><td>6</td><td>No consta que se haya ejecutado <code>/speckit-analyze</code></td><td><span class="tag t-pend">Medio</span></td><td>Ejecutarlo antes de implementar para detectar incoherencias como la del punto 2</td></tr>
+  <tr><td>6</td><td>Resultados de <code>/speckit-analyze</code> (25/11): faltan tareas de <b>prueba de restauración de copias (C1)</b>, <b>redacción de datos personales en logs/errores (C2)</b>, mapeo del 6º usuario mock con G1 (C3), unificar ruta <code>T031/T038</code> (I1) y evidencias SC-006/007/008 (U1–U3)</td><td><span class="tag t-no">Crítico (C1, C2)</span> / <span class="tag t-pend">Medio</span></td><td>Incorporados en la planificación y guía paso a paso (docs 02 y 03) antes de habilitar datos reales</td></tr>
   <tr><td>7</td><td>La spec sigue con estado «Draft»</td><td><span class="tag t-cond">Bajo</span></td><td>Marcarla como aprobada tras la revisión del equipo</td></tr>
   <tr><td>8</td><td>El rol <code>familiar</code> está usado en la spec pero la Constitución lo tiene como decisión pendiente</td><td><span class="tag t-pend">Medio</span></td><td>Confirmar con G1 el catálogo de roles</td></tr>
   <tr><td>9</td><td>G4 depende de que G1 publique pronto el contrato de identidad y su mock</td><td><span class="tag t-pend">Medio</span></td><td>Seguir el avance de G1 en los Scrum of Scrums; mientras, usar los 6 usuarios de prueba</td></tr>
 </table>
 
 <!-- ======================= 12 bis ======================= -->
-<h2 class="pb">12 bis. Acuerdos de coordinación entre Scrum Masters (24/11/2026)</h2>
+<h2 class="pb" id="sec-41">12 bis. Acuerdos de coordinación entre Scrum Masters (24/11/2026)</h2>
 <p>El 24 de noviembre los Scrum Masters de los cuatro grupos elaboraron el documento «Dependencias y planificación global (22 dic)». Sus conclusiones principales:</p>
 <ul>
   <li><b>Entrega final:</b> los cuatro módulos integrados el <b>22 de diciembre</b>.</li>
@@ -660,10 +708,11 @@ frontend/
   <tr><td>9</td><td><code>cuota.vence</code></td><td>G3 confirma esta semana; G4 usa eventos simulados</td><td>Consumidor con emisor simulado</td><td>30 nov</td></tr>
   <tr><td>10</td><td><code>evento.cambiado</code></td><td>G2 lo emite con <code>eventId</code> y destinatarios; si no, avisos manuales</td><td>Consumidor con emisor simulado</td><td>30 nov</td></tr>
 </table>
+<p><b>Actualización tras revisar el spec completo de G2 (<code>001-gestion-deportiva</code>):</b> se confirma que G2 usa la Constitución v1.2.0 (sin el sistema de diseño de la v1.4.0), que no contempla emitir <code>evento.cambiado</code> (solo metadatos mínimos por FR-029), que cree que G4 necesita deportistas de G2 para equipaciones (no es así: G4 solo usa <code>userId</code> de G1) y que su FR-024 prohíbe al entrenador enviar comunicaciones en v1 (lo que refuerza la necesidad de aclarar si en G4 el entrenador puede mandar avisos urgentes).</p>
 <p>El detalle de cómo se aplica todo esto, la planificación hasta el 22 de diciembre y el reparto del trabajo están en el documento <b>02 – Planificación y reparto del trabajo</b>.</p>
 
 <!-- ======================= 13 ======================= -->
-<h2 class="pb">13. Próximos pasos recomendados para el siguiente sprint</h2>
+<h2 class="pb" id="sec-42">13. Próximos pasos recomendados para el siguiente sprint</h2>
 <ol>
   <li><b>Higiene del proyecto:</b> crear el repositorio Git, primera subida con toda la documentación y rama <code>001-comunicacion-equipaciones</code>.</li>
   <li><b>Revisión de coherencia:</b> ejecutar <code>/speckit-analyze</code> y resolver la duda del entrenador y los avisos (riesgo 2).</li>
@@ -681,7 +730,7 @@ frontend/
 
 <div class="box ok"><b>Definición de «Hecho» (Definition of Done) que marca la Constitución:</b> una tarea solo está terminada si tiene pruebas automatizadas (incluidas las de acceso denegado), cumple el contrato, los mocks tienen la misma forma que lo real, muestra estados de carga/vacío/error/éxito, supera el checklist visual y de accesibilidad, no tiene secretos ni datos personales en el código, y se documenta qué criterios se verificaron y qué queda pendiente.</div>
 
-<h3>Cómo usar Spec Kit para continuar</h3>
+<h3 id="sec-43">Cómo usar Spec Kit para continuar</h3>
 <p>Desde GitHub Copilot en la carpeta del proyecto se dispone de estos comandos (skills ya instaladas):</p>
 <table>
   <tr><th>Comando</th><th>Uso</th></tr>
@@ -694,7 +743,7 @@ frontend/
 </table>
 
 <!-- ======================= 14 ======================= -->
-<h2>14. Glosario</h2>
+<h2 id="sec-44">14. Glosario</h2>
 <table>
   <tr><th>Término</th><th>Significado</th></tr>
   <tr><td>G1 / G2 / G3 / G4</td><td>Grupos del proyecto: Infraestructura / Gestión Deportiva / Socios y Cuotas / Comunicaciones y Equipaciones</td></tr>

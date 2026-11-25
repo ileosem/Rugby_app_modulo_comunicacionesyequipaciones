@@ -20,21 +20,38 @@
 </div>
 
 <h2>Índice</h2>
-<ol>
-  <li><b>De un vistazo:</b> orden de ejecución, qué va en paralelo y qué está bloqueado</li>
-  <li><b>¿Qué me toca hacer a mí?</b> (resumen rápido por persona)</li>
-  <li><b>Reglas de la Constitución:</b> programas obligatorios y forma de trabajar</li>
-  <li>Diccionario rápido (para entender las palabras técnicas en 1 minuto)</li>
-  <li><b>Paso 0 (Hoy, 25–26 nov):</b> Preparar la carpeta compartida (Git)</li>
-  <li><b>Sprint 0 (25–30 nov):</b> Crear las cajas vacías y los acuerdos</li>
-  <li><b>Sprint 1 (1–6 dic):</b> Base de datos, permisos y pruebas</li>
-  <li><b>Sprint 2 (7–15 dic):</b> Programar las pantallas, la API y el Word de DCU</li>
-  <li><b>Sprint 3 (14–22 dic):</b> Conectar con los otros grupos y entrega final</li>
-  <li>Guía fácil para rellenar el Word de DCU (en paralelo desde hoy hasta el 15 dic)</li>
+<ol class="toc">
+<li><a href="#sec-1">1. De un vistazo: orden de ejecución y dependencias</a>
+<ul>
+<li><a href="#sec-2">Tabla de bloqueos: ¿Qué NO puede empezar hasta que termine otra cosa?</a></li>
+</ul></li>
+<li><a href="#sec-3">2. ¿Qué me toca hacer a mí? (Resumen rápido)</a></li>
+<li><a href="#sec-4">3. Reglas de la Constitución: programas y forma de trabajar (OBLIGATORIO)</a></li>
+<li><a href="#sec-5">4. Diccionario rápido (1 minuto)</a></li>
+<li><a href="#sec-6">4. Paso 0 (25–27 nov): PRIMERO cerrar dependencias, cambiar nombres y crear Git</a>
+<ul>
+<li><a href="#sec-7">5.1 · Qué se resuelve primero (Irene, 25–27 nov)</a></li>
+<li><a href="#sec-8">5.2 · Qué SÍ podemos avanzar EN PARALELO mientras esperamos respuesta de G1, G2 y G3 (25–27 nov)</a></li>
+</ul></li>
+<li><a href="#sec-9">6. Sprint 0 (28–30 nov): Contratos, mocks y NuGet (ya con nombres corregidos)</a>
+<ul>
+<li><a href="#sec-10">6.1 · Irene: Usuario falso de pruebas (mock G1)</a></li>
+<li><a href="#sec-11">6.2 · Carlota (con apoyo de Giorgia): Crear el servidor (.NET)</a></li>
+<li><a href="#sec-12">6.3 · Juan Carlos: Crear el paquete NuGet de mensajes para G2 y G3</a></li>
+<li><a href="#sec-13">6.4 · Nicolás: Crear la web/app (React + Playwright)</a></li>
+</ul></li>
+<li><a href="#sec-14">6. Sprint 1 (1–6 dic): Base de datos, seguridad y pruebas</a>
+<ul>
+<li><a href="#sec-15">Paso 1 (1–3 dic) · 🔒 Carlota crea la Base de Datos y los errores comunes</a></li>
+<li><a href="#sec-16">Paso 2 (3–6 dic) · ⚡ Todos en paralelo: sus tablas y sus pruebas</a></li>
+</ul></li>
+<li><a href="#sec-17">7. Sprint 2 (7–15 dic): Programar todo y rellenar el Word</a></li>
+<li><a href="#sec-18">9. Sprint 3 (14–22 dic): Conectar con los otros grupos y entrega final</a></li>
+<li><a href="#sec-19">10. Guía fácil para rellenar el Word de DCU (15 de diciembre)</a></li>
 </ol>
 
 <!-- ======================= 1 ======================= -->
-<h2>1. De un vistazo: orden de ejecución y dependencias</h2>
+<h2 id="sec-1">1. De un vistazo: orden de ejecución y dependencias</h2>
 <p>Esta es la regla más importante para no pisarnos ni quedarnos parados:</p>
 
 <pre style="font-size:9pt; line-height:1.5;">
@@ -77,7 +94,7 @@
    └── Conectar con G1/G2/G3 reales, corregir fallos y entrega final el 22 de diciembre
 </pre>
 
-<h3>Tabla de bloqueos: ¿Qué NO puede empezar hasta que termine otra cosa?</h3>
+<h3 id="sec-2">Tabla de bloqueos: ¿Qué NO puede empezar hasta que termine otra cosa?</h3>
 <table>
   <tr><th>Lo que quieres hacer</th><th>🔒 No puedes empezar hasta que…</th><th>¿Por qué?</th></tr>
   <tr><td>Clonar y trabajar en equipo</td><td><b>Irene</b> cree el repositorio Git</td><td>Sin repo compartido cada uno tendría los archivos por separado</td></tr>
@@ -91,7 +108,7 @@
 </table>
 
 <!-- ======================= 2 ======================= -->
-<h2 class="pb">2. ¿Qué me toca hacer a mí? (Resumen rápido)</h2>
+<h2 class="pb" id="sec-3">2. ¿Qué me toca hacer a mí? (Resumen rápido)</h2>
 <table>
   <tr><th>Persona</th><th>En 1 frase, ¿qué es lo tuyo?</th><th>Empiezas el…</th></tr>
   <tr class="p1"><td><b>Irene</b> (SM)</td><td>Crear el Git, hablar con los otros grupos, hacer el login falso de pruebas, poner los permisos y coordinar el Word y la entrega del 15 dic.</td><td>25 nov (ya)</td></tr>
@@ -102,7 +119,7 @@
 </table>
 
 <!-- ======================= 3 ======================= -->
-<h2>3. Reglas de la Constitución: programas y forma de trabajar (OBLIGATORIO)</h2>
+<h2 id="sec-4">3. Reglas de la Constitución: programas y forma de trabajar (OBLIGATORIO)</h2>
 <div class="box danger"><b>Regla de oro para todo el equipo:</b> La Constitución del proyecto (<code>.specify/memory/constitution.md</code> v1.4.0) manda sobre todo. <b>No podéis cambiar de programas ni saltaros estas normas</b> salvo aprobación oficial de todos los grupos.</div>
 
 <h4>Programas y tecnologías obligatorias que tenéis que usar</h4>
@@ -128,7 +145,7 @@
 </ul>
 
 <!-- ======================= 4 ======================= -->
-<h2>4. Diccionario rápido (1 minuto)</h2>
+<h2 id="sec-5">4. Diccionario rápido (1 minuto)</h2>
 <ul>
   <li><b>Base de Datos (BD):</b> El archivador donde se guardan los datos para que no se borren al apagar el ordenador. Cada grupo (G1, G2, G3, G4) tiene su propio archivador y nadie puede abrir el del vecino.</li>
   <li><b>API REST (Endpoints):</b> La «ventanilla» por la que la web pide o envía datos a la base de datos. Cada ventanilla tiene una dirección (ej. <code>/api/v1/comunicacion/noticias</code>).</li>
@@ -139,10 +156,10 @@
 </ul>
 
 <!-- ======================= 4 ======================= -->
-<h2 class="pb">4. Paso 0 (25–27 nov): PRIMERO cerrar dependencias, cambiar nombres y crear Git</h2>
+<h2 class="pb" id="sec-6">4. Paso 0 (25–27 nov): PRIMERO cerrar dependencias, cambiar nombres y crear Git</h2>
 <div class="box danger"><b>¡Muy importante!</b> Antes de programar endpoints, permisos, mocks o el paquete NuGet, hay que resolver los choques con G1, G2 y G3 y cambiar los nombres en nuestra documentación (<code>spec.md</code> y <code>rest-api.md</code>). Si no, programaremos con nombres viejos y habrá que cambiarlo todo después.</div>
 
-<h3>4.1 · Qué se resuelve primero (Irene, 25–27 nov)</h3>
+<h3 id="sec-7">5.1 · Qué se resuelve primero (Irene, 25–27 nov)</h3>
 <ol>
   <li><b>Irene envía los mensajes del Documento 04</b> a los Scrum Masters de G1, G2 y G3 para cerrar antes del viernes 27:
     <ul>
@@ -154,8 +171,18 @@
   <li><b>Irene y Carlota actualizan los nombres en los documentos de G4</b> (cambiar <code>administrador → club_admin</code>, <code>entrenador → coach</code>, <code>jugador → player</code>, <code>familiar → tutor</code>, <code>personal_material → kit_staff</code>, rutas a <code>/api/v1/…</code> y errores a <code>problem+json</code>).</li>
 </ol>
 
-<h3>4.2 · Qué SÍ podemos hacer a la vez mientras Irene cierra esos acuerdos (25–27 nov)</h3>
-<p><b>Responsable: Irene</b> (crea el Git) → luego <b>todos</b> instalan programas y crean las carpetas vacías:</p>
+<h3 id="sec-8">5.2 · Qué SÍ podemos avanzar EN PARALELO mientras esperamos respuesta de G1, G2 y G3 (25–27 nov)</h3>
+<div class="box ok"><b>¡Nadie tiene que quedarse parado!</b> Mientras Irene espera las respuestas de los otros grupos, los 5 podéis avanzar ya en todo lo que es 100 % interno de G4:
+<ul>
+  <li><b>Irene:</b> crea el repo Git, el tablero Scrum y redacta las Sec. 1 y 2 del Word de DCU.</li>
+  <li><b>Carlota:</b> crea la solución .NET 10 vacía y carpetas (<code>T001</code>, <code>T003</code>); crea las entidades/clases (<code>Noticia</code>, <code>SolicitudContacto</code>, <code>Equipacion</code>, <code>HistorialEquipacion</code>, <code>IncidenciaMaterial</code>, <code>Aviso</code>), los fixtures en español (<code>T024</code>, <code>T044</code>), la lógica pública de Noticias/«Quiero unirme» y las Sec. 6 y 7.4 del Word DCU.</li>
+  <li><b>Giorgia:</b> apoya a Carlota en el .NET, programa las reglas puras del ciclo de Equipaciones (reutilizables, bloqueo de lavado en no reutilizables, historial append-only) e Incidencias (estado <code>abierta</code> sin mutar prenda), y redacta el texto de Sec. 8 del Word DCU.</li>
+  <li><b>Juan Carlos:</b> prepara el proyecto <code>ValenciaRugby.G4.Contracts</code> en local (sin publicar el NuGet aún), la lógica de no duplicar avisos (idempotencia), maqueta la pantalla del Centro de Avisos con datos ficticios y redacta el texto de Sec. 7 del Word DCU.</li>
+  <li><b>Nicolás:</b> crea el proyecto React/TS + Playwright (<code>T002</code>), monta los colores de la Constitución (<code>#0F5B47</code>, <code>#F28C1B</code>), los 4 temas y componentes base, maqueta las vistas públicas (Noticias y «Quiero unirme») y redacta Sec. 5 y base de Sec. 10 del Word DCU.</li>
+</ul>
+<b>Lo único que espera a que contesten:</b> nombres finales de roles en permisos/mock (G1), <code>iss</code>/<code>aud</code> del token y vínculo tutor–menor (G1), formato <code>problem+json</code> y <code>/api/v1/</code> en OpenAPI (común), publicar el NuGet definitivo (G2/G3) y ámbito del entrenador (G2).</div>
+
+<p><b>Pasos para crear el repositorio Git (Irene primero → luego todos):</b></p>
 <ol>
   <li><b>Irene:</b> entra en GitHub y pulsa «New repository» (ej. <code>valencia-rugby-g4</code>).</li>
   <li>Abre PowerShell dentro de la carpeta del proyecto (<code>RUGBY-APP</code>) y copia estos comandos uno a uno (sirven para subir la documentación actual a GitHub y crear la rama de trabajo):
@@ -176,17 +203,17 @@ git checkout -b feat/mi-nombre-tarea</pre>
 </ol>
 
 <!-- ======================= 5 ======================= -->
-<h2>5. Sprint 0 (28–30 nov): Contratos, mocks y NuGet (ya con nombres corregidos)</h2>
+<h2 id="sec-9">6. Sprint 0 (28–30 nov): Contratos, mocks y NuGet (ya con nombres corregidos)</h2>
 <p>🔒 <b>Solo cuando el Paso 0 esté cerrado (roles, rutas y errores actualizados):</b><br>
 ⚡ <b>Los 4 bloques siguientes se hacen a la vez (en paralelo):</b></p>
 
-<h3>5.1 · Irene: Usuario falso de pruebas (mock G1)</h3>
+<h3 id="sec-10">6.1 · Irene: Usuario falso de pruebas (mock G1)</h3>
 <ol>
   <li>Cuando Carlota tenga las carpetas del servidor, crea el archivo <code>MockInfraestructuraClient.cs</code> con 6 usuarios falsos usando <b>los códigos de rol ya acordados con G1</b> (<code>club_admin</code>, <code>coach</code>, <code>player</code>, <code>tutor</code>, <code>kit_staff</code> y uno sin permiso) para que todos puedan probar sin esperar al G1 real.</li>
   <li>Asegúrate de que ese archivo falso <b>solo funcione en modo desarrollo</b> (nunca en producción).</li>
 </ol>
 
-<h3>5.2 · Carlota (con apoyo de Giorgia): Crear el servidor (.NET)</h3>
+<h3 id="sec-11">6.2 · Carlota (con apoyo de Giorgia): Crear el servidor (.NET)</h3>
 <ol>
   <li>Abre PowerShell en la carpeta raíz del proyecto y pega esto para crear la solución de servidor y los dos proyectos de pruebas:
     <pre>mkdir backend\src\modules\comunicacion-equipaciones -Force
@@ -204,7 +231,7 @@ dotnet sln backend\ValenciaRugby.G4.sln add backend\tests\integration\comunicaci
   <li><b>Comprobación:</b> ejecuta <code>dotnet test backend\ValenciaRugby.G4.sln</code>. Si pone «Correcto / Passed», ya está listo.</li>
 </ol>
 
-<h3>5.3 · Juan Carlos: Crear el paquete NuGet de mensajes para G2 y G3</h3>
+<h3 id="sec-12">6.3 · Juan Carlos: Crear el paquete NuGet de mensajes para G2 y G3</h3>
 <ol>
   <li>Crea una «cajita» de código compartido (Class Library):
     <pre>dotnet new classlib -n ValenciaRugby.G4.Contracts -o backend\src\contracts\ValenciaRugby.G4.Contracts
@@ -223,7 +250,7 @@ dotnet sln backend\ValenciaRugby.G4.sln add backend\src\contracts\ValenciaRugby.
   <li><b>Comprobación:</b> dentro de la carpeta <code>nupkgs</code> aparece el archivo <code>ValenciaRugby.G4.Contracts.1.0.0.nupkg</code>. Pásalo a G2 y G3 (por GitHub Packages o carpeta compartida).</li>
 </ol>
 
-<h3>5.4 · Nicolás: Crear la web/app (React + Playwright)</h3>
+<h3 id="sec-13">6.4 · Nicolás: Crear la web/app (React + Playwright)</h3>
 <ol>
   <li>En PowerShell, en la raíz del proyecto, crea la app web y el sistema de pruebas visuales:
     <pre>npm create vite@latest frontend -- --template react-ts
@@ -237,19 +264,19 @@ npx playwright install</pre>
 </ol>
 
 <!-- ======================= 6 ======================= -->
-<h2 class="pb">6. Sprint 1 (1–6 dic): Base de datos, seguridad y pruebas</h2>
+<h2 class="pb" id="sec-14">6. Sprint 1 (1–6 dic): Base de datos, seguridad y pruebas</h2>
 
-<h3>Paso 1 (1–3 dic) · 🔒 Carlota crea la Base de Datos y los errores comunes</h3>
+<h3 id="sec-15">Paso 1 (1–3 dic) · 🔒 Carlota crea la Base de Datos y los errores comunes</h3>
 <p><i>Mientras Carlota hace esto, Irene prepara las reglas de permisos, Nicolás monta los colores de la web y Juan Carlos/Giorgia diseñan sus tablas en papel.</i></p>
 <ol>
   <li>Instala en el proyecto API el conector de la base de datos acordada (Entity Framework Core).</li>
   <li>Crea el archivo <code>ComunicacionEquipacionesDbContext.cs</code> (el mapa de nuestras 6 tablas + tabla de eventos ya procesados).</li>
-  <li>Crea <code>ApiErrorMiddleware.cs</code> para que cuando algo falle, el servidor devuelva siempre un mensaje limpio en formato <code>problem+json</code> con nuestro código estable (ej. <code>PERMISO_INSUFICIENTE</code>).</li>
+  <li>Crea <code>ApiErrorMiddleware.cs</code> para que cuando algo falle, el servidor devuelva siempre un mensaje limpio en formato <code>problem+json</code> con nuestro código estable (ej. <code>PERMISO_INSUFICIENTE</code>). <b>Importante (C2):</b> añade un filtro/prueba para que en los logs y errores <b>nunca se impriman emails, teléfonos ni datos personales</b>.</li>
   <li>Configura en <code>Program.cs</code> que la API pida un «carnet digital» (token Bearer) en las rutas privadas.</li>
   <li><b>Comprobación:</b> ejecuta <code>dotnet ef migrations add InitialCreate</code> y <code>dotnet ef database update</code>. Deben crearse las tablas sin errores.</li>
 </ol>
 
-<h3>Paso 2 (3–6 dic) · ⚡ Todos en paralelo: sus tablas y sus pruebas</h3>
+<h3 id="sec-16">Paso 2 (3–6 dic) · ⚡ Todos en paralelo: sus tablas y sus pruebas</h3>
 <table>
   <tr><th>Quién</th><th>Qué hace paso a paso</th><th>Cómo sabe que está bien</th></tr>
   <tr><td><b>Irene</b></td><td>1. Crea <code>AuthorizationPolicies.cs</code>: dice qué rol puede entrar en qué ruta.<br>2. Crea <code>FoundationContractTests.cs</code>: prueba que si alguien intenta hacerse pasar por admin enviando un dato falso desde el navegador, el servidor le dice <code>403 Prohibido</code>.</td><td>El test de «acceso falso denegado» pasa en verde.</td></tr>
@@ -260,7 +287,7 @@ npx playwright install</pre>
 </table>
 
 <!-- ======================= 7 ======================= -->
-<h2 class="pb">7. Sprint 2 (7–15 dic): Programar todo y rellenar el Word</h2>
+<h2 class="pb" id="sec-17">7. Sprint 2 (7–15 dic): Programar todo y rellenar el Word</h2>
 <div class="box warn">⚡ <b>Todo el equipo trabaja en paralelo.</b> El martes <b>8 de diciembre es festivo</b>. Objetivo: terminar el código el viernes 11 / sábado 12 para dedicar el 13–14 a capturas, pruebas con usuarios y el Word de DCU.</div>
 
 <table>
@@ -300,14 +327,14 @@ npx playwright install</pre>
 </table>
 
 <!-- ======================= 8 ======================= -->
-<h2>8. Sprint 3 (14–22 dic): Conectar con los otros grupos y entrega final</h2>
+<h2 id="sec-18">9. Sprint 3 (14–22 dic): Conectar con los otros grupos y entrega final</h2>
 <ol>
   <li><b>14–18 dic (Integración):</b> Irene, Carlota y Juan Carlos cambian la dirección de pruebas por la real de G1. Si G2 y G3 tienen listos sus eventos reales, los conectamos; si no, hacemos la demo con nuestro emisor simulado. Nicolás mete nuestras pantallas dentro del menú general de G1.</li>
-  <li><b>18–21 dic (Pruebas finales):</b> Irene pasa las pruebas de regresión de permisos y los 12 escenarios del <code>quickstart.md</code>. Juan Carlos comprueba que ningún contrato haya cambiado. Todos arreglan los últimos fallos.</li>
+  <li><b>18–21 dic (Pruebas finales):</b> Irene pasa las pruebas de regresión de permisos, simula la caída de G1/G2/G3 por separado (SC-006) y ejecuta los 12 escenarios del <code>quickstart.md</code>. Juan Carlos comprueba que ningún contrato haya cambiado y unifica sus pruebas en <code>AvisoSourceAndIdempotencyTests.cs</code>. Carlota hace la <b>prueba de copia y restauración de la Base de Datos (C1)</b> antes de datos reales. Nicolás guarda la evidencia del checklist visual por pantalla y 4 temas.</li>
   <li><b>22 dic:</b> Entrega final de los 4 módulos juntos.</li>
 </ol>
 
-<h2>10. Guía fácil para rellenar el Word de DCU (15 de diciembre)</h2>
+<h2 id="sec-19">10. Guía fácil para rellenar el Word de DCU (15 de diciembre)</h2>
 <div class="box ok"><b>¡No hace falta esperar a terminar el código!</b> Todo lo que es explicación, usuarios, diseño de la Constitución y casos de uso ya se puede escribir <b>en paralelo desde hoy (25 nov)</b>. Solo las capturas y pruebas con usuarios esperan a las pantallas (12–14 dic).</div>
 <table>
   <tr><th>Apartado del Word</th><th>Quién</th><th>¿Cuándo se hace?</th><th>Qué escribir (resumen muy claro)</th></tr>

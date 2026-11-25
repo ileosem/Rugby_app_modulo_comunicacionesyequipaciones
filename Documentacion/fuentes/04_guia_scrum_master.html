@@ -21,16 +21,22 @@
 </div>
 
 <h2>Índice</h2>
-<ol>
-  <li>Problemas que G4 puede solucionar <b>por su cuenta</b> (sin esperar a nadie)</li>
-  <li>Dependencias que requieren <b>sí o sí</b> a otros grupos (G1, G2, G3) — detalle + mensaje para enviarles</li>
-  <li>Resumen de los 11 choques entre grupos (del documento del 24/11)</li>
-  <li>Problemas técnicos o internos que pueden surgir y su solución («Si pasa X → haz Y»)</li>
-  <li>Reglas de oro de traspaso (si cambia la Scrum Master)</li>
+<ol class="toc">
+<li><a href="#sec-1">1. Problemas que G4 soluciona POR SU CUENTA (cero bloqueos)</a></li>
+<li><a href="#sec-2">2. Dependencias que SÍ O SÍ requieren a otros grupos</a>
+<ul>
+<li><a href="#sec-3">2.1 · Con G1 (Infraestructura) — CRÍTICO</a></li>
+<li><a href="#sec-4">2.2 · Con G2 (Gestión Deportiva) — MEDIO</a></li>
+<li><a href="#sec-5">2.3 · Con G3 (Socios y Cuotas) — MEDIO</a></li>
+<li><a href="#sec-6">2.4 · Con los 4 grupos a la vez (Decisión global)</a></li>
+</ul></li>
+<li><a href="#sec-7">3. Resumen de los 11 choques (referencia rápida)</a></li>
+<li><a href="#sec-8">4. Otros problemas que pueden surgir y su solución</a></li>
+<li><a href="#sec-9">5. Reglas de oro por si cambia la Scrum Master</a></li>
 </ol>
 
 <!-- ======================= 1 ======================= -->
-<h2>1. Problemas que G4 soluciona POR SU CUENTA (cero bloqueos)</h2>
+<h2 id="sec-1">1. Problemas que G4 soluciona POR SU CUENTA (cero bloqueos)</h2>
 <p>Estos puntos parecían dependencias, pero <b>no tienes que esperar a ningún grupo ni pedirles permiso</b>. Los decidimos y hacemos nosotros:</p>
 
 <table>
@@ -44,10 +50,10 @@
 </table>
 
 <!-- ======================= 2 ======================= -->
-<h2 class="pb">2. Dependencias que SÍ O SÍ requieren a otros grupos</h2>
+<h2 class="pb" id="sec-2">2. Dependencias que SÍ O SÍ requieren a otros grupos</h2>
 <p>Aquí es donde <b>no podemos avanzar solos del todo</b>. Para cada grupo tienes: cuál es el problema, qué necesita exactamente G4 y un <b>mensaje listo para copiar y enviárselo</b>.</p>
 
-<h3>2.1 · Con G1 (Infraestructura) — <span class="tag t-no">CRÍTICO</span></h3>
+<h3 id="sec-3">2.1 · Con G1 (Infraestructura) — <span class="tag t-no">CRÍTICO</span></h3>
 
 <h4>Problema A: Nombres de roles, formato de errores, rutas y tokens (Choques #1, #3 y #7)</h4>
 <ul>
@@ -74,13 +80,23 @@
 </ul>
 
 <div class="box info"><b>Mensaje listo para enviar al Scrum Master de G1:</b><br>
-<i>«Hola, soy Irene (SM de G4). Para cerrar el sprint 0 y publicar nuestros contratos el 30 nov necesitamos confirmar 4 cosas con vosotros antes del viernes 27:<br>
+<i>«Hola, soy Irene (SM de G4). Para cerrar el sprint 0 y publicar nuestros contratos el 30 nov necesitamos confirmar 5 cosas con vosotros antes del viernes 27:<br>
 1) G4 adopta vuestros nombres de roles (<code>club_admin</code>, <code>coach</code>, <code>player</code>, <code>tutor</code>, <code>kit_staff</code>), las rutas <code>/api/v1/</code> y el formato <code>application/problem+json</code>.<br>
 2) ¿Qué valores exactos tendrán <code>iss</code> y <code>aud</code> en vuestros tokens JWT para G4, y en qué claim viene el rol?<br>
 3) Para que un tutor vea la equipación de su hijo, necesitamos que publiquéis un endpoint REST de solo lectura (ej. <code>GET /api/v1/identity/users/{id}/dependents</code>) que devuelva los <code>userId</code> vinculados.<br>
-4) ¿Vais a publicar un paquete NuGet con los DTOs de identidad/token y cuándo tendréis el mock (30 nov) y el servidor real (9 dic)?»</i></div>
+4) ¿Cuál es el 6º perfil de los 6 usuarios de prueba de la Constitución (ej. <code>member</code> / socio no jugador) para que nuestros mocks coincidan al 100 %?<br>
+5) ¿Vais a publicar un paquete NuGet con los DTOs de identidad/token y cuándo tendréis el mock (30 nov) y el servidor real (9 dic)?»</i></div>
 
-<h3 class="pb">2.2 · Con G2 (Gestión Deportiva) — <span class="tag t-pend">MEDIO</span></h3>
+<h3 class="pb" id="sec-4">2.2 · Con G2 (Gestión Deportiva) — <span class="tag t-pend">MEDIO</span></h3>
+
+<div class="box warn"><b>Novedades al revisar el spec completo de G2 (<code>001-gestion-deportiva</code>):</b>
+<ul>
+  <li><b>Constitución antigua:</b> el spec de G2 cita la <b>v1.2.0</b> (aún no incluye el Sistema de Diseño común de la v1.4.0). Hay que pedirles que se actualicen a la v1.4.0.</li>
+  <li><b>Equipaciones:</b> G2 cree que G4 puede necesitar sus IDs de deportistas para equipaciones. <b>Aclarárselo:</b> G4 solo usa el <code>userId</code> de G1, no necesita <code>deportistaId</code> de G2.</li>
+  <li><b>Evento <code>evento.cambiado</code>:</b> su spec <b>no menciona emitir eventos</b>; solo ofrece identificadores/metadatos mínimos por contrato (FR-029). Además, G2 tiene 6 historias P1 y 8 decisiones abiertas, así que es probable que no llegue a emitirlo para el 15 dic.</li>
+  <li><b>Ámbitos:</b> G2 también esperaba que G1 le diera los ámbitos, aunque quien realmente guarda qué entrenador lleva qué equipo es G2. Gracias a su <b>FR-029</b>, encaja perfectamente que G2 nos dé un endpoint de solo lectura con los equipos/jugadores de un entrenador.</li>
+  <li><b>Entrenador y avisos:</b> el spec de G2 (US6 y FR-024) dice que en la v1 el entrenador es solo de consulta y no envía comunicaciones. Confirma la duda que tenemos en G4: hay que decidir si en G4 el <code>coach</code> manda avisos urgentes o solo <code>club_admin</code>.</li>
+</ul></div>
 
 <h4>Problema D: Ámbitos de entrenador y equipo (Choque #2)</h4>
 <ul>
@@ -94,12 +110,15 @@
   <li><b>Qué necesita G4 de G2:</b> que G2 instale nuestro paquete NuGet <code>ValenciaRugby.G4.Contracts</code> y emita el evento <code>evento.cambiado</code> con <code>eventId</code>, <code>destinatarios</code> (lista de <code>userId</code>) y <code>texto</code>. También acordar cómo nos lo envían (cola, HTTP webhook, o si no llegan para el 15 dic, dejarlo simulado).</li>
 </ul>
 
-<div class="box info"><b>Mensaje listo para enviar al Scrum Master de G2:</b><br>
-<i>«Hola, soy Irene (SM de G4). Necesitamos cerrar dos puntos con vosotros antes del 30 nov:<br>
-1) <b>Ámbitos:</b> para comprobar si un entrenador tiene permiso sobre un jugador/equipo en Equipaciones y Avisos, necesitamos un endpoint REST vuestro de solo lectura donde enviemos el <code>userId</code> y nos devolváis sus equipos/deportistas autorizados.<br>
-2) <b>Evento <code>evento.cambiado</code>:</b> G4 va a publicar el paquete NuGet <code>ValenciaRugby.G4.Contracts</code> con el molde del evento (<code>eventId</code>, <code>destinatarios</code>, <code>texto</code>). ¿Podéis emitirlo cuando cambie una actividad, y por qué medio (HTTP o cola)? Si no os da tiempo para el 15 dic, avisadnos para dejarlo en G4 con avisos manuales y eventos simulados.»</i></div>
+<div class="box info"><b>Mensaje listo para enviar al Scrum Master de G2 (actualizado tras leer su spec):</b><br>
+<i>«Hola, soy Irene (SM de G4). He revisado vuestro spec de G2 para alinear dependencias antes del 30 nov:<br>
+1) <b>Constitución:</b> vemos que citáis la v1.2.0; confirmemos usar la <b>v1.4.0</b> para compartir los colores y componentes del sistema de diseño.<br>
+2) <b>Equipaciones:</b> en vuestro spec ponéis que G4 podría necesitar deportistas de G2 para equipaciones, pero no hace falta: G4 usa solo el <code>userId</code> de G1.<br>
+3) <b>Ámbitos (FR-029):</b> como vosotros guardáis qué entrenador lleva qué equipo, ¿podéis publicar un endpoint REST de solo lectura (ej. <code>GET /api/v1/deportiva/users/{userId}/scope</code>) para que G4 compruebe el ámbito de un entrenador?<br>
+4) <b>Evento <code>evento.cambiado</code>:</b> vemos que vuestro spec no incluye emitir eventos y tenéis mucha carga (6 P1). Si podéis emitirlo con nuestro NuGet <code>ValenciaRugby.G4.Contracts</code> genial; si no llegáis para el 15 dic, decidnoslo ya y G4 lo deja con avisos manuales + eventos simulados.<br>
+5) <b>Entrenador y avisos:</b> en vuestro FR-024 el entrenador no comunica; en nuestra spec sí manda avisos urgentes. Lo cerramos mañana en la reunión con todos.»</i></div>
 
-<h3>2.3 · Con G3 (Socios y Cuotas) — <span class="tag t-pend">MEDIO</span></h3>
+<h3 id="sec-5">2.3 · Con G3 (Socios y Cuotas) — <span class="tag t-pend">MEDIO</span></h3>
 
 <h4>Problema F: Evento <code>cuota.vence</code> y campo <code>eventId</code> (Choque #9)</h4>
 <ul>
@@ -111,14 +130,14 @@
 <i>«Hola, soy Irene (SM de G4). En nuestra spec de G4 consumimos el evento <code>cuota.vence</code> que emite G3. Para evitar avisos duplicados necesitamos añadir el campo <code>eventId</code> (un identificador único del evento) además de <code>userId</code> y <code>fecha</code>.<br>
 Vamos a publicar el paquete NuGet <code>ValenciaRugby.G4.Contracts</code> con esa clase ya hecha. ¿Podéis confirmar esta semana si incluiréis <code>eventId</code> y si llegaréis a emitirlo para el 15 dic (o lo dejamos simulado en nuestra entrega)?»</i></div>
 
-<h3>2.4 · Con los 4 grupos a la vez (Decisión global)</h3>
+<h3 id="sec-6">2.4 · Con los 4 grupos a la vez (Decisión global)</h3>
 <ul>
   <li><b>Versión de la Constitución:</b> confirmar que todos trabajamos con la <b>v1.4.0</b> (G3 citaba v1.0.0 y G2 v1.2.0) y poner fecha de ratificación.</li>
   <li><b>Contradicción del entrenador:</b> la spec de G4 permite al entrenador mandar avisos urgentes, pero la Constitución (sección G2) dice que en la v1 el entrenador no envía avisos generales. <b>Pregunta para la reunión:</b> «¿Mantenemos que el entrenador pueda mandar avisos urgentes de su equipo o lo restringimos solo a <code>club_admin</code> en esta v1?»</li>
 </ul>
 
 <!-- ======================= 3 ======================= -->
-<h2 class="pb">3. Resumen de los 11 choques (referencia rápida)</h2>
+<h2 class="pb" id="sec-7">3. Resumen de los 11 choques (referencia rápida)</h2>
 <table>
   <tr><th>#</th><th>Tema</th><th>¿Lo resolvemos solos o con otro grupo?</th><th>Con quién</th></tr>
   <tr><td>1</td><td>Nombres de roles distintos</td><td>Depende de otro grupo</td><td><b>G1</b> (+ G2)</td></tr>
@@ -135,7 +154,7 @@ Vamos a publicar el paquete NuGet <code>ValenciaRugby.G4.Contracts</code> con es
 </table>
 
 <!-- ======================= 4 ======================= -->
-<h2>4. Otros problemas que pueden surgir y su solución</h2>
+<h2 id="sec-8">4. Otros problemas que pueden surgir y su solución</h2>
 <table>
   <tr><th>Situación</th><th>Qué haces (Irene)</th></tr>
   <tr><td><b>G1 se retrasa y no tiene servidor real el 9 dic</b></td><td>No os paráis. Seguís con nuestro <code>MockInfraestructuraClient.cs</code> y el 15 dic entregáis todo funcionando con el mock documentado (el plan global lo permite en la fase A).</td></tr>
@@ -146,7 +165,7 @@ Vamos a publicar el paquete NuGet <code>ValenciaRugby.G4.Contracts</code> con es
 </table>
 
 <!-- ======================= 5 ======================= -->
-<h2>5. Reglas de oro por si cambia la Scrum Master</h2>
+<h2 id="sec-9">5. Reglas de oro por si cambia la Scrum Master</h2>
 <ol>
   <li>Todo el estado actualizado está en <code>Documentacion/</code> y en las casillas <code>[x]</code> de <code>specs/001-comunicacion-equipaciones/tasks.md</code>.</li>
   <li>Ningún cambio de contrato con otro grupo se queda solo hablado: se apunta y se actualiza el OpenAPI o el NuGet.</li>
