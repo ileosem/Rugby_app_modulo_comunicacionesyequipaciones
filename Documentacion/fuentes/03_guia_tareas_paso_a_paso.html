@@ -23,13 +23,14 @@
 <ol>
   <li><b>De un vistazo:</b> orden de ejecución, qué va en paralelo y qué está bloqueado</li>
   <li><b>¿Qué me toca hacer a mí?</b> (resumen rápido por persona)</li>
+  <li><b>Reglas de la Constitución:</b> programas obligatorios y forma de trabajar</li>
   <li>Diccionario rápido (para entender las palabras técnicas en 1 minuto)</li>
   <li><b>Paso 0 (Hoy, 25–26 nov):</b> Preparar la carpeta compartida (Git)</li>
   <li><b>Sprint 0 (25–30 nov):</b> Crear las cajas vacías y los acuerdos</li>
   <li><b>Sprint 1 (1–6 dic):</b> Base de datos, permisos y pruebas</li>
   <li><b>Sprint 2 (7–15 dic):</b> Programar las pantallas, la API y el Word de DCU</li>
   <li><b>Sprint 3 (14–22 dic):</b> Conectar con los otros grupos y entrega final</li>
-  <li>Guía fácil para rellenar el Word de DCU (para el 15 de diciembre)</li>
+  <li>Guía fácil para rellenar el Word de DCU (en paralelo desde hoy hasta el 15 dic)</li>
 </ol>
 
 <!-- ======================= 1 ======================= -->
@@ -37,14 +38,21 @@
 <p>Esta es la regla más importante para no pisarnos ni quedarnos parados:</p>
 
 <pre style="font-size:9pt; line-height:1.5;">
-[HOY 25-26 nov]  Irene crea el repositorio Git y sube todo
+[HOY 25-27 nov · PASO 0]  🔒 PRIMERO RESOLVER DEPENDENCIAS Y ACTUALIZAR NOMBRES (antes de programar nada)
+   ├── Irene:      habla con G1, G2 y G3 y cierra los choques (roles, rutas /api/v1/, errores, eventos)
+   ├── Irene/Carlota: cambian los nombres viejos en los docs de G4 (ej. administrador → club_admin)
+   └── ⚡ Mientras tanto (sin tocar contratos aún): Irene crea el Git; todos instalan .NET y Node.js;
+       Carlota y Nicolás crean las CARPETAS VACÍAS (.sln y React)
+   └── ⚡ Y EN PARALELO DESDE HOY (Word DCU - parte teórica):
+       Irene (Sec. 1, 2, 6), Nicolás (Sec. 5), Juan Carlos (Sec. 7 texto) y Giorgia (Sec. 8 texto)
+       ya pueden ir rellenando el Word del 15 dic porque esa info ya está en la Constitución y specs
         │
-        ▼
-[SPRINT 0: 25-30 nov]  ⚡ TODO ESTO SE HACE EN PARALELO A LA VEZ:
-   ├── Irene:      cierra acuerdos con G1/G2/G3 + hace el usuario falso de pruebas (mock G1)
-   ├── Carlota:    crea el esqueleto del servidor (Backend .NET) + documento de rutas (OpenAPI)
-   ├── Juan Carlos:crea el "paquete de mensajes" (NuGet) para G2 y G3
-   └── Nicolás:    crea el esqueleto de la web/app (Frontend React) + colores del club
+        ▼ (🔒 Solo cuando los nombres y contratos estén cerrados el 27 nov)
+[28-30 nov · SPRINT 0]  ⚡ CREAR CONTRATOS, MOCKS Y NUGET CON LOS NOMBRES YA CORREGIDOS:
+   ├── Irene:      hace el usuario falso de pruebas (mock G1) ya con los roles de G1 (club_admin, coach…)
+   ├── Carlota:    genera el documento de rutas (OpenAPI) ya con /api/v1/ y problem+json
+   ├── Juan Carlos:crea el paquete NuGet de eventos ya confirmado con G2 y G3
+   └── Nicolás:    monta los colores del club y estructura base en React
         │
         ▼
 [SPRINT 1: 1-6 dic]  🔒 PRIMERO BASE DE DATOS (1-4 dic), LUEGO EN PARALELO:
@@ -73,6 +81,8 @@
 <table>
   <tr><th>Lo que quieres hacer</th><th>🔒 No puedes empezar hasta que…</th><th>¿Por qué?</th></tr>
   <tr><td>Clonar y trabajar en equipo</td><td><b>Irene</b> cree el repositorio Git</td><td>Sin repo compartido cada uno tendría los archivos por separado</td></tr>
+  <tr><td>Escribir permisos, rutas <code>/api/v1/</code>, errores <code>problem+json</code>, OpenAPI y mock de G1</td><td><b>Irene</b> cierre los acuerdos con G1/G2/G3 y actualice los nombres de roles (25–27 nov)</td><td>Si empezáis antes con los nombres viejos (<code>administrador</code>, <code>/api</code>…), luego tendréis que borrarlo y rehacerlo</td></tr>
+  <tr><td>Publicar el paquete NuGet de eventos (Juan Carlos)</td><td><b>G2 y G3</b> confirmen los campos (sobre todo <code>eventId</code> en <code>cuota.vence</code>)</td><td>Si G3 no confirma <code>eventId</code>, publicaríamos un NuGet que luego no usarían</td></tr>
   <tr><td>Crear tus tablas y pruebas (JC, Giorgia)</td><td><b>Carlota</b> cree la solución .NET y la Base de Datos base (T001, T014)</td><td>Todos los módulos guardan sus tablas dentro de la misma BD de G4</td></tr>
   <tr><td>Probar si un rol tiene permiso o no</td><td><b>Irene</b> cree el usuario falso de G1 y los permisos (T012, T013)</td><td>Sin eso el servidor no sabe si quien entra es jugador o administrador</td></tr>
   <tr><td>Conectar una pantalla con el servidor</td><td><b>Nicolás</b> haga el conector (<code>apiClient</code>) y el compañero termine ese endpoint</td><td>La pantalla necesita saber a qué dirección llamar y qué datos esperar</td></tr>
@@ -85,14 +95,40 @@
 <table>
   <tr><th>Persona</th><th>En 1 frase, ¿qué es lo tuyo?</th><th>Empiezas el…</th></tr>
   <tr class="p1"><td><b>Irene</b> (SM)</td><td>Crear el Git, hablar con los otros grupos, hacer el login falso de pruebas, poner los permisos y coordinar el Word y la entrega del 15 dic.</td><td>25 nov (ya)</td></tr>
-  <tr class="p2"><td><b>Carlota</b></td><td>Montar el servidor (.NET) y la Base de Datos, los errores estándar, el paquete de contratos de G4 y la parte de Noticias, «Quiero unirme» y Admin.</td><td>25 nov (ya)</td></tr>
+  <tr class="p2"><td><b>Carlota</b></td><td>Montar el servidor (.NET) y la Base de Datos central, los errores estándar, Noticias, «Quiero unirme» y Admin (API + pantallas de Admin), más la Sec. 6 del Word.</td><td>25 nov (ya)</td></tr>
   <tr class="p3"><td><b>Juan Carlos</b></td><td>Hacer el paquete NuGet de eventos para G2/G3, toda la parte de Avisos (servidor + pantalla de campana y alertas) y explicar Comunicaciones en el Word.</td><td>25 nov (ya)</td></tr>
   <tr class="p4"><td><b>Giorgia</b></td><td>Apoyar a Carlota al inicio y luego hacer toda la parte de Equipaciones (lavado, entregas) e Incidencias (servidor + pantallas) y explicarlo en el Word.</td><td>25 nov (apoyo) / 1 dic (suyo)</td></tr>
   <tr class="p5"><td><b>Nicolás</b></td><td>Montar la web/app (React), los 4 temas de color, las pantallas de Noticias, «Quiero unirme» y Admin, comprobar accesibilidad y maquetar el Word.</td><td>25 nov (ya)</td></tr>
 </table>
 
 <!-- ======================= 3 ======================= -->
-<h2>3. Diccionario rápido (1 minuto)</h2>
+<h2>3. Reglas de la Constitución: programas y forma de trabajar (OBLIGATORIO)</h2>
+<div class="box danger"><b>Regla de oro para todo el equipo:</b> La Constitución del proyecto (<code>.specify/memory/constitution.md</code> v1.4.0) manda sobre todo. <b>No podéis cambiar de programas ni saltaros estas normas</b> salvo aprobación oficial de todos los grupos.</div>
+
+<h4>Programas y tecnologías obligatorias que tenéis que usar</h4>
+<table>
+  <tr><th>Parte</th><th>Programa / tecnología obligatoria</th><th>Lo que está PROHIBIDO</th></tr>
+  <tr><td><b>Servidor (Backend)</b></td><td><b>.NET 10.0 + C# 14.0</b> con <b>ASP.NET Core Minimal APIs</b></td><td>Prohibido usar controladores MVC clásicos o cambiar de versión</td></tr>
+  <tr><td><b>Base de datos</b></td><td><b>Entity Framework Core</b> con migraciones versionadas y seeding idempotente</td><td>Prohibido acceder a tablas de G1, G2 o G3 o meter datos reales</td></tr>
+  <tr><td><b>Documentación API</b></td><td><b>OpenAPI + Swagger UI</b></td><td>Prohibido programar rutas sin tener antes su contrato</td></tr>
+  <tr><td><b>Seguridad</b></td><td><b>OAuth 2.0 (Bearer)</b> validado en el servidor</td><td>Prohibido fiarse del <code>userId</code> o <code>rol</code> que envíe el navegador</td></tr>
+  <tr><td><b>Web / App (Frontend)</b></td><td><b>React + TypeScript</b> (proyecto aparte; Node.js solo para compilar/herramientas)</td><td>Prohibido mezclar el frontend dentro del proyecto .NET o crear temas propios</td></tr>
+  <tr><td><b>Pruebas</b></td><td><b>xUnit</b> (backend) y <b>Playwright</b> (web/móvil/accesibilidad)</td><td>Prohibido dar una tarea por terminada sin pruebas (incluidas de acceso denegado)</td></tr>
+  <tr><td><b>Entorno</b></td><td>Windows, PowerShell y Spec Kit</td><td>—</td></tr>
+</table>
+
+<h4>La manera de trabajar que exige la Constitución</h4>
+<ul>
+  <li><b>Contrato primero (API-First):</b> primero se cierra el contrato (OpenAPI / NuGet) y luego se programa.</li>
+  <li><b>Cada grupo en su casa:</b> G4 solo guarda sus 6 entidades y el <code>userId</code> como referencia; nunca copia perfiles ni datos de G1/G2/G3.</li>
+  <li><b>Seguridad real en servidor:</b> ocultar un botón en la pantalla no es seguridad. Si alguien sin permiso llama a la API, devuelve error explícito (<code>401</code>/<code>403</code>), nunca una lista vacía.</li>
+  <li><b>Diseño único y accesible (WCAG 2.1 AA):</b> español claro, móvil primero, colores del club (<code>#0F5B47</code> y <code>#F28C1B</code>), los 4 temas (claro, oscuro, alto contraste, automático) y todas las pantallas con estado de <b>carga, vacío, éxito y error</b>.</li>
+  <li><b>Mocks fieles y cero secretos:</b> los datos simulados tienen la misma forma que los reales y solo valen para pruebas/desarrollo. Nunca subáis contraseñas ni datos reales de personas o menores a Git.</li>
+  <li><b>No inventar lo pendiente:</b> si una decisión sigue abierta entre grupos, no se inventa en código; se deja configurable.</li>
+</ul>
+
+<!-- ======================= 4 ======================= -->
+<h2>4. Diccionario rápido (1 minuto)</h2>
 <ul>
   <li><b>Base de Datos (BD):</b> El archivador donde se guardan los datos para que no se borren al apagar el ordenador. Cada grupo (G1, G2, G3, G4) tiene su propio archivador y nadie puede abrir el del vecino.</li>
   <li><b>API REST (Endpoints):</b> La «ventanilla» por la que la web pide o envía datos a la base de datos. Cada ventanilla tiene una dirección (ej. <code>/api/v1/comunicacion/noticias</code>).</li>
@@ -103,8 +139,23 @@
 </ul>
 
 <!-- ======================= 4 ======================= -->
-<h2 class="pb">4. Paso 0: Preparar el repositorio Git (25–26 nov)</h2>
-<p><b>Responsable: Irene</b> (crea el sitio) → luego <b>todos</b> se lo descargan.</p>
+<h2 class="pb">4. Paso 0 (25–27 nov): PRIMERO cerrar dependencias, cambiar nombres y crear Git</h2>
+<div class="box danger"><b>¡Muy importante!</b> Antes de programar endpoints, permisos, mocks o el paquete NuGet, hay que resolver los choques con G1, G2 y G3 y cambiar los nombres en nuestra documentación (<code>spec.md</code> y <code>rest-api.md</code>). Si no, programaremos con nombres viejos y habrá que cambiarlo todo después.</div>
+
+<h3>4.1 · Qué se resuelve primero (Irene, 25–27 nov)</h3>
+<ol>
+  <li><b>Irene envía los mensajes del Documento 04</b> a los Scrum Masters de G1, G2 y G3 para cerrar antes del viernes 27:
+    <ul>
+      <li><b>Con G1:</b> confirmar nombres de roles (<code>club_admin</code>, <code>coach</code>, <code>player</code>, <code>tutor</code>, <code>kit_staff</code>), rutas <code>/api/v1/</code>, formato de error <code>application/problem+json</code>, audiencia del token y endpoint de vínculo tutor–menor.</li>
+      <li><b>Con G2 y G3:</b> confirmar evento <code>evento.cambiado</code>, ámbito del entrenador y campo <code>eventId</code> en <code>cuota.vence</code>.</li>
+      <li><b>Global:</b> confirmar que todos usan la Constitución v1.4.0 y si el entrenador puede mandar avisos urgentes.</li>
+    </ul>
+  </li>
+  <li><b>Irene y Carlota actualizan los nombres en los documentos de G4</b> (cambiar <code>administrador → club_admin</code>, <code>entrenador → coach</code>, <code>jugador → player</code>, <code>familiar → tutor</code>, <code>personal_material → kit_staff</code>, rutas a <code>/api/v1/…</code> y errores a <code>problem+json</code>).</li>
+</ol>
+
+<h3>4.2 · Qué SÍ podemos hacer a la vez mientras Irene cierra esos acuerdos (25–27 nov)</h3>
+<p><b>Responsable: Irene</b> (crea el Git) → luego <b>todos</b> instalan programas y crean las carpetas vacías:</p>
 <ol>
   <li><b>Irene:</b> entra en GitHub y pulsa «New repository» (ej. <code>valencia-rugby-g4</code>).</li>
   <li>Abre PowerShell dentro de la carpeta del proyecto (<code>RUGBY-APP</code>) y copia estos comandos uno a uno (sirven para subir la documentación actual a GitHub y crear la rama de trabajo):
@@ -125,13 +176,13 @@ git checkout -b feat/mi-nombre-tarea</pre>
 </ol>
 
 <!-- ======================= 5 ======================= -->
-<h2>5. Sprint 0 (25–30 nov): Crear las cajas vacías</h2>
-<p>⚡ <b>Los 4 bloques siguientes se hacen a la vez (en paralelo):</b></p>
+<h2>5. Sprint 0 (28–30 nov): Contratos, mocks y NuGet (ya con nombres corregidos)</h2>
+<p>🔒 <b>Solo cuando el Paso 0 esté cerrado (roles, rutas y errores actualizados):</b><br>
+⚡ <b>Los 4 bloques siguientes se hacen a la vez (en paralelo):</b></p>
 
-<h3>5.1 · Irene: Acuerdos con otros grupos + usuario falso de pruebas</h3>
+<h3>5.1 · Irene: Usuario falso de pruebas (mock G1)</h3>
 <ol>
-  <li>En las reuniones del 27 y 30 nov cierra los acuerdos con G1, G2 y G3 (tienes el guion en el documento 04).</li>
-  <li>Cuando Carlota cree las carpetas del servidor, crea el archivo <code>MockInfraestructuraClient.cs</code> con 6 usuarios falsos (uno por cada rol: admin, entrenador, jugador, familiar, material, y uno sin permiso) para que todos puedan probar sin esperar a G1.</li>
+  <li>Cuando Carlota tenga las carpetas del servidor, crea el archivo <code>MockInfraestructuraClient.cs</code> con 6 usuarios falsos usando <b>los códigos de rol ya acordados con G1</b> (<code>club_admin</code>, <code>coach</code>, <code>player</code>, <code>tutor</code>, <code>kit_staff</code> y uno sin permiso) para que todos puedan probar sin esperar al G1 real.</li>
   <li>Asegúrate de que ese archivo falso <b>solo funcione en modo desarrollo</b> (nunca en producción).</li>
 </ol>
 
@@ -217,8 +268,9 @@ npx playwright install</pre>
   <tr><td><b>Carlota</b></td><td>
     1. Programa el listado y detalle de noticias públicas (<code>GET /noticias</code>, <code>GET /noticias/{id}</code>).<br>
     2. Programa el envío del formulario «Quiero unirme» (<code>POST /solicitudes-contacto</code>) comprobando que hay nombre de adulto, email o teléfono y casilla de privacidad marcada.<br>
-    3. Programa las rutas de Administrador (<code>POST /noticias</code>, <code>GET /solicitudes-contacto</code>, <code>PATCH .../estado</code>).
-  </td><td>Los tests de Carlota pasan en verde. En Swagger, si entras sin permiso a ver contactos te da error <code>401/403</code>.</td></tr>
+    3. Programa las rutas de Administrador (<code>POST /noticias</code>, <code>GET /solicitudes-contacto</code>, <code>PATCH .../estado</code>).<br>
+    4. Construye las <b>pantallas de Admin</b>: <code>AdminNewsForm.tsx</code> (crear noticia) y <code>ContactRequestQueue.tsx</code> (lista y seguimiento de contactos) (<code>T061</code>).
+  </td><td>Los tests de Carlota pasan en verde. En Swagger y en la pantalla de Admin, solo <code>club_admin</code> puede crear noticias y ver contactos.</td></tr>
 
   <tr><td><b>Juan Carlos</b></td><td>
     1. Programa el lector de avisos (<code>GET /avisos</code>) filtrando para que cada usuario solo vea los suyos y nunca los caducados.<br>
@@ -235,16 +287,15 @@ npx playwright install</pre>
   </td><td>Al reportar una rotura se crea la incidencia «abierta» pero la camiseta sigue «asignada». Solo material ve el botón de «En lavado».</td></tr>
 
   <tr><td><b>Nicolás</b></td><td>
-    1. Crea las pantallas de <b>Noticias</b> (con filtros General/Base/Senior) y el formulario <b>«Quiero unirme»</b>.<br>
-    2. Crea las pantallas de <b>Admin</b> (crear noticia + lista de solicitudes de contacto).<br>
-    3. Crea el «bloque de inicio» de equipación para G1.<br>
-    4. Pasa las pruebas automáticas de <b>accesibilidad</b> (teclado, contraste, móvil y los 4 temas) y junta las capturas en el Word de DCU.
+    1. Crea las pantallas públicas: <b>Noticias</b> (con filtros General/Base/Senior) y el formulario <b>«Quiero unirme»</b> (<code>T027</code>).<br>
+    2. Crea el «bloque de inicio» de equipación para G1 (<code>N08</code>).<br>
+    3. Pasa las pruebas automáticas de <b>accesibilidad</b> (teclado, contraste, móvil y los 4 temas, <code>T065</code>) y junta las capturas de todos en el Word de DCU.
   </td><td>Puedes entrar en Noticias, filtrar, abrir una jornada, pulsar «Quiero unirme» y enviar la solicitud hasta que se guarda en la BD.</td></tr>
 
   <tr><td><b>Irene</b></td><td>
     1. Desde el 9 dic, prueba a conectar nuestro servidor con el de G1 real.<br>
     2. Organiza las <b>pruebas con 3–5 usuarios</b> (que intenten ver una noticia, leer un aviso y poner una incidencia en el móvil) y apunta los fallos.<br>
-    3. Rellena la ficha de entrega del <b>15 de diciembre</b> y revisa que el Word de DCU esté completo.
+    3. Revisa que el <b>documento de DCU (en Word o PDF)</b> esté completo y sea el entregable final del <b>15 de diciembre</b> (usa el checklist interno del doc 02 para comprobarlo).
   </td><td>Todo el checklist de entrega del 15 de diciembre está marcado en verde.</td></tr>
 </table>
 
@@ -256,24 +307,23 @@ npx playwright install</pre>
   <li><b>22 dic:</b> Entrega final de los 4 módulos juntos.</li>
 </ol>
 
-<!-- ======================= 9 ======================= -->
-<h2 class="pb">9. Guía fácil para rellenar el Word de DCU (15 de diciembre)</h2>
-<p>Para que no tengáis que pensar qué poner en cada título del Word, aquí tenéis el guion exacto:</p>
+<h2>10. Guía fácil para rellenar el Word de DCU (15 de diciembre)</h2>
+<div class="box ok"><b>¡No hace falta esperar a terminar el código!</b> Todo lo que es explicación, usuarios, diseño de la Constitución y casos de uso ya se puede escribir <b>en paralelo desde hoy (25 nov)</b>. Solo las capturas y pruebas con usuarios esperan a las pantallas (12–14 dic).</div>
 <table>
-  <tr><th>Apartado del Word</th><th>Quién</th><th>Qué escribir (resumen muy claro)</th></tr>
-  <tr><td><b>1. Introducción</b> (1.1–1.3)</td><td>Irene</td><td>El club hoy usa WhatsApp/Excel y se pierden mensajes y camisetas. La app lo unifica en web pública, web de gestión PC y app móvil. Poner tabla con G1, G2, G3 y G4.</td></tr>
-  <tr><td><b>2. Usuarios</b> (2.1–2.5)</td><td>Irene</td><td>Explicar en un párrafo cada uno: Jugador adulto, Menor + Tutor (menor sin pagos, tutor ve avisos/ropa del menor), Socio no jugador, Entrenador, Admin y Personal de material.</td></tr>
-  <tr><td><b>3. Cómo construimos el prototipo</b></td><td>Irene + Nicolás</td><td>De bocetos iniciales al prototipo funcional conectado a BD. Alta fidelidad, interactivo y vertical en G4. Herramientas: React, .NET 10, NuGet. Explicar qué sigue simulado (Conselleria/WhatsApp).</td></tr>
-  <tr><td><b>4. Estructura y navegación</b></td><td>Irene + Nicolás</td><td>Barra inferior del móvil (Inicio, Calendario, Cuotas, Noticias, Perfil + Equipos en entrenador), menú lateral en PC y selector de perfil para demostraciones.</td></tr>
-  <tr><td><b>5. Diseño visual común</b></td><td>Nicolás</td><td>Verde <code>#0F5B47</code>, naranja <code>#F28C1B</code>, colores de estado, letra Inter, los 4 modos de tema (claro, oscuro, alto contraste, automático) y adaptación móvil/PC.</td></tr>
-  <tr><td><b>6. Presentación de G4</b></td><td>Irene + Carlota</td><td>Qué problemas resuelve G4, tabla de quién puede hacer qué y cómo pide usuarios/eventos a G1/G2/G3 sin copiarles sus datos.</td></tr>
-  <tr><td><b>7. Comunicaciones</b> (7.1–7.5)</td><td>Juan Carlos (7.4 Carlota)</td><td>Explicar el formulario de enviar aviso, los destinatarios, qué está implementado (app) y qué es diseño futuro (WhatsApp/estimación), historial, campana, pop-up, noticias (7.4) y el ejemplo paso a paso de un entrenador avisando de cambio de hora (7.5).</td></tr>
-  <tr><td><b>8. Equipaciones</b> (8.1–8.4)</td><td>Giorgia</td><td>Listado de prendas, personales vs reutilizables, las fases (asignada → por lavar → en lavado → lista → entregada), filtros, vista del jugador, resumen en Inicio y el ejemplo de lavar camisetas tras un partido (8.4).</td></tr>
-  <tr><td><b>9. Diseño y usabilidad</b></td><td>Nicolás</td><td>Cómo se ordenan las pantallas, por qué cada estado lleva color + texto, mensajes de ayuda, validación de formularios, iconos (megáfono, camiseta, campana) y adaptación a móvil.</td></tr>
-  <tr><td><b>10. Accesibilidad</b></td><td>Nicolás</td><td>Contraste y modo alto contraste, no depender del color, uso con teclado, lectores de pantalla, errores claros en formularios, botones grandes en móvil (≥44 px), lenguaje sencillo (para rugby adaptado, menores y tutores) y nivel WCAG 2.1 AA.</td></tr>
-  <tr><td><b>11. Evaluación</b></td><td>Nicolás + Irene</td><td>Las 3 tareas probadas, revisión con las 10 reglas de Nielsen, prueba con 3–5 usuarios reales/compañeros, qué problemas salieron y qué cambiasteis para arreglarlos.</td></tr>
-  <tr><td><b>12. Conclusiones y 13. Bibliografía</b></td><td>Irene</td><td>Qué ha salido bien, mejoras futuras (Conselleria automática, WhatsApp real) y fuentes (Constitución, WCAG 2.1, Nielsen).</td></tr>
-  <tr><td><b>Anexos A y B</b></td><td>Todos (maqueta Nicolás)</td><td><b>Anexo A:</b> capturas reales de todas las pantallas (móvil + PC + temas). <b>Anexo B:</b> hoja de preguntas de las pruebas con usuarios y resultados.</td></tr>
+  <tr><th>Apartado del Word</th><th>Quién</th><th>¿Cuándo se hace?</th><th>Qué escribir (resumen muy claro)</th></tr>
+  <tr><td><b>1. Introducción</b> (1.1–1.3)</td><td>Irene</td><td>⚡ <b>Desde ya</b> (25–30 nov)</td><td>El club hoy usa WhatsApp/Excel y se pierden mensajes y camisetas. La app lo unifica en web pública, web de gestión PC y app móvil. Poner tabla con G1, G2, G3 y G4.</td></tr>
+  <tr><td><b>2. Usuarios</b> (2.1–2.5)</td><td>Irene</td><td>⚡ <b>Desde ya</b> (25–30 nov)</td><td>Explicar en un párrafo cada uno: Jugador adulto, Menor + Tutor (menor sin pagos, tutor ve avisos/ropa del menor), Socio no jugador, Entrenador, Admin y Personal de material.</td></tr>
+  <tr><td><b>3. Cómo construimos el prototipo</b></td><td>Nicolás (3.1, 3.2, 3.5) + Carlota (3.3, 3.4)</td><td>7–11 dic</td><td>De bocetos iniciales al prototipo funcional conectado a BD. Alta fidelidad, interactivo y vertical en G4. Herramientas: React, .NET 10, NuGet. Explicar qué sigue simulado (Conselleria/WhatsApp).</td></tr>
+  <tr><td><b>4. Estructura y navegación</b></td><td>Irene + Nicolás</td><td>⚡ Base desde 28 nov / ajuste 11 dic</td><td>Barra inferior del móvil (Inicio, Calendario, Cuotas, Noticias, Perfil + Equipos en entrenador), menú lateral en PC y selector de perfil para demostraciones.</td></tr>
+  <tr><td><b>5. Diseño visual común</b></td><td>Nicolás</td><td>⚡ <b>Desde ya</b> (25 nov–4 dic)</td><td>Verde <code>#0F5B47</code>, naranja <code>#F28C1B</code>, colores de estado, letra Inter, los 4 modos de tema (claro, oscuro, alto contraste, automático) y adaptación móvil/PC.</td></tr>
+  <tr><td><b>6. Presentación de G4</b></td><td>Carlota (revisa Irene)</td><td>⚡ <b>Desde ya</b> (28 nov–4 dic)</td><td>Qué problemas resuelve G4, tabla de quién puede hacer qué y cómo pide usuarios/eventos a G1/G2/G3 sin copiarles sus datos.</td></tr>
+  <tr><td><b>7. Comunicaciones</b> (7.1–7.5)</td><td>Juan Carlos (7.4 Carlota)</td><td>⚡ Texto desde 1 dic / capturas 12 dic</td><td>Explicar el formulario de enviar aviso, los destinatarios, qué está implementado (app) y qué es diseño futuro (WhatsApp/estimación), historial, campana, pop-up, noticias (7.4) y el ejemplo paso a paso de un entrenador avisando de cambio de hora (7.5).</td></tr>
+  <tr><td><b>8. Equipaciones</b> (8.1–8.4)</td><td>Giorgia</td><td>⚡ Texto desde 1 dic / capturas 12 dic</td><td>Listado de prendas, personales vs reutilizables, las fases (asignada → por lavar → en lavado → lista → entregada), filtros, vista del jugador, resumen en Inicio y el ejemplo de lavar camisetas tras un partido (8.4).</td></tr>
+  <tr><td><b>9. Diseño y usabilidad</b></td><td>Nicolás</td><td>9–13 dic</td><td>Cómo se ordenan las pantallas, por qué cada estado lleva color + texto, mensajes de ayuda, validación de formularios, iconos (megáfono, camiseta, campana) y adaptación a móvil.</td></tr>
+  <tr><td><b>10. Accesibilidad</b></td><td>Nicolás</td><td>⚡ Reglas desde 1 dic / test 13 dic</td><td>Contraste y modo alto contraste, no depender del color, uso con teclado, lectores de pantalla, errores claros en formularios, botones grandes en móvil (≥44 px), lenguaje sencillo (para rugby adaptado, menores y tutores) y nivel WCAG 2.1 AA.</td></tr>
+  <tr><td><b>11. Evaluación</b></td><td>Nicolás + Irene</td><td>🔒 12–14 dic (tras pantallas)</td><td>Las 3 tareas probadas, revisión con las 10 reglas de Nielsen, prueba con 3–5 usuarios reales/compañeros, qué problemas salieron y qué cambiasteis para arreglarlos.</td></tr>
+  <tr><td><b>12. Conclusiones y 13. Bibliografía</b></td><td>Irene</td><td>14 dic</td><td>Qué ha salido bien, mejoras futuras (Conselleria automática, WhatsApp real) y fuentes (Constitución, WCAG 2.1, Nielsen).</td></tr>
+  <tr><td><b>Anexos A y B</b></td><td>Todos (maqueta Nicolás)</td><td>🔒 13–14 dic (tras pantallas)</td><td><b>Anexo A:</b> capturas reales de todas las pantallas (móvil + PC + temas). <b>Anexo B:</b> hoja de preguntas de las pruebas con usuarios y resultados.</td></tr>
 </table>
 
 </body>
