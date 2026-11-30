@@ -15,7 +15,8 @@
   </div>
   <table class="meta">
     <tr><td><b>Equipo:</b></td><td>Irene (SM), Carlota, Juan Carlos, Giorgia y Nicolás</td></tr>
-    <tr><td><b>Cómo leer este documento:</b></td><td><b>1º)</b> Mira el apartado 1 para entender de un vistazo el orden y qué puedes hacer ya.<br><b>2º)</b> Busca tu nombre y sigue tus pasos uno a uno en orden.</td></tr>
+    <tr><td><b>Fecha:</b></td><td>30 de noviembre de 2026 — <b>Paso 0 y contratos/NuGet del Sprint 0 ¡COMPLETADOS!</b></td></tr>
+    <tr><td><b>Cómo leer este documento:</b></td><td><b>1º)</b> Mira el apartado 1 para ver lo ya hecho (<span class="tag t-ok">HECHO</span>) y qué empieza mañana <b>1 de diciembre</b>.<br><b>2º)</b> Busca tu nombre en Sprint 1 y 2 y sigue tus pasos uno a uno.</td></tr>
   </table>
 </div>
 
@@ -55,43 +56,27 @@
 <p>Esta es la regla más importante para no pisarnos ni quedarnos parados:</p>
 
 <pre style="font-size:9pt; line-height:1.5;">
-[HOY 25-27 nov · PASO 0]  🔒 PRIMERO RESOLVER DEPENDENCIAS Y ACTUALIZAR NOMBRES (antes de programar nada)
-   ├── Irene:      habla con G1, G2 y G3 y cierra los choques (roles, rutas /api/v1/, errores, eventos)
-   ├── Irene/Carlota: cambian los nombres viejos en los docs de G4 (ej. administrador → club_admin)
-   └── ⚡ Mientras tanto (sin tocar contratos aún): Irene crea el Git; todos instalan .NET y Node.js;
-       Carlota y Nicolás crean las CARPETAS VACÍAS (.sln y React)
-   └── ⚡ Y EN PARALELO DESDE HOY (Word DCU - parte teórica):
-       Irene (Sec. 1, 2, 6), Nicolás (Sec. 5), Juan Carlos (Sec. 7 texto) y Giorgia (Sec. 8 texto)
-       ya pueden ir rellenando el Word del 15 dic porque esa info ya está en la Constitución y specs
+[✅ HECHO · 25-30 nov · PASO 0 Y CONTRATOS]
+   ├── ✅ Irene:      Git creado + acuerdos cerrados con G1/G2/G3 + specs actualizadas
+   ├── ✅ G4 Contratos: openapi-g4.json + examples-g4.zip + ValenciaRugby.G4.Contracts.1.0.0.nupkg listos
+   └── ✅ G2 Recibido: openapi-g2.json + examples-g2.zip + ValenciaRugby.G2.Contracts.1.0.0.nupkg en Contratos_G2/
         │
-        ▼ (🔒 Solo cuando los nombres y contratos estén cerrados el 27 nov)
-[28-30 nov · SPRINT 0]  ⚡ CREAR CONTRATOS, MOCKS Y NUGET CON LOS NOMBRES YA CORREGIDOS:
-   ├── Irene:      hace el usuario falso de pruebas (mock G1) ya con los roles de G1 (club_admin, coach…)
-   ├── Carlota:    genera el documento de rutas (OpenAPI) ya con /api/v1/ y problem+json
-   ├── Juan Carlos:crea el paquete NuGet de eventos ya confirmado con G2 y G3
-   └── Nicolás:    monta los colores del club y estructura base en React
-        │
-        ▼
-[SPRINT 1: 1-6 dic]  🔒 PRIMERO BASE DE DATOS (1-4 dic), LUEGO EN PARALELO:
-   ├── Paso 1 (1-3 dic): Carlota monta la Base de Datos central (🔒 Sin esto nadie guarda datos)
+        ▼ (EMPEZAMOS AQUÍ MAÑANA 1 DE DICIEMBRE)
+[1-6 dic · SPRINT 1]  ⚡ CREAR ESQUELETOS + BASE DE DATOS (1-4 dic) + PRUEBAS + DISEÑO:
+   ├── Paso 1 (1-3 dic): Carlota crea solución backend/ y BD central (🔒 Sin esto nadie guarda datos)
+   │                     Nicolás crea proyecto frontend/ (React+TS+Playwright) en paralelo
    └── Paso 2 (3-6 dic, EN PARALELO):
-        ├── Irene:       pone el candado de seguridad (permisos según rol)
-        ├── Carlota:     tablas y pruebas de Noticias y Contacto
-        ├── Juan Carlos: tabla y pruebas de Avisos
+        ├── Irene:       mock de G1 (MockInfraestructuraClient.cs) + candado de seguridad (permisos)
+        ├── Carlota:     tablas y pruebas de Noticias y Contacto + filtros de logs sin datos personales
+        ├── Juan Carlos: tabla y pruebas de Avisos + instala NuGet de G2/G4
         ├── Giorgia:     tablas y pruebas de Equipaciones e Incidencias
-        └── Nicolás:     colores, temas (claro/oscuro) y conexión con el servidor
+        └── Nicolás:     colores (4 temas), apiClient y base del diseño + parte teórica del Word DCU
         │
         ▼
-[SPRINT 2: 7-15 dic]  ⚡ LOS 5 EN PARALELO (recuerda: 8 dic es festivo)
-   ├── Carlota:     programa Noticias, Contacto y Admin (servidor) + su parte del Word
-   ├── Juan Carlos: programa Avisos y Eventos (servidor + pantalla) + su parte del Word
-   ├── Giorgia:     programa Equipaciones e Incidencias (servidor + pantallas) + su parte del Word
-   ├── Nicolás:     programa pantallas de Noticias, Contacto, Admin + accesibilidad + maqueta el Word
-   └── Irene:       conecta con el G1 real (desde 9 dic) + pruebas con usuarios + entrega el 15 dic
+[7-15 dic · SPRINT 2]  ⚡ LOS 5 EN PARALELO (8 dic festivo) → ENTREGA 15 DIC (App + Trabajo academico 2.docx)
         │
         ▼
-[SPRINT 3: 14-22 dic]  🔒 REQUIERE TENER EL SPRINT 2 TERMINADO
-   └── Conectar con G1/G2/G3 reales, corregir fallos y entrega final el 22 de diciembre
+[14-22 dic · SPRINT 3]  🔒 Integración real con G1/G2/G3, pruebas finales y entrega 22 de diciembre
 </pre>
 
 <h3 id="sec-2">Tabla de bloqueos: ¿Qué NO puede empezar hasta que termine otra cosa?</h3>
