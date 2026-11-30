@@ -9,15 +9,17 @@
 
 Implementar G4 como módulo propietario de noticias, agenda pública, avisos,
 solicitudes de contacto, equipaciones e incidencias. G4 usa contratos REST
-versionados para su integración con G1 (identidad, permisos, vínculos familiares
-y alertas de Conselleria) y consume únicamente los eventos compartidos
-versionados de G2 y G3. No consulta sus APIs de lectura ni sus almacenes.
+versionados (`/api/v1/`) para su integración con G1 (identidad, roles y permisos;
+vínculos tutor–menor y Conselleria quedan fuera de Fase A en G1, por lo que los
+avisos de Conselleria son manuales en v1) y con G2 (ámbitos deportivos y evento
+`evento.cambiado`), y consume el evento `cuota.vence` de G3. No consulta sus
+APIs internas ni sus almacenes.
 
-La Constitución v1.4.0 fija el stack y los límites de propiedad. La herramienta
-frontend/PWA, el proveedor relacional, la estrategia inicial de versionado REST,
-el transporte de eventos, la política de conservación de solicitudes y varios
-controles de publicación siguen siendo decisiones de proyecto; este plan los
-conserva como puertas explícitas y no elige valores por defecto.
+La Constitución v1.4.0 fija el stack y los límites de propiedad. El versionado
+por ruta `/api/v1/` ya está acordado; la herramienta frontend/PWA, el proveedor
+relacional, el periodo de compatibilidad/deprecación, el transporte de eventos,
+la política de conservación de solicitudes y los controles contra abuso siguen
+siendo decisiones de proyecto que este plan conserva como puertas explícitas.
 
 ## Technical Context
 
@@ -42,7 +44,7 @@ reales; nunca otorgan autorización en entornos reales.
 **Project Type**: Backend API .NET y frontend React/TypeScript independientes,
 con builds y despliegues propios.
 
-**Scope**: 12 endpoints REST de G4 bajo `/api/v1/`, 6 entidades propietarias y los perfiles/roles comunes de G1 (`player`, `tutor`, `coach`, `kit_staff`, `club_admin`, además de `communications_staff` si se habilita), además de lectura y envío públicos donde la especificación lo permite. Los contratos de eventos G2/G3 no se cuentan como endpoints REST.
+**Scope**: 12 endpoints REST de G4 bajo versionado por ruta `/api/v1/`, 6 entidades propietarias y los 5 perfiles autenticados de G4 del catálogo de G1 (`player`, `tutor`, `coach`, `kit_staff`, `club_admin`; `communications_staff` no se habilita en v1), además de lectura y envío públicos donde la especificación lo permite. Los contratos de eventos G2/G3 no se cuentan como endpoints REST.
 
 **Performance Goals**: El 95% de las consultas cubiertas por SC-003 debe mostrar
 resultado, vacío o error comprensible en un máximo de 2 segundos bajo un perfil
@@ -60,9 +62,9 @@ reproducible aún pendiente en `quickstart.md`.
 - Las solicitudes públicas no recogen identificadores del menor; no se usan
   datos personales reales hasta aprobar privacidad, conservación y controles
   contra abuso.
-- Los contratos son versionados, documentados en OpenAPI y preceden a la
-  implementación. La estrategia de versión REST debe decidirse antes de
-  publicar las rutas.
+- Los contratos son versionados por ruta (`/api/v1/`), documentados en OpenAPI y preceden a la
+  implementación. El periodo de compatibilidad/deprecación debe cerrarse antes de
+  publicar cambios incompatibles (`v2`).
 - La interfaz mantiene estados accesibles y usa el sistema de diseño común; G4
   no crea temas ni paletas paralelas.
 - Los perfiles reproducibles para SC-003 y SC-007 deben aprobarse antes de
@@ -74,7 +76,7 @@ reproducible aún pendiente en `quickstart.md`.
 |---|---|---|
 | Fidelidad al dominio y alcance | PASS | G4 cubre sus seis entidades; no asume propiedad de usuarios, equipos, socios o cuotas |
 | Arquitectura modular | PASS | Datos propios; referencias opacas; solo REST G1 y eventos compartidos G2/G3 |
-| API-First y contratos versionados | CONDITIONAL | Contratos definidos antes del código; seleccionar estrategia inicial REST antes de publicar |
+| API-First y contratos versionados | PASS | Contratos definidos bajo versionado por ruta `/api/v1/` y `application/problem+json` |
 | Seguridad y privacidad | CONDITIONAL | Validación de servidor, mínimo privilegio y minimización definidas; retención/aviso legal y antiabuso bloquean datos reales |
 | Integridad y trazabilidad | PASS | Auditoría de estados y deduplicación de eventos requerida |
 | Experiencia móvil, accesibilidad e idioma | PASS | Estados de interfaz accesibles; interfaz en español y Mobile-First |

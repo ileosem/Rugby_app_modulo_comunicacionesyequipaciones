@@ -37,8 +37,8 @@ roles, equipos, deportistas, socios, cuotas, pagos ni facturación.
 
 ### Session 2026-11-30 (Alineación con G1 y G2)
 
-- **Roles comunes (G1):** G4 adopta los códigos de rol del catálogo v1 de G1 (`club_admin`, `coach`, `player`, `tutor`, `kit_staff`, además de `communications_staff` si se habilita).
-- **Rutas y errores:** Se adopta el prefijo `/api/v1/` y el formato estándar `application/problem+json` con `code` (`g4.*`), `traceId` y cabecera `X-Correlation-ID`.
+- **Roles comunes (G1):** G4 adopta los códigos del catálogo v1 de G1 y habilita en esta primera entrega los 5 perfiles autenticados de su alcance (`club_admin`, `coach`, `player`, `tutor`, `kit_staff`). El rol interno `communications_staff` queda reservado para una fase futura y no se habilita en v1.
+- **Rutas y errores (decisión cerrada):** Se adopta versionado por ruta **`/api/v1/`** y formato estándar `application/problem+json` con `code` (`g4.*`), `traceId` y cabecera `X-Correlation-ID`.
 - **Frontera con G1:** G1 entrega únicamente identidad (`userId` opaco `^usr_[A-Za-z0-9_-]+$`), roles y permisos por OpenAPI/JWT Bearer (sin paquete NuGet de DTOs). G1 no resuelve ámbitos (`D-003`), no expone contactos de terceros (`D-017`), no incluye `/dependents` en Fase A y no centraliza avisos de la Conselleria (en la primera entrega G4 los mantiene como **creación manual**). La matriz de audiencias (`D-016`) sigue pendiente; G4 rechaza `aud=identity-api`.
 - **Frontera con G2 (acordada):** G2 es propietario de equipos, categorías y ámbitos deportivos, publica su contrato de ámbitos y emite `evento.cambiado`.
 - **Frontera con G3 (acordada en base):** G3 emite `cuota.vence` (definiendo anticipación/frecuencia y poniendo el `userId` del tutor cuando el socio sea menor) y realizará prueba conjunta de idempotencia con G4; queda solo concretar `eventId` y transporte.
@@ -233,11 +233,9 @@ contra cada operación de escritura.
   aviso MUST aportar los `userId` destinatarios explícitos; G4 MUST NOT consultar
   datos de G2 o G3 para resolver la pertenencia al colectivo.
 - **FR-007**: G4 MUST permitir avisos urgentes de cambios de campo de la
-  Conselleria con prioridad, destinatarios explícitos, caducidad y origen
-  trazable, tanto desde una fuente externa como mediante creación manual. El
-  emisor de un aviso manual dirigido a un colectivo MUST aportar la lista
-  explícita de `userId`; G4 valida la autorización del emisor con G1 y MUST NOT
-  consultar G2/G3 para resolver la pertenencia al colectivo.
+  Conselleria con prioridad, destinatarios explícitos (según `FR-006`),
+  caducidad y `origen=manual` mediante creación manual autorizada en esta
+  primera entrega (la integración automática queda diferida a una fase posterior).
 - **FR-008**: G4 MUST impedir que el cliente determine por sí solo el
   `userId`, rol o ámbito efectivo de una consulta.
 - **FR-009**: G4 MUST permitir consultar equipaciones propias a usuarios
@@ -773,9 +771,7 @@ no estén disponibles.
 - G1 es responsable de validar la fuente externa de Conselleria y publicar el
   contrato REST de avisos automáticos; G4 no se conecta directamente a ella.
 - G4 es responsable de sus propios datos y genera sus IDs internos.
-- Las rutas de esta especificación son lógicas; el esquema y número de versión
-  REST iniciales deben acordarse antes de publicar el contrato. Los cambios
-  incompatibles requieren nueva versión y migración.
+- Las rutas de esta especificación usan el versionado por ruta **`/api/v1/`** acordado con G1/G2/G3/G4; el periodo de compatibilidad y deprecación para futuros cambios incompatibles (`v2`) se documenta antes de publicar. Los cambios incompatibles requieren nueva versión y migración.
 - Las publicaciones no publicadas son visibles únicamente para roles
   autorizados de administración.
 - La lista de destinatarios de un aviso urgente debe ser explícita por rol,
@@ -800,9 +796,7 @@ no estén disponibles.
 - **Protocolo de aceptación móvil (SC-007):** G4 debe documentar en
   `quickstart.md` la muestra, perfiles, dispositivos y tareas observadas antes
   de medir la tasa de finalización.
-- **Versionado inicial de las APIs REST:** acordar si la versión se expresa en
-  la ruta o mediante negociación de contenido y fijar la versión inicial.
-  Responsable: responsables de API del proyecto; afecta a todos los consumidores.
+- **Versionado inicial de las APIs REST (CERRADA):** Se adopta el versionado por ruta **`/api/v1/`** (acordado con G1/G2/G3/G4); solo queda definir el periodo de deprecación antes de publicar cambios incompatibles (`v2`).
 - **Proveedor relacional:** seleccionar el proveedor compatible con EF Core y
   registrar alternativas y decisión de proyecto. Responsable: equipo del
   proyecto; afecta a persistencia y despliegue.

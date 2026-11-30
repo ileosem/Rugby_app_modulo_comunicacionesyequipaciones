@@ -23,7 +23,7 @@ decisions that must not be silently selected by G4.
 - [ ] T002 [P] Create the React/TypeScript PWA root, npm test scripts and Playwright configuration in `frontend/package.json`, `frontend/tsconfig.json` and `frontend/playwright.config.ts`
 - [ ] T003 [P] Create the G4 API, application, domain, integration, mock, persistence and validation folders under `backend/src/modules/comunicacion-equipaciones/` and contract/integration test folders under `backend/tests/`
 - [ ] T004 Research approved React/TypeScript build and PWA tooling candidates, coordinate the project decision and record alternatives/rationale in `specs/001-comunicacion-equipaciones/research.md` and `specs/001-comunicacion-equipaciones/plan.md` without adding a parallel design system
-- [ ] T005 [RESUELTA EN PARTE] Adoptar el esquema de versionado `/api/v1/`, formato `application/problem+json` con `code` (`g4.*`) y cabecera `X-Correlation-ID` alineados con G1; documentar periodo de compatibilidad en `specs/001-comunicacion-equipaciones/contracts/rest-api.md`, `specs/001-comunicacion-equipaciones/spec.md` and `specs/001-comunicacion-equipaciones/plan.md`
+- [ ] T005 Document deprecation behavior, migration plan and compatibility period for the agreed `/api/v1/` route-based REST versioning (with `application/problem+json` `g4.*` and `X-Correlation-ID`) in `specs/001-comunicacion-equipaciones/contracts/rest-api.md`, `specs/001-comunicacion-equipaciones/spec.md` and `specs/001-comunicacion-equipaciones/plan.md`
 - [ ] T006 Coordinate the EF Core relational provider decision and record provider, migration approach and rationale in `specs/001-comunicacion-equipaciones/research.md` and `specs/001-comunicacion-equipaciones/plan.md`
 - [ ] T007 [ALINEADO CON G2/G3] Confirm final `eventId` in `cuota.vence` (G3 resolves tutor `userId` for minors and emission timing), transport (HTTP/Service Bus/simulated) and title/priority mapping; update `specs/001-comunicacion-equipaciones/contracts/integration-events.md` and `specs/001-comunicacion-equipaciones/research.md`
 - [ ] T008 Obtain project/legal approval for contact-purpose notice and retention/deletion policy before real data collection, then document the decision in `specs/001-comunicacion-equipaciones/spec.md` and `specs/001-comunicacion-equipaciones/contracts/rest-api.md`
@@ -84,8 +84,8 @@ without authentication and expose no minor identifiers.
 
 ## Phase 4: User Story 2 - Avisos segmentados y eventos (Priority: P1)
 
-**Goal**: Deliver authorized notices from manual creation, G1-normalized
-Conselleria alerts and idempotent G2/G3 events.
+**Goal**: Deliver authorized notices from manual creation (including manual
+Conselleria `cambio_campo` notices in v1) and idempotent G2/G3 events.
 
 **Independent Test**: Validate notice filtering by authenticated G1 context,
 manual sender permissions, alert source traceability and duplicate-event
@@ -95,7 +95,7 @@ handling without calling G2/G3 read APIs.
 
 - [ ] T029 [P] [US2] Add xUnit tests for `GET /api/v1/comunicacion/avisos` covering authenticated recipient filtering, expiry, invalid context `401` and G1 outage `503` in `backend/tests/contract/comunicacion-equipaciones/AvisosReadTests.cs`
 - [ ] T030 [P] [US2] Add xUnit tests for manual notice creation by `coach`/`club_admin`, explicit recipients, urgent expiry and denied roles in `backend/tests/contract/comunicacion-equipaciones/AvisosCreateTests.cs`
-- [ ] T031 [P] [US2] Add xUnit integration tests for G1-normalized Conselleria alert `origen`/`fuenteExternaId`, duplicate `(origen,eventId)` events creating one notice, and conflicting key reuse in `backend/tests/integration/comunicacion-equipaciones/AvisoSourceAndIdempotencyTests.cs`
+- [ ] T031 [P] [US2] Add xUnit integration tests for manual Conselleria `cambio_campo` notices (`origen=manual`), duplicate `(origen,eventId)` events creating one notice, and conflicting key reuse in `backend/tests/integration/comunicacion-equipaciones/AvisoSourceAndIdempotencyTests.cs`
 
 ### Implementation for User Story 2
 
@@ -105,7 +105,7 @@ handling without calling G2/G3 read APIs.
 - [ ] T035 [US2] Implement the T007-approved event transport adapter and transport-neutral G2/G3 handlers that map explicit recipients and atomically persist `(origen,eventId)` with the notice; do not infer title/priority before the project mapping decision in `backend/src/modules/comunicacion-equipaciones/integrations/events/EventTransportAdapter.cs` and `backend/src/modules/comunicacion-equipaciones/integrations/events/EventNoticeHandler.cs`
 - [ ] T036 [US2] Implement authenticated notice reading and manual creation with role/scope checks, urgent expiry and explicit cohort `userIdsDestino` in `backend/src/modules/comunicacion-equipaciones/api/avisos/AvisosEndpoints.cs`
 - [ ] T037 [US2] Build the segmented notice center and urgent pop-up with accessible loading, empty, expired, success and error states in `frontend/src/modules/comunicacion-equipaciones/ui/NoticeCenter.tsx`
-- [ ] T038 [US2] Verify manual notices, G1 alert handling and event idempotency against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/EventIdempotencyTests.cs`
+- [ ] T038 [US2] Verify manual notices (including manual Conselleria field changes) and G2/G3 event idempotency against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/AvisoSourceAndIdempotencyTests.cs`
 
 **Checkpoint**: Users see only notices authorized for their validated context;
 G2/G3 are consumed only through the versioned event contracts.
@@ -202,11 +202,15 @@ restricted to `club_admin`.
 
 - [ ] T063 [P] Verify every REST operation and event schema against `specs/001-comunicacion-equipaciones/contracts/rest-api.md` and `specs/001-comunicacion-equipaciones/contracts/integration-events.md` in `backend/tests/contract/comunicacion-equipaciones/ContractDriftTests.cs`
 - [ ] T064 [P] Add cross-story authorization regression tests for all five authenticated profiles, public access, G1 scopes and family links in `backend/tests/contract/comunicacion-equipaciones/AuthorizationRegressionTests.cs`
-- [ ] T065 [P] Add Playwright accessibility coverage for touch targets, focus, contrast, mobile and desktop viewports, and all four shared themes in `frontend/tests/e2e/comunicacion-equipaciones/Accessibility.spec.ts`
+- [ ] T065 [P] Add Playwright accessibility coverage for WCAG 2.1 AA (keyboard navigation, assistive-technology `aria-*` labels, form label/error association, touch targets, focus, contrast, mobile/desktop viewports, and all four shared themes) in `frontend/tests/e2e/comunicacion-equipaciones/Accessibility.spec.ts`
 - [ ] T066 Agree and record the reproducible data set, network profile, operations and request count for SC-003 in `specs/001-comunicacion-equipaciones/quickstart.md`, then record measured performance in `frontend/tests/e2e/comunicacion-equipaciones/Performance.spec.ts`
 - [ ] T067 Agree and record the SC-007 sample, role composition, devices and task protocol in `specs/001-comunicacion-equipaciones/quickstart.md`, then record per-task completion in `frontend/tests/e2e/comunicacion-equipaciones/Usability.spec.ts`
 - [ ] T068 Run every runnable scenario in `specs/001-comunicacion-equipaciones/quickstart.md`, verify mocks cannot authorize real requests and record final evidence in `specs/001-comunicacion-equipaciones/quickstart.md`
-- [ ] T069 Confirm all release gates from T004-T009 are resolved and documented before real users, real contact data or production event transport are enabled in `specs/001-comunicacion-equipaciones/plan.md`
+- [ ] T069 Verify backup creation and restore recovery on the G4 database before any real personal data is enabled, recording the recovery procedure in `specs/001-comunicacion-equipaciones/quickstart.md`
+- [ ] T070 Run full automated tests, static analysis, formatting (`dotnet format` / ESLint) and release build compilation before integration in `specs/001-comunicacion-equipaciones/quickstart.md`
+- [ ] T071 Coordinate and record the final `D-016` JWT audience (`aud`) and scope matrix with G1 (required before enabling real G1 token validation in `T012`/`T013`) in `specs/001-comunicacion-equipaciones/contracts/rest-api.md` and `specs/001-comunicacion-equipaciones/plan.md`
+- [ ] T072 Execute the Constitution's shared visual acceptance checklist (`checklist de aceptación visual`) across every G4 screen in mobile/desktop and all 4 themes (SC-008), recording per-screen evidence in `specs/001-comunicacion-equipaciones/quickstart.md`
+- [ ] T073 Confirm all release gates from T004-T009 and T069-T072 are resolved and documented before real users, real contact data or production event transport are enabled in `specs/001-comunicacion-equipaciones/plan.md`
 
 ---
 
@@ -227,8 +231,8 @@ restricted to `club_admin`.
   from US3 because an incident references a G4 equipment unit.
 - **US5 (Phase 7)**: Depends on the `Noticia` and `SolicitudContacto` models
   from US1.
-- **Polish (Phase 8)**: Depends on all desired stories. T066 and T067 both edit
-  `quickstart.md` and must be performed sequentially; T069 is the final release
+- **Polish (Phase 8)**: Depends on all desired stories. T066–T070 and T072 all edit
+  `quickstart.md` and must be performed sequentially; T073 is the final release
   gate.
 
 ### User story dependencies
