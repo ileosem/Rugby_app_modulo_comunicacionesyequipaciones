@@ -1,0 +1,228 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ValenciaRugby.G2.Contracts</name>
+    </assembly>
+    <members>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.ActivityChangedEventDto">
+            <summary>
+            Representa un cambio de hora o ubicación de una actividad deportiva.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivityChangedEventDto.EventId">
+            <summary>
+            Identificador único del evento para procesamiento idempotente.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivityChangedEventDto.EventType">
+            <summary>
+            Tipo de evento; el contrato actual utiliza evento.cambiado.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivityChangedEventDto.OccurredAt">
+            <summary>
+            Fecha y hora en que se produjo el cambio.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivityChangedEventDto.ActivityId">
+            <summary>
+            Identificador de la actividad modificada.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivityChangedEventDto.TeamIds">
+            <summary>
+            Identificadores de los equipos relacionados con la actividad.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivityChangedEventDto.RecipientUserIds">
+            <summary>
+            Identificadores de los destinatarios afectados por el cambio.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivityChangedEventDto.Changes">
+            <summary>
+            Valores anteriores y nuevos de los campos que cambiaron.
+            </summary>
+        </member>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.ActivityChangesDto">
+            <summary>
+            Contiene los cambios de hora o ubicación incluidos en un evento.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivityChangesDto.StartsAt">
+            <summary>
+            Cambio de fecha y hora de inicio, si el evento modifica ese campo.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivityChangesDto.Location">
+            <summary>
+            Cambio de ubicación, si el evento modifica ese campo.
+            </summary>
+        </member>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotDto">
+            <summary>
+            Representa la instantánea de actividades devuelta para reconciliar el estado vigente.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotDto.Activities">
+            <summary>
+            Actividades visibles dentro del rango de fechas solicitado.
+            </summary>
+        </member>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotItemDto">
+            <summary>
+            Representa los datos mínimos de una actividad deportiva para reconciliación.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotItemDto.ActivityId">
+            <summary>
+            Identificador de la actividad.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotItemDto.Type">
+            <summary>
+            Tipo de actividad: entrenamiento o partido.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotItemDto.TeamId">
+            <summary>
+            Identificador del equipo de la actividad.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotItemDto.StartsAt">
+            <summary>
+            Fecha y hora de inicio de la actividad.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotItemDto.EndsAt">
+            <summary>
+            Fecha y hora de finalización de la actividad.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotItemDto.Location">
+            <summary>
+            Ubicación textual de la actividad.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ActivitySnapshotItemDto.Status">
+            <summary>
+            Estado actual de la actividad.
+            </summary>
+        </member>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.DateTimeChangeDto">
+            <summary>
+            Representa los valores anterior y nuevo de una fecha y hora.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.DateTimeChangeDto.PreviousValue">
+            <summary>
+            Fecha y hora que tenía el campo antes del cambio.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.DateTimeChangeDto.NewValue">
+            <summary>
+            Fecha y hora asignada al campo tras el cambio.
+            </summary>
+        </member>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.EventFeedPageDto">
+            <summary>
+            Representa una página del feed REST de eventos deportivos.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.EventFeedPageDto.Items">
+            <summary>
+            Eventos disponibles en la página, ordenados por fecha y por identificador.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.EventFeedPageDto.NextCursor">
+            <summary>
+            Cursor opaco de la página siguiente o null cuando no hay más páginas.
+            </summary>
+        </member>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.ProblemDetailsDto">
+            <summary>
+            Representa un error HTTP intergrupal conforme a Problem Details.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ProblemDetailsDto.Type">
+            <summary>
+            URI de referencia que identifica el tipo de problema.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ProblemDetailsDto.Title">
+            <summary>
+            Resumen legible del problema.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ProblemDetailsDto.Status">
+            <summary>
+            Código de estado HTTP del problema.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ProblemDetailsDto.Detail">
+            <summary>
+            Explicación legible de la ocurrencia concreta del problema.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ProblemDetailsDto.Instance">
+            <summary>
+            URI de referencia de la ocurrencia concreta del problema.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ProblemDetailsDto.Code">
+            <summary>
+            Código estable del error para el procesamiento del consumidor.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.ProblemDetailsDto.ResumeCursor">
+            <summary>
+            Cursor desde el que reanudar el feed después de reconciliar un cursor caducado.
+            </summary>
+        </member>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.TeamScopeDto">
+            <summary>
+            Representa los identificadores deportivos asignados dentro de un equipo.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.TeamScopeDto.TeamId">
+            <summary>
+            Identificador del equipo.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.TeamScopeDto.AthleteIds">
+            <summary>
+            Identificadores de deportistas asignados al equipo.
+            </summary>
+        </member>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.TextChangeDto">
+            <summary>
+            Representa los valores anterior y nuevo de un campo textual.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.TextChangeDto.PreviousValue">
+            <summary>
+            Texto que tenía el campo antes del cambio.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.TextChangeDto.NewValue">
+            <summary>
+            Texto asignado al campo tras el cambio.
+            </summary>
+        </member>
+        <member name="T:ValenciaRugby.G2.Contracts.Models.UserScopeDto">
+            <summary>
+            Representa el ámbito deportivo asignado a un usuario.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.UserScopeDto.UserId">
+            <summary>
+            Identificador del usuario al que pertenece el ámbito.
+            </summary>
+        </member>
+        <member name="P:ValenciaRugby.G2.Contracts.Models.UserScopeDto.Teams">
+            <summary>
+            Equipos incluidos en el ámbito deportivo del usuario.
+            </summary>
+        </member>
+    </members>
+</doc>

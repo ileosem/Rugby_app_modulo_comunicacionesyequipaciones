@@ -52,7 +52,7 @@ Representa una comunicación segmentada o alerta urgente.
 ## SolicitudContacto
 
 Representa una petición pública de contacto de «Quiero unirme». G4 es
-propietario del registro y solo `administrador` puede consultarlo o actualizar
+propietario del registro y solo `club_admin` puede consultarlo o actualizar
 su seguimiento.
 
 | Campo | Tipo | Obligatorio | Regla |
@@ -84,7 +84,7 @@ Representa una unidad física de inventario y su estado actual.
 | `asignadaEn` | datetime/null | Sí | No nula cuando tiene asignación vigente |
 | `devueltaEn` | datetime/null | Sí | Última devolución registrada |
 | `limpiezaEn` | datetime/null | Sí | Última limpieza completada |
-| `actualizadaPorUserId` | string/null | Sí | Usuario de `personal_material` |
+| `actualizadaPorUserId` | string/null | Sí | Usuario de `kit_staff` |
 | `actualizadaEn` | datetime | Sí | ISO 8601 |
 
 ## HistorialEquipacion
@@ -99,7 +99,7 @@ deportista.
 | `equipacionId` | string | Sí | Unidad física de G4 |
 | `accion` | enum | Sí | `creada`, `asignada`, `devolucion_pendiente`, `devuelta`, `lavado_pendiente`, `lavado_iniciado`, `limpia_lista`, `incidencia`, `baja` |
 | `userId` | string/null | Sí | Usuario asignado o afectado; nulo si no aplica |
-| `actorUserId` | string | Sí | `userId` autenticado de `personal_material` |
+| `actorUserId` | string | Sí | `userId` autenticado de `kit_staff` |
 | `estadoAnterior` | enum/null | Sí | Estado anterior; nulo al crear la unidad |
 | `estadoNuevo` | enum | Sí | Estado resultante de la operación |
 | `creadaEn` | datetime | Sí | ISO 8601; el registro no se modifica ni elimina |
@@ -131,9 +131,9 @@ Representa un reporte de material pendiente de revisión.
 - Un `evento.cambiado` de G2 incluye destinatarios ya calculados; un
   `cuota.vence` de G3 identifica al destinatario por `userId`. G4 convierte
   ambos eventos en avisos y no consulta datos de los módulos emisores.
-- Una `SolicitudContacto` comienza en `recibida`; solo `administrador` puede
+- Una `SolicitudContacto` comienza en `recibida`; solo `club_admin` puede
   pasarla a `en_seguimiento` y luego a `cerrada`. Las demás transiciones
-  devuelven `409 CONFLICTO_ESTADO`.
+  devuelven `409 g4.state.conflict`.
 - Una `Equipacion` puede tener varias `IncidenciaMaterial`.
 - Cada cambio de estado de una `Equipacion` crea un `HistorialEquipacion` en la
   misma operación; el actor y el cambio quedan auditados.
@@ -145,6 +145,6 @@ Representa un reporte de material pendiente de revisión.
 - `asignadaEn`, `devueltaEn` y `limpiezaEn` reflejan el ciclo vigente y la
   última operación; el historial conserva las operaciones anteriores.
 - Crear una incidencia no cambia automáticamente el estado de la equipación.
-- Solo `personal_material` puede cambiar estados de equipación e incidencia.
+- Solo `kit_staff` puede cambiar estados de equipación e incidencia.
 - Una incidencia nueva empieza en `abierta`; las transiciones incompatibles
-  devuelven `409 CONFLICTO_ESTADO`.
+  devuelven `409 g4.state.conflict`.

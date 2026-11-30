@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Solicitud no válida",
+  "status": 400,
+  "detail": "El límite debe ser un entero entre 1 y 500.",
+  "instance": "/api/v1/deportiva/integration/events",
+  "code": "INVALID_REQUEST"
+}

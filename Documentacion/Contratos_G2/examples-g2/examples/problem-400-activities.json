@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Rango de fechas no válido",
+  "status": 400,
+  "detail": "fechaDesde debe ser anterior o igual a fechaHasta.",
+  "instance": "/api/v1/deportiva/actividades",
+  "code": "INVALID_REQUEST"
+}

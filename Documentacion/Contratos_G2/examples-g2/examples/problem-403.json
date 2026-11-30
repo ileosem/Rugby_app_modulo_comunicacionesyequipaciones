@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Acceso denegado",
+  "status": 403,
+  "detail": "La identidad no tiene el permiso deportivo o el ámbito requerido.",
+  "instance": "/api/v1/deportiva/users/usr-coach-014/scope",
+  "code": "FORBIDDEN"
+}

@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "eq-001",
+      "userId": "usr_01HXPLAYERMINOR",
+      "prenda": "camiseta",
+      "talla": "M",
+      "numero": "10",
+      "reutilizable": true,
+      "estado": "asignada",
+      "asignadaEn": "2026-09-01T10:00:00+02:00",
+      "devueltaEn": null,
+      "limpiezaEn": null,
+      "actualizadaPorUserId": "usr_01HXKITSTAFF",
+      "actualizadaEn": "2026-09-01T10:00:00+02:00"
+    },
+    {
+      "id": "eq-002",
+      "userId": null,
+      "prenda": "camiseta",
+      "talla": "L",
+      "numero": "14",
+      "reutilizable": true,
+      "estado": "limpia_lista",
+      "asignadaEn": null,
+      "devueltaEn": "2026-11-24T19:00:00+01:00",
+      "limpiezaEn": "2026-11-25T12:00:00+01:00",
+      "actualizadaPorUserId": "usr_01HXKITSTAFF",
+      "actualizadaEn": "2026-11-25T12:00:00+01:00"
+    },
+    {
+      "id": "eq-003",
+      "userId": "usr_01HXPLAYERMINOR",
+      "prenda": "pantalon",
+      "talla": "M",
+      "numero": null,
+      "reutilizable": false,
+      "estado": "pendiente",
+      "asignadaEn": null,
+      "devueltaEn": null,
+      "limpiezaEn": null,
+      "actualizadaPorUserId": null,
+      "actualizadaEn": "2026-11-25T12:05:00+01:00"
+    }
+  ]
+}

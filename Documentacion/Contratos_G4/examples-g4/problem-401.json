@@ -1,0 +1,9 @@
+{
+  "type": "https://valenciarugby.example/errors/g4.auth.required",
+  "title": "Autenticación requerida",
+  "status": 401,
+  "detail": "Sesión ausente, caducada o audiencia inválida.",
+  "code": "g4.auth.required",
+  "traceId": "00-g4-401",
+  "campos": []
+}

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>ValenciaRugby.G4.Contracts</id>
+    <version>1.0.0</version>
+    <authors>Grupo 4 - València Rugby Club</authors>
+    <readme>README.md</readme>
+    <description>Contratos compartidos v1.0 de G4 (Comunicaciones y Equipaciones): eventos evento.cambiado y cuota.vence, BloqueInicioEquipacionDto, ProblemDetailsG4 y DTOs de respuesta.</description>
+    <repository type="git" commit="7e4b1a23ee365494411bd8e593ac296f234e7c3f" />
+    <dependencies>
+      <group targetFramework="net10.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="C:\Users\irene\Documents\UNI3.4\RUGBY-APP\Documentacion\Contratos_G4\ValenciaRugby.G4.Contracts\bin\Release\net10.0\ValenciaRugby.G4.Contracts.dll" target="lib\net10.0\ValenciaRugby.G4.Contracts.dll" />
+    <file src="C:\Users\irene\Documents\UNI3.4\RUGBY-APP\Documentacion\Contratos_G4\ValenciaRugby.G4.Contracts\README.md" target="\README.md" />
+  </files>
+</package>

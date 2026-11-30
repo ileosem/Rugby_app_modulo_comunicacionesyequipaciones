@@ -21,7 +21,7 @@ roles, equipos, deportistas, socios, cuotas, pagos ni facturación.
 
 ### Session 2026-11-23
 
-- Q: ¿Quién debe poder modificar el estado de una equipación o resolver/rechazar una incidencia? → A: Solo `personal_material`, según la Constitución.
+- Q: ¿Quién debe poder modificar el estado de una equipación o resolver/rechazar una incidencia? → A: Solo `kit_staff`, según la Constitución.
 - Q: ¿De dónde debe salir un aviso urgente de cambio de campo de la Conselleria? → A: Integración automática y creación manual como respaldo.
 - Q: ¿Qué alcance debe tener la consulta de equipaciones para un familiar? → A: La propia y la de deportistas vinculados legalmente.
 - Q: ¿Cuándo puede G4 usar identidades y permisos simulados en lugar de la identidad real de Infraestructura? → A: Solo desarrollo/pruebas; nunca como fallback en entornos reales.
@@ -32,8 +32,16 @@ roles, equipos, deportistas, socios, cuotas, pagos ni facturación.
 - Q: ¿Cómo debe proporcionar un administrador los destinatarios de un aviso manual dirigido a un equipo, categoría, socios o federados? → A: El administrador aporta la lista explícita de `userId`; G4 no consulta G2/G3 y valida la solicitud y el ámbito mediante los contratos autorizados.
 - Q: Al pulsar «Quiero unirme», ¿debe abrirse un formulario de G4 que registre la solicitud de contacto o el CTA debe enlazar a un formulario existente? → A: Formulario de G4 y registro de la solicitud en G4.
 - Q: ¿Qué información mínima debe pedir el formulario público «Quiero unirme»? → A: Nombre de contacto adulto, email o teléfono (al menos uno), interés opcional y aceptación del aviso de privacidad; no se recogen datos identificativos del menor.
-- Q: ¿Quién debe poder consultar y dar seguimiento a las solicitudes de contacto que recibe G4? → A: Solo `administrador` puede consultarlas y darles seguimiento dentro de G4.
+- Q: ¿Quién debe poder consultar y dar seguimiento a las solicitudes de contacto que recibe G4? → A: Solo `club_admin` puede consultarlas y darles seguimiento dentro de G4.
 - Q: ¿Qué estados y transiciones debe poder registrar el administrador para dar seguimiento a una solicitud de contacto? → A: `recibida` → `en_seguimiento` → `cerrada`; el administrador registra cada transición.
+
+### Session 2026-11-30 (Alineación con G1 y G2)
+
+- **Roles comunes (G1):** G4 adopta los códigos de rol del catálogo v1 de G1 (`club_admin`, `coach`, `player`, `tutor`, `kit_staff`, además de `communications_staff` si se habilita).
+- **Rutas y errores:** Se adopta el prefijo `/api/v1/` y el formato estándar `application/problem+json` con `code` (`g4.*`), `traceId` y cabecera `X-Correlation-ID`.
+- **Frontera con G1:** G1 entrega únicamente identidad (`userId` opaco `^usr_[A-Za-z0-9_-]+$`), roles y permisos por OpenAPI/JWT Bearer (sin paquete NuGet de DTOs). G1 no resuelve ámbitos (`D-003`), no expone contactos de terceros (`D-017`), no incluye `/dependents` en Fase A y no centraliza avisos de la Conselleria (en la primera entrega G4 los mantiene como **creación manual**). La matriz de audiencias (`D-016`) sigue pendiente; G4 rechaza `aud=identity-api`.
+- **Frontera con G2 (acordada):** G2 es propietario de equipos, categorías y ámbitos deportivos, publica su contrato de ámbitos y emite `evento.cambiado`.
+- **Frontera con G3 (acordada en base):** G3 emite `cuota.vence` (definiendo anticipación/frecuencia y poniendo el `userId` del tutor cuando el socio sea menor) y realizará prueba conjunta de idempotencia con G4; queda solo concretar `eventId` y transporte.
 
 ## User Scenarios & Testing
 
@@ -167,7 +175,7 @@ contra cada operación de escritura.
 2. **Given** un entrenador, **When** emite un aviso urgente con destinatarios,
    caducidad y cambio de campo, **Then** se crea si Infraestructura confirma
    su ámbito.
-3. **Given** `personal_material`, **When** actualiza el estado de una
+3. **Given** `kit_staff`, **When** actualiza el estado de una
    equipación, **Then** se registra `actualizadaPorUserId` y la fecha del cambio.
 4. **Given** cualquier rol no autorizado, **When** intenta una escritura,
    **Then** recibe `403` y no se modifica ningún dato.
@@ -218,7 +226,7 @@ contra cada operación de escritura.
   institucionales, incluyendo el CTA «Quiero unirme» cuando corresponda. El
   CTA MUST abrir un formulario público de G4 que registre una `SolicitudContacto`.
 - **FR-004**: G4 MUST permitir crear o publicar noticias únicamente a
-  `administrador`.
+  `club_admin`.
 - **FR-005**: G4 MUST ofrecer un centro de avisos para usuarios autenticados.
 - **FR-006**: G4 MUST segmentar avisos por `userId`, rol y ámbito validado por
   Infraestructura. Para avisos manuales dirigidos a colectivos, quien emite el
@@ -233,17 +241,17 @@ contra cada operación de escritura.
 - **FR-008**: G4 MUST impedir que el cliente determine por sí solo el
   `userId`, rol o ámbito efectivo de una consulta.
 - **FR-009**: G4 MUST permitir consultar equipaciones propias a usuarios
-  vinculados; un `familiar` también puede consultar las de deportistas
+  vinculados; un `tutor` también puede consultar las de deportistas
   vinculados legalmente cuando Infraestructura confirme la relación. Las
   consultas de terceros restantes solo se permiten a roles con ámbito
   autorizado.
-- **FR-010**: G4 MUST permitir únicamente a `personal_material` actualizar
+- **FR-010**: G4 MUST permitir únicamente a `kit_staff` actualizar
   estados de inventario y asignación de equipaciones y registrar el actor y la
   fecha del cambio.
-- **FR-011**: G4 MUST permitir únicamente a `personal_material` resolver o
+- **FR-011**: G4 MUST permitir únicamente a `kit_staff` resolver o
   rechazar una incidencia dentro de su ámbito.
-- **FR-012**: G4 MUST permitir registrar incidencias a `jugador`, `familiar` y
-  `entrenador`, asociándolas al usuario autenticado y al deportista afectado.
+- **FR-012**: G4 MUST permitir registrar incidencias a `player`, `tutor` y
+  `coach`, asociándolas al usuario autenticado y al deportista afectado.
 - **FR-013**: Registrar una incidencia MUST NOT cambiar automáticamente el
   estado de la equipación.
 - **FR-014**: G4 MUST devolver errores con código estable, mensaje para la
@@ -260,9 +268,7 @@ contra cada operación de escritura.
   error de forma accesible en viewport móvil.
 - **FR-019**: Los cambios incompatibles MUST publicarse con una nueva versión y
   un periodo de compatibilidad documentado.
-- **FR-020**: G4 MUST consumir los avisos automáticos de Conselleria mediante
-  un contrato REST validado y publicado por G1; G4 MUST NOT integrar directamente
-  la fuente externa.
+- **FR-020**: En la primera entrega, los avisos de Conselleria se crean únicamente de forma manual por perfiles autorizados en G4 (`origen=manual`); G4 MUST NOT integrar directamente la fuente externa ni depender de un endpoint de Conselleria en G1 en Fase A.
 - **FR-021**: Las pantallas de G4 MUST usar el sistema de diseño común del
   proyecto, mantener la jerarquía visual y los estados accesibles definidos, y
   MUST NOT introducir paletas o temas locales que diverjan del sistema común.
@@ -278,10 +284,10 @@ contra cada operación de escritura.
   interés opcional (`general`, `base`, `senior` u `otro`) y la aceptación del
   aviso de privacidad. MUST NOT solicitar datos identificativos del menor; la
   persona adulta/tutora actúa como contacto para solicitudes relativas a menores.
-- **FR-025**: Solo `administrador` MUST poder consultar solicitudes de contacto
+- **FR-025**: Solo `club_admin` MUST poder consultar solicitudes de contacto
   registradas en G4; cualquier otro perfil o persona no autenticada MUST recibir
   un error explícito y no obtener datos de contacto.
-- **FR-026**: Solo `administrador` MUST poder actualizar el seguimiento de una
+- **FR-026**: Solo `club_admin` MUST poder actualizar el seguimiento de una
   solicitud de contacto mediante las transiciones `recibida` →
   `en_seguimiento` → `cerrada`. G4 MUST registrar el actor y la fecha de cada
   transición y rechazar las demás con `409`.
@@ -309,13 +315,13 @@ contra cada operación de escritura.
 
 | Código HTTP | Código estable | Uso |
 |---:|---|---|
-| `400` | `VALIDACION_INVALIDA` | Campo ausente, formato o valor fuera de catálogo |
-| `401` | `AUTENTICACION_REQUERIDA` | Sesión ausente, inválida o no validada por Infraestructura |
-| `403` | `PERMISO_INSUFICIENTE` | Rol o ámbito sin autorización |
-| `404` | `RECURSO_NO_ENCONTRADO` | Recurso inexistente o deliberadamente no visible |
-| `409` | `CONFLICTO_ESTADO` | Transición incompatible o conflicto de versión |
-| `422` | `REGLA_NEGOCIO_INVALIDA` | Datos con formato válido pero regla de negocio incumplida |
-| `503` | `DEPENDENCIA_NO_DISPONIBLE` | Dependencia necesaria no disponible y no sustituible de forma segura |
+| `400` | `g4.validation.invalid` | Campo ausente, formato o valor fuera de catálogo |
+| `401` | `g4.auth.required` | Sesión ausente, inválida o no validada por Infraestructura |
+| `403` | `g4.permission.denied` | Rol o ámbito sin autorización |
+| `404` | `g4.resource.not_found` | Recurso inexistente o deliberadamente no visible |
+| `409` | `g4.state.conflict` | Transición incompatible o conflicto de versión |
+| `422` | `g4.business.invalid` | Datos con formato válido pero regla de negocio incumplida |
+| `503` | `g4.dependency.unavailable` | Dependencia necesaria no disponible y no sustituible de forma segura |
 
 ### Key Entities
 
@@ -366,7 +372,7 @@ contra cada operación de escritura.
 | `telefono` | string/null | Condicional | Teléfono válido si se proporciona; email o teléfono debe estar presente |
 | `interes` | enum/null | No | `general`, `base`, `senior`, `otro` |
 | `aceptaAvisoPrivacidad` | boolean | Sí | Debe ser `true` para registrar la solicitud |
-| `estado` | enum | Sí | `recibida` → `en_seguimiento` → `cerrada`; solo `administrador` transiciona |
+| `estado` | enum | Sí | `recibida` → `en_seguimiento` → `cerrada`; solo `club_admin` transiciona |
 | `creadaEn` | datetime | Sí | ISO 8601 con zona horaria |
 | `actualizadaPorUserId` | string/null | Sí | Administrador de la última transición; nulo al crear |
 | `actualizadaEn` | datetime/null | Sí | Fecha de la última transición; nula al crear |
@@ -449,7 +455,7 @@ contra cada operación de escritura.
 ```json
 {
   "error": {
-    "codigo": "PERMISO_INSUFICIENTE",
+    "codigo": "g4.permission.denied",
     "mensaje": "No tienes permiso para realizar esta operación.",
     "campos": []
   }
@@ -458,7 +464,7 @@ contra cada operación de escritura.
 
 ### Noticias y agenda
 
-#### `GET /api/comunicacion/noticias`
+#### `GET /api/v1/comunicacion/noticias`
 
 Parámetros opcionales: `categoria`, `page` (por defecto `1`) y `limit` (por
 defecto `20`, máximo `100`). Solo devuelve publicaciones con `publicada=true`.
@@ -492,17 +498,17 @@ Respuesta `200`:
 }
 ```
 
-Errores: `400 VALIDACION_INVALIDA` para categoría o paginación inválida.
+Errores: `400 g4.validation.invalid` para categoría o paginación inválida.
 
-#### `GET /api/comunicacion/noticias/{id}`
+#### `GET /api/v1/comunicacion/noticias/{id}`
 
 Devuelve el detalle público de una noticia publicada. Responde `200` con un
-objeto `Noticia`. Responde `404 RECURSO_NO_ENCONTRADO` si no existe o no está
+objeto `Noticia`. Responde `404 g4.resource.not_found` si no existe o no está
 publicada.
 
-#### `POST /api/comunicacion/noticias`
+#### `POST /api/v1/comunicacion/noticias`
 
-Requiere `administrador`. Payload:
+Requiere `club_admin`. Payload:
 
 ```json
 {
@@ -518,11 +524,11 @@ Requiere `administrador`. Payload:
 ```
 
 G4 obtiene `autorUserId` de la identidad autenticada. Responde `201` con el
-objeto `Noticia` creado. Errores: `400 VALIDACION_INVALIDA`, `401
-AUTENTICACION_REQUERIDA`, `403 PERMISO_INSUFICIENTE` y `409 CONFLICTO_ESTADO`
+objeto `Noticia` creado. Errores: `400 g4.validation.invalid`, `401
+g4.auth.required`, `403 g4.permission.denied` y `409 g4.state.conflict`
 si existe un conflicto de publicación.
 
-#### `POST /api/comunicacion/solicitudes-contacto`
+#### `POST /api/v1/comunicacion/solicitudes-contacto`
 
 Público. Registra una `SolicitudContacto` enviada desde el formulario
 «Quiero unirme». Payload:
@@ -538,20 +544,20 @@ Público. Registra una `SolicitudContacto` enviada desde el formulario
 ```
 
 Responde `201` con `id`, `estado=recibida` y `creadaEn`, además de una
-confirmación para la persona. Devuelve `400 VALIDACION_INVALIDA` si falta el
+confirmación para la persona. Devuelve `400 g4.validation.invalid` si falta el
 nombre, no se proporciona ningún medio de contacto, un medio tiene formato
 inválido o no se acepta el aviso de privacidad.
 
-#### `GET /api/comunicacion/solicitudes-contacto`
+#### `GET /api/v1/comunicacion/solicitudes-contacto`
 
-Requiere `administrador`. Devuelve las solicitudes registradas con paginación;
+Requiere `club_admin`. Devuelve las solicitudes registradas con paginación;
 solo incluye datos personales en esta respuesta autorizada. Responde `401
-AUTENTICACION_REQUERIDA` si no hay sesión válida y `403
-PERMISO_INSUFICIENTE` para cualquier perfil distinto de `administrador`.
+g4.auth.required` si no hay sesión válida y `403
+g4.permission.denied` para cualquier perfil distinto de `club_admin`.
 
-#### `PATCH /api/comunicacion/solicitudes-contacto/{id}/estado`
+#### `PATCH /api/v1/comunicacion/solicitudes-contacto/{id}/estado`
 
-Requiere `administrador`. Payload:
+Requiere `club_admin`. Payload:
 
 ```json
 {
@@ -560,14 +566,14 @@ Requiere `administrador`. Payload:
 ```
 
 Responde `200` con la solicitud actualizada y registra el actor autenticado y
-la fecha. Errores: `400 VALIDACION_INVALIDA`, `401
-AUTENTICACION_REQUERIDA`, `403 PERMISO_INSUFICIENTE`, `404
-RECURSO_NO_ENCONTRADO` y `409 CONFLICTO_ESTADO` para transiciones distintas de
+la fecha. Errores: `400 g4.validation.invalid`, `401
+g4.auth.required`, `403 g4.permission.denied`, `404
+g4.resource.not_found` y `409 g4.state.conflict` para transiciones distintas de
 `recibida` → `en_seguimiento` o `en_seguimiento` → `cerrada`.
 
 ### Avisos y alertas
 
-#### `GET /api/comunicacion/avisos`
+#### `GET /api/v1/comunicacion/avisos`
 
 Requiere sesión autenticada. Acepta `page`, `limit` y opcionalmente
 `soloActivos=true`. `userId`, rol y ámbito se derivan de la sesión validada;
@@ -595,15 +601,15 @@ Respuesta `200`:
 }
 ```
 
-Errores: `400 VALIDACION_INVALIDA`, `401 AUTENTICACION_REQUERIDA` y `503
-DEPENDENCIA_NO_DISPONIBLE` si no se puede validar el contexto.
+Errores: `400 g4.validation.invalid`, `401 g4.auth.required` y `503
+g4.dependency.unavailable` si no se puede validar el contexto.
 
 La respuesta contiene únicamente los avisos visibles para la sesión validada;
 no expone la lista completa de otros usuarios destinatarios.
 
-#### `POST /api/comunicacion/avisos`
+#### `POST /api/v1/comunicacion/avisos`
 
-Requiere `entrenador` o `administrador`, según prioridad y ámbito. Payload:
+Requiere `coach` o `club_admin`, según prioridad y ámbito. Payload:
 
 ```json
 {
@@ -622,11 +628,11 @@ G4 obtiene `emisorUserId` de la sesión. Responde `201` con el `Aviso` creado.
 Para un colectivo, el administrador proporciona los `userId` desde el flujo del
 módulo propietario; G4 no consulta ni expande equipos, categorías o colectivos.
 Un aviso urgente sin `expiraEn` o destinatarios explícitos responde `400
-VALIDACION_INVALIDA`. Otros errores: `401`, `403` y `503`.
+g4.validation.invalid`. Otros errores: `401`, `403` y `503`.
 
 ### Equipaciones
 
-#### `GET /api/equipaciones/{userId}`
+#### `GET /api/v1/equipaciones/{userId}`
 
 Requiere que `{userId}` sea el usuario autenticado, un deportista legalmente
 vinculado al familiar autenticado o una persona dentro del ámbito autorizado
@@ -654,12 +660,12 @@ ni la almacena como perfil. Respuesta `200`:
 }
 ```
 
-Errores: `401`, `403 PERMISO_INSUFICIENTE` o `404
-RECURSO_NO_ENCONTRADO` cuando se oculte un recurso no visible.
+Errores: `401`, `403 g4.permission.denied` o `404
+g4.resource.not_found` cuando se oculte un recurso no visible.
 
-#### `PATCH /api/equipaciones/{id}/estado`
+#### `PATCH /api/v1/equipaciones/{id}/estado`
 
-Requiere `personal_material`. Payload:
+Requiere `kit_staff`. Payload:
 
 ```json
 {
@@ -673,14 +679,14 @@ solicita un `deportistaId` ni un nombre a G2. G4 obtiene
 `actualizadaPorUserId` de la sesión, crea un movimiento de historial y responde
 `200` con la `Equipacion` actualizada. Una unidad reutilizable solo puede
 reasignarse desde `limpia_lista`; las prendas no reutilizables no aceptan
-estados de devolución/limpieza. Errores: `400 VALIDACION_INVALIDA`, `401`,
-`403`, `404` y `409 CONFLICTO_ESTADO` para una transición no permitida.
+estados de devolución/limpieza. Errores: `400 g4.validation.invalid`, `401`,
+`403`, `404` y `409 g4.state.conflict` para una transición no permitida.
 
 ### Incidencias
 
-#### `POST /api/equipaciones/incidencia`
+#### `POST /api/v1/equipaciones/incidencia`
 
-Requiere `jugador`, `familiar` o `entrenador`. Payload:
+Requiere `player`, `tutor` o `coach`. Payload:
 
 ```json
 {
@@ -709,13 +715,13 @@ G4 obtiene `userIdReportante`, crea el estado `abierta` y responde `201`:
 }
 ```
 
-Errores: `400 VALIDACION_INVALIDA`, `401`, `403`, `404` si la equipación no
-pertenece al ámbito permitido y `409 CONFLICTO_ESTADO` si existe una
+Errores: `400 g4.validation.invalid`, `401`, `403`, `404` si la equipación no
+pertenece al ámbito permitido y `409 g4.state.conflict` si existe una
 incidencia incompatible.
 
-#### `PATCH /api/equipaciones/incidencia/{id}/estado`
+#### `PATCH /api/v1/equipaciones/incidencia/{id}/estado`
 
-Requiere `personal_material`. Payload:
+Requiere `kit_staff`. Payload:
 
 ```json
 {
@@ -726,16 +732,16 @@ Requiere `personal_material`. Payload:
 G4 obtiene el usuario que realiza la transición de la sesión y responde `200`
 con la `IncidenciaMaterial` actualizada. `resueltaEn` se establece al usar
 `resuelta` y permanece nulo al usar `rechazada`. Errores: `400
-VALIDACION_INVALIDA`, `401`, `403`, `404` y `409 CONFLICTO_ESTADO`.
+g4.validation.invalid`, `401`, `403`, `404` y `409 g4.state.conflict`.
 
 ## Dependencias y trabajo paralelo
 
 | Dependencia | Datos consumidos por G4 | Política de integración |
 |---|---|---|
-| G1 Infraestructura | `userId`, sesión, rol, permisos, ámbitos y avisos de Conselleria validados | Contrato REST versionado; nunca duplicar perfiles ni integrar directamente la fuente externa |
-| G2 Gestión Deportiva | Evento versionado `evento.cambiado {eventId, destinatarios, texto}` con destinatarios ya calculados | G4 convierte el evento en aviso; no consulta datos ni pertenencias de G2 |
-| G3 Socios y Cuotas | Forma constitucional `cuota.vence {userId, fecha}`; borrador G4 propone añadir `eventId` | G4 convierte el evento en aviso; G3 debe aprobar la identidad estable antes de integrar; G4 no consulta datos de G3 |
-| Fuente de Conselleria | Cambios urgentes de campo | G1 valida y normaliza la fuente; G4 consume el contrato REST de G1 y mantiene creación manual de respaldo |
+| G1 Infraestructura | `userId` (`^usr_...`), sesión JWT Bearer, `roles` y `permissions` | Contrato OpenAPI/REST `openapi.v1.yaml`; sin NuGet de DTOs; no resuelve ámbitos (`D-003`), no expone contactos (`D-017`), ni `/dependents` ni Conselleria en Fase A |
+| G2 Gestión Deportiva | Consulta de ámbitos deportivos (`D-003`) y evento versionado `evento.cambiado {eventId, destinatarios, texto}` | G2 publica su contrato de ámbitos y emite el evento; G4 no accede a sus tablas internas |
+| G3 Socios y Cuotas | Evento `cuota.vence {eventId, userId, fecha}` (G3 resuelve `userId` del tutor si es menor y decide anticipación) | Acuerdo base cerrado con prueba conjunta de idempotencia; falta solo confirmar `eventId` y transporte |
+| Fuente de Conselleria | Cambios urgentes de campo | Creación manual autorizada en G4 en la primera entrega (`origen=manual`) |
 
 Cada proveedor debe publicar el contrato y un mock fiel antes de la integración
 real. G4 mantiene adaptadores y consumidores de eventos contra contratos, nunca
@@ -843,7 +849,7 @@ no estén disponibles.
   unirme» queda registrada en G4 y recibe confirmación; las inválidas muestran
   los campos que deben corregirse.
 - **SC-010**: El 100% de las consultas de solicitudes de contacto de personas
-  no autenticadas o perfiles distintos de `administrador` se rechaza sin
+  no autenticadas o perfiles distintos de `club_admin` se rechaza sin
   exponer datos personales.
 - **SC-011**: El 100% de las transiciones de seguimiento de contacto válidas
   registra el actor y la fecha; las inválidas se rechazan con `409`.

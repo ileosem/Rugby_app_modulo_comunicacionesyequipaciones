@@ -42,10 +42,7 @@ reales; nunca otorgan autorización en entornos reales.
 **Project Type**: Backend API .NET y frontend React/TypeScript independientes,
 con builds y despliegues propios.
 
-**Scope**: 12 endpoints REST de G4, 6 entidades propietarias y 5 perfiles
-autenticados (`jugador`, `familiar`, `entrenador`, `personal_material`,
-`administrador`), además de lectura y envío públicos donde la especificación
-lo permite. Los contratos de eventos G2/G3 no se cuentan como endpoints REST.
+**Scope**: 12 endpoints REST de G4 bajo `/api/v1/`, 6 entidades propietarias y los perfiles/roles comunes de G1 (`player`, `tutor`, `coach`, `kit_staff`, `club_admin`, además de `communications_staff` si se habilita), además de lectura y envío públicos donde la especificación lo permite. Los contratos de eventos G2/G3 no se cuentan como endpoints REST.
 
 **Performance Goals**: El 95% de las consultas cubiertas por SC-003 debe mostrar
 resultado, vacío o error comprensible en un máximo de 2 segundos bajo un perfil
@@ -54,13 +51,12 @@ reproducible aún pendiente en `quickstart.md`.
 **Constraints**:
 
 - G4 es propietario de sus entidades y mantiene referencias externas opacas.
-- G1 es propietario de identidad, roles, ámbitos y vínculos familiares; el
-  servidor valida el contexto y los permisos.
-- La integración con G2/G3 se limita a `evento.cambiado` y `cuota.vence`;
-  G4 no consulta sus datos ni expande colectivos.
-- La fuente de Conselleria se integra mediante el contrato REST de G1.
+- G1 es propietario de identidad (`userId`), `roles` y `permissions` vía JWT Bearer y OpenAPI REST (`openapi.v1.yaml`, sin NuGet de DTOs); el servidor valida `iss`, firma JWKS, `aud` propia de G4 (rechazando `aud=identity-api` hasta cerrar `D-016`) y permisos.
+- G2 es propietario de equipos, categorías y ámbitos deportivos (`D-003`) y emite `evento.cambiado`; G4 consulta su contrato de ámbitos y no lee sus tablas.
+- G3 sigue pendiente de confirmar `cuota.vence` (`eventId`); G4 trabaja con eventos simulados hasta su cierre.
+- Los avisos de Conselleria son únicamente de creación manual en G4 en la primera entrega (G1 no valida Conselleria ni incluye `/dependents` en Fase A).
 - Mocks de identidad solo en desarrollo y pruebas; no existe fallback real.
-- Solo `personal_material` modifica el estado de equipaciones o incidencias.
+- Solo `kit_staff` modifica el estado de equipaciones o incidencias.
 - Las solicitudes públicas no recogen identificadores del menor; no se usan
   datos personales reales hasta aprobar privacidad, conservación y controles
   contra abuso.
@@ -163,7 +159,7 @@ The following implementation boundaries are established:
    esa extensión antes de implementar o integrar ese contrato real.
 5. Mocks de identidad solo en desarrollo y pruebas; los fallos de G1 nunca
    activan autorización simulada.
-6. `personal_material` es el único rol que modifica estados de equipaciones e
+6. `kit_staff` es el único rol que modifica estados de equipaciones e
    incidencias.
 7. El proveedor EF Core, la estrategia REST, el transporte de eventos, las
    políticas de retención/abuso y los perfiles de aceptación son decisiones
@@ -233,7 +229,7 @@ Design rules:
 | REST contracts are versioned and documented | CONDITIONAL: initial versioning scheme must be selected before publication |
 | Event consumers are idempotent and do not infer recipients | CONDITIONAL: G3 must approve a stable identity for `cuota.vence` |
 | No production mock authorization fallback | PASS |
-| Only `personal_material` modifies equipment and incident states | PASS |
+| Only `kit_staff` modifies equipment and incident states | PASS |
 | Contact data is minimized and restricted to administrators | PASS; retention/legal/anti-abuse gate remains open |
 | Mobile, accessibility and shared design system are included | PASS |
 | Mandatory stack and test technologies match Constitution | PASS |

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>ValenciaRugby.G2.Contracts</id>
+    <version>1.0.0</version>
+    <authors>València Rugby Club</authors>
+    <readme>README.md</readme>
+    <description>DTOs compartidos para los contratos REST intergrupales de Gestión Deportiva G2.</description>
+    <releaseNotes>Versión inicial de DTOs para los contratos intergrupales G2-G4 aprobados.</releaseNotes>
+    <tags>ValenciaRugby G2 API Contracts DTO Events</tags>
+    <repository type="git" url="https://github.com/VictorMellado/G2-GestionDeportiva" commit="3e78477409d5335928e7ad7a505cdddcbd4a629c" />
+    <dependencies>
+      <group targetFramework="net10.0" />
+    </dependencies>
+  </metadata>
+</package>

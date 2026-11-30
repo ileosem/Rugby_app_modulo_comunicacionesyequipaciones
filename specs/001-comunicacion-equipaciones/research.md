@@ -82,8 +82,8 @@ G4 no se conecta directamente a la fuente externa ni duplica perfiles.
 
 ## Decisión: permisos de material
 
-**Decisión**: Solo `personal_material` puede actualizar equipaciones y resolver
-  o rechazar incidencias. `administrador` mantiene la administración de
+**Decisión**: Solo `kit_staff` puede actualizar equipaciones y resolver
+  o rechazar incidencias. `club_admin` mantiene la administración de
   noticias y avisos, pero no modifica el inventario.
 
 **Rationale**:
@@ -93,7 +93,7 @@ G4 no se conecta directamente a la fuente externa ni duplica perfiles.
 
 **Alternatives considered**:
 
-- Permitir también a `administrador`: rechazado por la regla constitucional
+- Permitir también a `club_admin`: rechazado por la regla constitucional
   vigente.
 
 ## Decisión: inventario y ciclo de equipaciones

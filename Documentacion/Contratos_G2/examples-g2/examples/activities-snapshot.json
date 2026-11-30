@@ -1,0 +1,22 @@
+{
+  "activities": [
+    {
+      "activityId": "act-r15-u18-20261202-01",
+      "type": "entrenamiento",
+      "teamId": "team-r15-u18",
+      "startsAt": "2026-12-02T18:30:00+01:00",
+      "endsAt": "2026-12-02T20:00:00+01:00",
+      "location": "Campo municipal de rugby",
+      "status": "programada"
+    },
+    {
+      "activityId": "act-r15-u18-20261205-01",
+      "type": "partido",
+      "teamId": "team-r15-u18",
+      "startsAt": "2026-12-05T16:00:00+01:00",
+      "endsAt": "2026-12-05T18:00:00+01:00",
+      "location": "Estadio del club",
+      "status": "modificada"
+    }
+  ]
+}

@@ -1,0 +1,1883 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API Comunicaciones y Equipaciones (G4) – València Rugby Club",
+    "version": "1.0.0",
+    "description": "Contrato REST v1 de G4 bajo /api/v1. Errores en application/problem+json con código estable g4.* y cabecera X-Correlation-ID. Roles comunes de G1 (club_admin, coach, player, tutor, kit_staff)."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/comunicacion/noticias": {
+      "get": {
+        "operationId": "listarNoticiasPublicas",
+        "summary": "Lista noticias y agenda públicas (publicada=true)",
+        "parameters": [
+          {
+            "name": "categoria",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "general",
+                "base",
+                "senior"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listado paginado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedNoticias"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validación inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+                  "title": "Validación inválida",
+                  "status": 400,
+                  "detail": "Error: Validación inválida.",
+                  "code": "g4.validation.invalid",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "crearNoticia",
+        "summary": "Crea una noticia o acto (solo club_admin)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrearNoticiaRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Noticia creada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Noticia"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validación inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+                  "title": "Validación inválida",
+                  "status": 400,
+                  "detail": "Error: Validación inválida.",
+                  "code": "g4.validation.invalid",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticación requerida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.auth.required",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Error: Autenticación requerida.",
+                  "code": "g4.auth.required",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permiso insuficiente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.permission.denied",
+                  "title": "Permiso insuficiente",
+                  "status": 403,
+                  "detail": "Error: Permiso insuficiente.",
+                  "code": "g4.permission.denied",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.state.conflict",
+                  "title": "Conflicto de estado",
+                  "status": 409,
+                  "detail": "Error: Conflicto de estado.",
+                  "code": "g4.state.conflict",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comunicacion/noticias/{id}": {
+      "get": {
+        "operationId": "obtenerNoticiaPublica",
+        "summary": "Obtiene el detalle de una noticia publicada",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Noticia publicada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Noticia"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.resource.not_found",
+                  "title": "Recurso no encontrado",
+                  "status": 404,
+                  "detail": "Error: Recurso no encontrado.",
+                  "code": "g4.resource.not_found",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comunicacion/solicitudes-contacto": {
+      "post": {
+        "operationId": "crearSolicitudContacto",
+        "summary": "Registra solicitud pública «Quiero unirme» (sin datos de menores)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrearSolicitudContactoRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Solicitud registrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolicitudContacto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validación inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+                  "title": "Validación inválida",
+                  "status": 400,
+                  "detail": "Error: Validación inválida.",
+                  "code": "g4.validation.invalid",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listarSolicitudesContacto",
+        "summary": "Lista solicitudes de contacto (solo club_admin)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listado paginado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedSolicitudes"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticación requerida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.auth.required",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Error: Autenticación requerida.",
+                  "code": "g4.auth.required",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permiso insuficiente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.permission.denied",
+                  "title": "Permiso insuficiente",
+                  "status": 403,
+                  "detail": "Error: Permiso insuficiente.",
+                  "code": "g4.permission.denied",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comunicacion/solicitudes-contacto/{id}/estado": {
+      "patch": {
+        "operationId": "actualizarEstadoSolicitudContacto",
+        "summary": "Transiciona recibida → en_seguimiento → cerrada (solo club_admin)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "estado"
+                ],
+                "properties": {
+                  "estado": {
+                    "type": "string",
+                    "enum": [
+                      "en_seguimiento",
+                      "cerrada"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Solicitud actualizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolicitudContacto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validación inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+                  "title": "Validación inválida",
+                  "status": 400,
+                  "detail": "Error: Validación inválida.",
+                  "code": "g4.validation.invalid",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticación requerida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.auth.required",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Error: Autenticación requerida.",
+                  "code": "g4.auth.required",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permiso insuficiente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.permission.denied",
+                  "title": "Permiso insuficiente",
+                  "status": 403,
+                  "detail": "Error: Permiso insuficiente.",
+                  "code": "g4.permission.denied",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.resource.not_found",
+                  "title": "Recurso no encontrado",
+                  "status": 404,
+                  "detail": "Error: Recurso no encontrado.",
+                  "code": "g4.resource.not_found",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.state.conflict",
+                  "title": "Conflicto de estado",
+                  "status": 409,
+                  "detail": "Error: Conflicto de estado.",
+                  "code": "g4.state.conflict",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comunicacion/avisos": {
+      "get": {
+        "operationId": "listarAvisosPropios",
+        "summary": "Lista avisos visibles para la sesión autenticada",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "soloActivos",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Avisos del usuario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedAvisos"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validación inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+                  "title": "Validación inválida",
+                  "status": 400,
+                  "detail": "Error: Validación inválida.",
+                  "code": "g4.validation.invalid",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticación requerida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.auth.required",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Error: Autenticación requerida.",
+                  "code": "g4.auth.required",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia no disponible",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.dependency.unavailable",
+                  "title": "Dependencia no disponible",
+                  "status": 503,
+                  "detail": "Error: Dependencia no disponible.",
+                  "code": "g4.dependency.unavailable",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "crearAvisoManual",
+        "summary": "Emite un aviso manual (club_admin o coach en su ámbito de G2)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrearAvisoRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Aviso creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aviso"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validación inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+                  "title": "Validación inválida",
+                  "status": 400,
+                  "detail": "Error: Validación inválida.",
+                  "code": "g4.validation.invalid",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticación requerida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.auth.required",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Error: Autenticación requerida.",
+                  "code": "g4.auth.required",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permiso insuficiente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.permission.denied",
+                  "title": "Permiso insuficiente",
+                  "status": 403,
+                  "detail": "Error: Permiso insuficiente.",
+                  "code": "g4.permission.denied",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia no disponible",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.dependency.unavailable",
+                  "title": "Dependencia no disponible",
+                  "status": 503,
+                  "detail": "Error: Dependencia no disponible.",
+                  "code": "g4.dependency.unavailable",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/equipaciones/{userId}": {
+      "get": {
+        "operationId": "listarEquipacionesUsuario",
+        "summary": "Consulta equipaciones autorizadas por userId de G1",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^usr_[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Equipaciones autorizadas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Equipacion"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticación requerida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.auth.required",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Error: Autenticación requerida.",
+                  "code": "g4.auth.required",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permiso insuficiente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.permission.denied",
+                  "title": "Permiso insuficiente",
+                  "status": 403,
+                  "detail": "Error: Permiso insuficiente.",
+                  "code": "g4.permission.denied",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.resource.not_found",
+                  "title": "Recurso no encontrado",
+                  "status": 404,
+                  "detail": "Error: Recurso no encontrado.",
+                  "code": "g4.resource.not_found",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/equipaciones/{id}/estado": {
+      "patch": {
+        "operationId": "actualizarEstadoEquipacion",
+        "summary": "Actualiza estado de inventario y registra historial (solo kit_staff)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "estado"
+                ],
+                "properties": {
+                  "estado": {
+                    "type": "string",
+                    "enum": [
+                      "pendiente",
+                      "asignada",
+                      "pendiente_devolucion",
+                      "pendiente_lavar",
+                      "en_lavado",
+                      "limpia_lista",
+                      "incidencia",
+                      "baja"
+                    ]
+                  },
+                  "userId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Equipación actualizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Equipacion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validación inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+                  "title": "Validación inválida",
+                  "status": 400,
+                  "detail": "Error: Validación inválida.",
+                  "code": "g4.validation.invalid",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticación requerida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.auth.required",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Error: Autenticación requerida.",
+                  "code": "g4.auth.required",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permiso insuficiente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.permission.denied",
+                  "title": "Permiso insuficiente",
+                  "status": 403,
+                  "detail": "Error: Permiso insuficiente.",
+                  "code": "g4.permission.denied",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.resource.not_found",
+                  "title": "Recurso no encontrado",
+                  "status": 404,
+                  "detail": "Error: Recurso no encontrado.",
+                  "code": "g4.resource.not_found",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.state.conflict",
+                  "title": "Conflicto de estado",
+                  "status": 409,
+                  "detail": "Error: Conflicto de estado.",
+                  "code": "g4.state.conflict",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/equipaciones/incidencia": {
+      "post": {
+        "operationId": "crearIncidenciaMaterial",
+        "summary": "Registra incidencia de material sin mutar la equipación (player, tutor, coach)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrearIncidenciaRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Incidencia abierta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidenciaMaterial"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validación inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+                  "title": "Validación inválida",
+                  "status": 400,
+                  "detail": "Error: Validación inválida.",
+                  "code": "g4.validation.invalid",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticación requerida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.auth.required",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Error: Autenticación requerida.",
+                  "code": "g4.auth.required",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permiso insuficiente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.permission.denied",
+                  "title": "Permiso insuficiente",
+                  "status": 403,
+                  "detail": "Error: Permiso insuficiente.",
+                  "code": "g4.permission.denied",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.resource.not_found",
+                  "title": "Recurso no encontrado",
+                  "status": 404,
+                  "detail": "Error: Recurso no encontrado.",
+                  "code": "g4.resource.not_found",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.state.conflict",
+                  "title": "Conflicto de estado",
+                  "status": 409,
+                  "detail": "Error: Conflicto de estado.",
+                  "code": "g4.state.conflict",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/equipaciones/incidencia/{id}/estado": {
+      "patch": {
+        "operationId": "actualizarEstadoIncidencia",
+        "summary": "Pasa a en_revision, resuelta o rechazada (solo kit_staff)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "estado"
+                ],
+                "properties": {
+                  "estado": {
+                    "type": "string",
+                    "enum": [
+                      "en_revision",
+                      "resuelta",
+                      "rechazada"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Incidencia actualizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidenciaMaterial"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validación inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+                  "title": "Validación inválida",
+                  "status": 400,
+                  "detail": "Error: Validación inválida.",
+                  "code": "g4.validation.invalid",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticación requerida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.auth.required",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Error: Autenticación requerida.",
+                  "code": "g4.auth.required",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permiso insuficiente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.permission.denied",
+                  "title": "Permiso insuficiente",
+                  "status": 403,
+                  "detail": "Error: Permiso insuficiente.",
+                  "code": "g4.permission.denied",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Recurso no encontrado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.resource.not_found",
+                  "title": "Recurso no encontrado",
+                  "status": 404,
+                  "detail": "Error: Recurso no encontrado.",
+                  "code": "g4.resource.not_found",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de estado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsG4"
+                },
+                "example": {
+                  "type": "https://valenciarugby.example/errors/g4.state.conflict",
+                  "title": "Conflicto de estado",
+                  "status": 409,
+                  "detail": "Error: Conflicto de estado.",
+                  "code": "g4.state.conflict",
+                  "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                  "campos": []
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ProblemDetailsG4": {
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "code",
+          "traceId"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "campos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Noticia": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "resumen": {
+            "type": "string"
+          },
+          "contenido": {
+            "type": "string"
+          },
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "general",
+              "base",
+              "senior"
+            ]
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "noticia",
+              "jornada_puertas_abiertas",
+              "acto_institucional"
+            ]
+          },
+          "imagenUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cta": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "publicada": {
+            "type": "boolean"
+          },
+          "fechaPublicacion": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fechaActualizacion": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "CrearNoticiaRequest": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "resumen",
+          "contenido",
+          "categoria",
+          "tipo",
+          "publicada"
+        ],
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "resumen": {
+            "type": "string"
+          },
+          "contenido": {
+            "type": "string"
+          },
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "general",
+              "base",
+              "senior"
+            ]
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "noticia",
+              "jornada_puertas_abiertas",
+              "acto_institucional"
+            ]
+          },
+          "imagenUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cta": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "publicada": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PaginatedNoticias": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Noticia"
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        }
+      },
+      "SolicitudContacto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nombreContacto": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "telefono": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "interes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "general",
+              "base",
+              "senior",
+              "otro",
+              null
+            ]
+          },
+          "aceptaAvisoPrivacidad": {
+            "type": "boolean"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "recibida",
+              "en_seguimiento",
+              "cerrada"
+            ]
+          },
+          "creadaEn": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actualizadaPorUserId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actualizadaEn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CrearSolicitudContactoRequest": {
+        "type": "object",
+        "required": [
+          "nombreContacto",
+          "aceptaAvisoPrivacidad"
+        ],
+        "properties": {
+          "nombreContacto": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "telefono": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "interes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "general",
+              "base",
+              "senior",
+              "otro",
+              null
+            ]
+          },
+          "aceptaAvisoPrivacidad": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PaginatedSolicitudes": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SolicitudContacto"
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        }
+      },
+      "Aviso": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "mensaje": {
+            "type": "string"
+          },
+          "prioridad": {
+            "type": "string",
+            "enum": [
+              "informativa",
+              "importante",
+              "urgente"
+            ]
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "general",
+              "cambio_campo",
+              "actividad",
+              "material",
+              "cuota_vence"
+            ]
+          },
+          "origen": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "fuente_conselleria",
+              "evento_g2",
+              "evento_g3"
+            ]
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "activo",
+              "archivado"
+            ]
+          },
+          "creadoEn": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiraEn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "CrearAvisoRequest": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "mensaje",
+          "prioridad",
+          "tipo"
+        ],
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "mensaje": {
+            "type": "string"
+          },
+          "prioridad": {
+            "type": "string",
+            "enum": [
+              "informativa",
+              "importante",
+              "urgente"
+            ]
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "general",
+              "cambio_campo",
+              "actividad",
+              "material",
+              "cuota_vence"
+            ]
+          },
+          "rolesDestino": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "userIdsDestino": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ambitosDestino": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expiraEn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "PaginatedAvisos": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Aviso"
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        }
+      },
+      "Equipacion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prenda": {
+            "type": "string",
+            "enum": [
+              "camiseta",
+              "pantalon",
+              "chandal",
+              "sudadera",
+              "otra"
+            ]
+          },
+          "talla": {
+            "type": "string"
+          },
+          "numero": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reutilizable": {
+            "type": "boolean"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "pendiente",
+              "asignada",
+              "pendiente_devolucion",
+              "pendiente_lavar",
+              "en_lavado",
+              "limpia_lista",
+              "incidencia",
+              "baja"
+            ]
+          },
+          "asignadaEn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "devueltaEn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "limpiezaEn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "actualizadaPorUserId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actualizadaEn": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "IncidenciaMaterial": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "equipacionId": {
+            "type": "string"
+          },
+          "userIdReportante": {
+            "type": "string"
+          },
+          "userIdDeportista": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "rotura",
+              "desperfecto",
+              "perdida",
+              "talla_incorrecta",
+              "otro"
+            ]
+          },
+          "descripcion": {
+            "type": "string"
+          },
+          "prioridad": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "urgente"
+            ]
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "abierta",
+              "en_revision",
+              "resuelta",
+              "rechazada"
+            ]
+          },
+          "creadaEn": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resueltaEn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "CrearIncidenciaRequest": {
+        "type": "object",
+        "required": [
+          "equipacionId",
+          "userIdDeportista",
+          "tipo",
+          "descripcion",
+          "prioridad"
+        ],
+        "properties": {
+          "equipacionId": {
+            "type": "string"
+          },
+          "userIdDeportista": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "rotura",
+              "desperfecto",
+              "perdida",
+              "talla_incorrecta",
+              "otro"
+            ]
+          },
+          "descripcion": {
+            "type": "string"
+          },
+          "prioridad": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "urgente"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

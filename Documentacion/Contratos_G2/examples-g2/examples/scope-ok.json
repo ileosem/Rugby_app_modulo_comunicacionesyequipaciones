@@ -1,0 +1,18 @@
+{
+  "userId": "usr-coach-014",
+  "teams": [
+    {
+      "teamId": "team-r15-u18",
+      "athleteIds": [
+        "ath-2041",
+        "ath-2042"
+      ]
+    },
+    {
+      "teamId": "team-r7-senior",
+      "athleteIds": [
+        "ath-3107"
+      ]
+    }
+  ]
+}

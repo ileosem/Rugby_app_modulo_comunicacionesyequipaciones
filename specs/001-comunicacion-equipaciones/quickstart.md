@@ -75,8 +75,8 @@ proyectos.
   `eventId` con contenido distinto.
 - Una unidad reutilizable limpia/lista, otra asignada, una devolución pendiente,
   una unidad en lavado y una incidencia abierta.
-- Identidades/roles de prueba para `jugador`, `familiar`, `entrenador`,
-  `personal_material` y `administrador`.
+- Identidades/roles de prueba para `player`, `tutor`, `coach`,
+  `kit_staff` y `club_admin`.
 - Respuestas de dependencia `401`, `403`, `404`, `409` y `503`.
 
 ## Escenarios de validación
@@ -86,10 +86,10 @@ proyectos.
 2. **Formulario público**: enviar datos sintéticos válidos y comprobar
    confirmación y estado inicial `recibida`; rechazar la falta de nombre,
    contacto o consentimiento. No pedir identificadores del menor.
-3. **Privacidad de solicitudes**: comprobar que solo `administrador` consulta
+3. **Privacidad de solicitudes**: comprobar que solo `club_admin` consulta
    las solicitudes y que los demás perfiles no reciben datos personales.
 4. **Seguimiento**: permitir `recibida` → `en_seguimiento` → `cerrada` a
-   `administrador`, registrar actor/fecha y devolver `409` para transiciones
+   `club_admin`, registrar actor/fecha y devolver `409` para transiciones
    inválidas.
 5. **Avisos segmentados**: confirmar que el usuario solo recibe avisos
    autorizados por la sesión de G1; rechazar roles/sesiones inválidos sin
@@ -103,10 +103,10 @@ proyectos.
    sobrescritura silenciosa.
 8. **Equipaciones**: permitir la consulta propia o de ámbito confirmado por G1;
    ocultar o denegar recursos fuera del ámbito y minimizar datos según rol.
-9. **Incidencias/material**: permitir el reporte por `jugador`, `familiar` y
-   `entrenador`; permitir cambios de estado solo a `personal_material`. El
+9. **Incidencias/material**: permitir el reporte por `player`, `tutor` y
+   `coach`; permitir cambios de estado solo a `kit_staff`. El
    reporte no cambia automáticamente el estado de la equipación.
-10. **Ciclo reutilizable**: comprobar que `personal_material` puede registrar
+10. **Ciclo reutilizable**: comprobar que `kit_staff` puede registrar
     asignación, devolución y limpieza, que cada transición añade historial y
     que no se puede reasignar una unidad antes de `limpia_lista`. Rechazar
     devolución/limpieza en prendas no reutilizables.
@@ -130,7 +130,7 @@ proyectos.
 - Los errores son explícitos y estables; los mocks y respuestas reales mantienen
   la misma forma.
 - No se exponen solicitudes de contacto a perfiles distintos de
-  `administrador`.
+  `club_admin`.
 - La interfaz supera las verificaciones de accesibilidad y diseño compartido.
 - No se declara producción lista con decisiones abiertas de versionado,
   privacidad, conservación, protección antiabuso o eventos.

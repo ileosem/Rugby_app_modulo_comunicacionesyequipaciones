@@ -1,0 +1,12 @@
+{
+  "type": "https://valenciarugby.example/errors/g4.validation.invalid",
+  "title": "Validación inválida",
+  "status": 400,
+  "detail": "Debes indicar al menos un email o un teléfono válido.",
+  "code": "g4.validation.invalid",
+  "traceId": "00-g4-400",
+  "campos": [
+    "email",
+    "telefono"
+  ]
+}

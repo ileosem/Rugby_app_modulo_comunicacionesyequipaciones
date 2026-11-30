@@ -1,0 +1,11 @@
+{
+  "type": "https://valenciarugby.example/errors/g4.state.conflict",
+  "title": "Conflicto de estado",
+  "status": 409,
+  "detail": "La transición de estado solicitada no está permitida.",
+  "code": "g4.state.conflict",
+  "traceId": "00-g4-409",
+  "campos": [
+    "estado"
+  ]
+}

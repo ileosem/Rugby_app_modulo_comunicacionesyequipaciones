@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "avi-001",
+      "titulo": "Cambio urgente de campo",
+      "mensaje": "El entrenamiento pasa al campo 2.",
+      "prioridad": "urgente",
+      "tipo": "cambio_campo",
+      "origen": "manual",
+      "estado": "activo",
+      "creadoEn": "2026-11-30T10:00:00+01:00",
+      "expiraEn": "2026-11-30T20:00:00+01:00"
+    },
+    {
+      "id": "avi-003",
+      "titulo": "Reunión informativa de temporada",
+      "mensaje": "Recordatorio de reunión para familias el viernes a las 19:00.",
+      "prioridad": "informativa",
+      "tipo": "general",
+      "origen": "manual",
+      "estado": "activo",
+      "creadoEn": "2026-11-29T18:00:00+01:00",
+      "expiraEn": null
+    }
+  ],
+  "page": 1,
+  "limit": 20,
+  "total": 2
+}

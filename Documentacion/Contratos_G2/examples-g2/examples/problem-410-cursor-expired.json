@@ -1,0 +1,9 @@
+{
+  "type": "about:blank",
+  "title": "Cursor de eventos caducado",
+  "status": 410,
+  "detail": "El cursor superó la retención de 90 días. Reconcilia las actividades y continúa desde resumeCursor.",
+  "instance": "/api/v1/deportiva/integration/events",
+  "code": "EVENT_CURSOR_EXPIRED",
+  "resumeCursor": "eyJvZmZzZXQiOjB9"
+}

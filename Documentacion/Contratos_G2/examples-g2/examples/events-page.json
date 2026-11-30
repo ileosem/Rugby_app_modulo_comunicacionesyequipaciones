@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "eventId": "evt-20261129-001",
+      "eventType": "evento.cambiado",
+      "occurredAt": "2026-11-29T17:15:00Z",
+      "activityId": "act-r15-u18-20261202-01",
+      "teamIds": [
+        "team-r15-u18"
+      ],
+      "recipientUserIds": [
+        "usr-player-2041",
+        "usr-player-2042"
+      ],
+      "changes": {
+        "startsAt": {
+          "previousValue": "2026-12-02T18:00:00+01:00",
+          "newValue": "2026-12-02T18:30:00+01:00"
+        }
+      }
+    },
+    {
+      "eventId": "evt-20261129-002",
+      "eventType": "evento.cambiado",
+      "occurredAt": "2026-11-29T17:15:00Z",
+      "activityId": "act-r15-u18-20261205-01",
+      "teamIds": [
+        "team-r15-u18"
+      ],
+      "recipientUserIds": [
+        "usr-player-2041",
+        "usr-player-2042"
+      ],
+      "changes": {
+        "location": {
+          "previousValue": "Campo auxiliar",
+          "newValue": "Estadio del club"
+        }
+      }
+    }
+  ],
+  "nextCursor": "eyJvZmZzZXQiOjJ9"
+}

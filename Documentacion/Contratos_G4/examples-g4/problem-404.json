@@ -1,0 +1,9 @@
+{
+  "type": "https://valenciarugby.example/errors/g4.resource.not_found",
+  "title": "Recurso no encontrado",
+  "status": 404,
+  "detail": "El recurso solicitado no existe o no es visible.",
+  "code": "g4.resource.not_found",
+  "traceId": "00-g4-404",
+  "campos": []
+}

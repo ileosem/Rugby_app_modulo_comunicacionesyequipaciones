@@ -1,0 +1,9 @@
+{
+  "type": "https://valenciarugby.example/errors/g4.dependency.unavailable",
+  "title": "Dependencia no disponible",
+  "status": 503,
+  "detail": "No ha sido posible validar la sesión con Infraestructura.",
+  "code": "g4.dependency.unavailable",
+  "traceId": "00-g4-503",
+  "campos": []
+}

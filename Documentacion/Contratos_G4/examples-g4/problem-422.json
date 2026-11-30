@@ -1,0 +1,11 @@
+{
+  "type": "https://valenciarugby.example/errors/g4.business.invalid",
+  "title": "Regla de negocio incumplida",
+  "status": 422,
+  "detail": "Una prenda no reutilizable no admite estados de lavado.",
+  "code": "g4.business.invalid",
+  "traceId": "00-g4-422",
+  "campos": [
+    "estado"
+  ]
+}

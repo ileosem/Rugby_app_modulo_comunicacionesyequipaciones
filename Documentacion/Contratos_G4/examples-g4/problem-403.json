@@ -1,0 +1,9 @@
+{
+  "type": "https://valenciarugby.example/errors/g4.permission.denied",
+  "title": "Permiso insuficiente",
+  "status": 403,
+  "detail": "No tienes permiso para realizar esta operación.",
+  "code": "g4.permission.denied",
+  "traceId": "00-g4-403",
+  "campos": []
+}

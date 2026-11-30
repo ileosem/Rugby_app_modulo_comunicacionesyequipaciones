@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "No autenticado",
+  "status": 401,
+  "detail": "La identidad no está presente o no es válida.",
+  "instance": "/api/v1/deportiva/users/usr-coach-014/scope",
+  "code": "UNAUTHENTICATED"
+}

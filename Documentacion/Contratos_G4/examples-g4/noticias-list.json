@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "id": "not-001",
+      "titulo": "Jornada de puertas abiertas",
+      "resumen": "Ven a conocer el club.",
+      "contenido": "Actividad abierta para nuevas familias.",
+      "categoria": "general",
+      "tipo": "jornada_puertas_abiertas",
+      "imagenUrl": null,
+      "cta": {
+        "texto": "Quiero unirme",
+        "url": "/quiero-unirme",
+        "externo": false
+      },
+      "publicada": true,
+      "fechaPublicacion": "2026-11-23T09:00:00+01:00",
+      "fechaActualizacion": "2026-11-23T09:00:00+01:00"
+    },
+    {
+      "id": "not-002",
+      "titulo": "Torneo escuela base",
+      "resumen": "Convivencia sub-12 en Quatre Carreres.",
+      "contenido": "Jornada de mañana para categorías base.",
+      "categoria": "base",
+      "tipo": "noticia",
+      "imagenUrl": null,
+      "cta": null,
+      "publicada": true,
+      "fechaPublicacion": "2026-11-24T10:00:00+01:00",
+      "fechaActualizacion": "2026-11-24T10:00:00+01:00"
+    },
+    {
+      "id": "not-003",
+      "titulo": "Inicio liga senior",
+      "resumen": "Primer partido en casa.",
+      "contenido": "El equipo senior debuta el sábado a las 17:00.",
+      "categoria": "senior",
+      "tipo": "noticia",
+      "imagenUrl": null,
+      "cta": null,
+      "publicada": true,
+      "fechaPublicacion": "2026-11-25T11:00:00+01:00",
+      "fechaActualizacion": "2026-11-25T11:00:00+01:00"
+    }
+  ],
+  "page": 1,
+  "limit": 20,
+  "total": 3
+}

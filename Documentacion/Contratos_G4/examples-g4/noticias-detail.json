@@ -1,0 +1,17 @@
+{
+  "id": "not-001",
+  "titulo": "Jornada de puertas abiertas",
+  "resumen": "Ven a conocer el club.",
+  "contenido": "Actividad abierta para nuevas familias.",
+  "categoria": "general",
+  "tipo": "jornada_puertas_abiertas",
+  "imagenUrl": null,
+  "cta": {
+    "texto": "Quiero unirme",
+    "url": "/quiero-unirme",
+    "externo": false
+  },
+  "publicada": true,
+  "fechaPublicacion": "2026-11-23T09:00:00+01:00",
+  "fechaActualizacion": "2026-11-23T09:00:00+01:00"
+}

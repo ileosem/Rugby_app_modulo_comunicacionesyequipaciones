@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>ValenciaRugby.G4.Contracts</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Grupo 4 - València Rugby Club</Authors>
+    <Description>Contratos compartidos v1.0 de G4 (Comunicaciones y Equipaciones): eventos evento.cambiado y cuota.vence, BloqueInicioEquipacionDto, ProblemDetailsG4 y DTOs de respuesta.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

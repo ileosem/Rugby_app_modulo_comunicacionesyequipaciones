@@ -1,0 +1,613 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Contratos intergrupales de Gestión Deportiva G2",
+    "version": "1.0.0",
+    "description": "Contrato REST intergrupal aprobado para G4: ámbito deportivo, instantánea de actividades y feed de eventos evento.cambiado. Las rutas usan el prefijo /api/v1/deportiva."
+  },
+  "servers": [
+    {
+      "url": "/api/v1/deportiva"
+    }
+  ],
+  "paths": {
+    "/users/{userId}/scope": {
+      "get": {
+        "operationId": "getUserSportsScope",
+        "summary": "Consulta el ámbito deportivo asignado a un usuario",
+        "description": "Devuelve únicamente los identificadores de los equipos y deportistas asignados. G4 valida además sus propios permisos de módulo; G2 exige a la identidad autorizada el permiso deportiva.scope.read.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ámbito deportivo asignado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserScope"
+                },
+                "examples": {
+                  "conEquipos": {
+                    "$ref": "#/components/examples/UserScope"
+                  },
+                  "sinEquipos": {
+                    "$ref": "#/components/examples/EmptyUserScope"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Identidad ausente o inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "examples": {
+                  "identidadInvalida": {
+                    "$ref": "#/components/examples/UnauthenticatedProblem"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Identidad sin el permiso deportiva.scope.read",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "examples": {
+                  "permisoInsuficiente": {
+                    "$ref": "#/components/examples/ForbiddenProblem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actividades": {
+      "get": {
+        "operationId": "getActivitiesSnapshot",
+        "summary": "Consulta una instantánea de actividades para reconciliación",
+        "description": "Devuelve actividades cuya fecha de inicio está dentro del rango inclusivo indicado. La respuesta no incluye franjas reservadas ni datos personales. G4 usa esta instantánea para reconciliar el estado vigente tras recibir EVENT_CURSOR_EXPIRED.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fechaDesde",
+            "in": "query",
+            "required": true,
+            "description": "Fecha inicial inclusiva en formato ISO 8601.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "fechaHasta",
+            "in": "query",
+            "required": true,
+            "description": "Fecha final inclusiva en formato ISO 8601.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Instantánea de actividades visibles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivitySnapshot"
+                },
+                "examples": {
+                  "instantanea": {
+                    "$ref": "#/components/examples/ActivitySnapshot"
+                  },
+                  "sinActividades": {
+                    "$ref": "#/components/examples/EmptyActivitySnapshot"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Rango de fechas inválido",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "examples": {
+                  "rangoInvalido": {
+                    "$ref": "#/components/examples/InvalidActivityRangeProblem"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/integration/events": {
+      "get": {
+        "operationId": "getActivityChangedEvents",
+        "summary": "Consulta eventos nuevos de cambios de actividad",
+        "description": "Entrega eventos evento.cambiado al menos una vez, ordenados ascendentemente por occurredAt y eventId. Cada página contiene hasta 500 eventos y el valor predeterminado de limit es 100. G2 conserva los eventos durante 90 días. Si el cursor caduca, G4 reconcilia con GET /actividades y continúa desde resumeCursor; debe evitar repetir avisos ya enviados.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Cursor opaco devuelto por la página anterior.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Número máximo de eventos de la página.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eventos disponibles desde el cursor indicado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventFeedPage"
+                },
+                "examples": {
+                  "paginaConEventos": {
+                    "$ref": "#/components/examples/EventFeedPage"
+                  },
+                  "paginaVacia": {
+                    "$ref": "#/components/examples/EmptyEventFeedPage"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "410": {
+            "description": "El cursor superó el periodo de retención. G4 debe reconciliar las actividades antes de reanudar el feed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpiredCursorProblem"
+                },
+                "examples": {
+                  "cursorCaducado": {
+                    "$ref": "#/components/examples/ExpiredCursorProblem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "UserScope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "teams"
+        ],
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamScope"
+            }
+          }
+        }
+      },
+      "TeamScope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "teamId",
+          "athleteIds"
+        ],
+        "properties": {
+          "teamId": {
+            "type": "string"
+          },
+          "athleteIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ActivitySnapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "activities"
+        ],
+        "properties": {
+          "activities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivitySnapshotItem"
+            }
+          }
+        }
+      },
+      "ActivitySnapshotItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "activityId",
+          "type",
+          "teamId",
+          "startsAt",
+          "endsAt",
+          "location",
+          "status"
+        ],
+        "properties": {
+          "activityId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "entrenamiento",
+              "partido"
+            ]
+          },
+          "teamId": {
+            "type": "string"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "programada",
+              "cancelada",
+              "modificada"
+            ]
+          }
+        }
+      },
+      "EventFeedPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityChangedEvent"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor opaco de la página siguiente o null cuando no hay más páginas."
+          }
+        }
+      },
+      "ActivityChangedEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "eventId",
+          "eventType",
+          "occurredAt",
+          "activityId",
+          "teamIds",
+          "recipientUserIds",
+          "changes"
+        ],
+        "properties": {
+          "eventId": {
+            "type": "string"
+          },
+          "eventType": {
+            "type": "string",
+            "const": "evento.cambiado"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "activityId": {
+            "type": "string"
+          },
+          "teamIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recipientUserIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "changes": {
+            "$ref": "#/components/schemas/ActivityChanges"
+          }
+        }
+      },
+      "ActivityChanges": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "startsAt": {
+            "$ref": "#/components/schemas/DateTimeChange"
+          },
+          "location": {
+            "$ref": "#/components/schemas/TextChange"
+          }
+        }
+      },
+      "DateTimeChange": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "previousValue",
+          "newValue"
+        ],
+        "properties": {
+          "previousValue": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "newValue": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TextChange": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "previousValue",
+          "newValue"
+        ],
+        "properties": {
+          "previousValue": {
+            "type": "string"
+          },
+          "newValue": {
+            "type": "string"
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "code"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_REQUEST",
+              "UNAUTHENTICATED",
+              "FORBIDDEN",
+              "EVENT_CURSOR_EXPIRED"
+            ]
+          },
+          "resumeCursor": {
+            "type": "string"
+          }
+        }
+      },
+      "ExpiredCursorProblem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ProblemDetails"
+          },
+          {
+            "type": "object",
+            "required": [
+              "resumeCursor"
+            ],
+            "properties": {
+              "status": {
+                "const": 410
+              },
+              "code": {
+                "const": "EVENT_CURSOR_EXPIRED"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "responses": {
+      "InvalidRequest": {
+        "description": "Parámetros de consulta inválidos",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "parametrosInvalidos": {
+                "$ref": "#/components/examples/InvalidRequestProblem"
+              }
+            }
+          }
+        }
+      },
+      "Unauthenticated": {
+        "description": "Identidad ausente o inválida",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Identidad sin el permiso funcional o ámbito requerido",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      }
+    },
+    "examples": {
+      "UserScope": {
+        "summary": "Ámbito con equipos asignados",
+        "externalValue": "./examples/scope-ok.json"
+      },
+      "EmptyUserScope": {
+        "summary": "Ámbito sin equipos asignados",
+        "externalValue": "./examples/scope-empty.json"
+      },
+      "ActivitySnapshot": {
+        "summary": "Instantánea con actividades visibles",
+        "externalValue": "./examples/activities-snapshot.json"
+      },
+      "EmptyActivitySnapshot": {
+        "summary": "Rango sin actividades visibles",
+        "externalValue": "./examples/activities-empty.json"
+      },
+      "EventFeedPage": {
+        "summary": "Página ordenada con eventos de hora y ubicación",
+        "externalValue": "./examples/events-page.json"
+      },
+      "EmptyEventFeedPage": {
+        "summary": "Página sin eventos nuevos",
+        "externalValue": "./examples/events-empty.json"
+      },
+      "InvalidRequestProblem": {
+        "summary": "Parámetros inválidos",
+        "externalValue": "./examples/problem-400.json"
+      },
+      "InvalidActivityRangeProblem": {
+        "summary": "Rango de fechas inválido",
+        "externalValue": "./examples/problem-400-activities.json"
+      },
+      "UnauthenticatedProblem": {
+        "summary": "Identidad ausente o inválida",
+        "externalValue": "./examples/problem-401.json"
+      },
+      "ForbiddenProblem": {
+        "summary": "Permiso o ámbito insuficiente",
+        "externalValue": "./examples/problem-403.json"
+      },
+      "ExpiredCursorProblem": {
+        "summary": "Cursor del feed caducado",
+        "externalValue": "./examples/problem-410-cursor-expired.json"
+      }
+    }
+  }
+}

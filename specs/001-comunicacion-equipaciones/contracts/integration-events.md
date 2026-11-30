@@ -61,9 +61,12 @@ G4 maps recipients to `Aviso.userIdsDestino`, sets `origen=evento_g2` and
 ## `cuota.vence` — G3 producer
 
 G3 identifies the recipient directly. G4 does not query G3 to enrich the event.
-The stable `eventId` is required to meet FR-022's idempotency requirement. The
-Constitution lists `userId` and `fecha`; G3 must approve the additional stable
-identity before this proposed schema can be used for real event integration.
+When the member is a minor, G3 resolves the responsible adult/tutor and puts the
+tutor's `userId` directly in the event (minors do not manage payments). G3
+decides the emission timing and frequency prior to due date. The stable
+`eventId` is required to meet FR-022's idempotency requirement. G3 and G4 agree
+on a joint idempotency test where a redelivered synthetic `cuota.vence` creates
+exactly one notice in G4.
 
 ```json
 {
@@ -97,10 +100,7 @@ G4's durable uniqueness check.
 
 ## Open integration gates
 
-- G3 confirms that `cuota.vence` includes a stable `eventId`.
-- G2 and G3 publish and validate the v1.0 schema and test fixtures.
-- The project selects transport, producer authentication, retries,
-  ordering, poison-message handling, and deduplication-key retention.
+- Confirm `eventId` field in `cuota.vence` and final transport (HTTP / Azure Service Bus / simulated for Phase A).
 - The project agrees on notice title and priority mapping because the current
   event payloads do not provide those fields. G4 must not invent priority or
   message content.
