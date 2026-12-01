@@ -15,8 +15,8 @@
   </div>
   <table class="meta">
     <tr><td><b>Equipo:</b></td><td>Irene (SM), Carlota, Juan Carlos, Giorgia y Nicolás</td></tr>
-    <tr><td><b>Fecha:</b></td><td>30 de noviembre de 2026 — <b>Paso 0 y contratos/NuGet del Sprint 0 ¡COMPLETADOS!</b></td></tr>
-    <tr><td><b>Cómo leer este documento:</b></td><td><b>1º)</b> Mira el apartado 1 para ver lo ya hecho (<span class="tag t-ok">HECHO</span>) y qué empieza mañana <b>1 de diciembre</b>.<br><b>2º)</b> Busca tu nombre en Sprint 1 y 2 y sigue tus pasos uno a uno.</td></tr>
+    <tr><td><b>Fecha:</b></td><td>1 de diciembre de 2026 — <b>¡Base del servidor, BD, Avisos (US2) y 22/22 tests YA HECHOS!</b></td></tr>
+    <tr><td><b>Cómo leer este documento:</b></td><td><b>1º)</b> Mira el apartado 1 para ver qué está <span class="tag t-ok">HECHO</span> y el orden exacto de lo que falta.<br><b>2º)</b> Busca tu nombre y sigue tus pasos pendientes.</td></tr>
   </table>
 </div>
 
@@ -56,27 +56,32 @@
 <p>Esta es la regla más importante para no pisarnos ni quedarnos parados:</p>
 
 <pre style="font-size:9pt; line-height:1.5;">
-[✅ HECHO · 25-30 nov · PASO 0 Y CONTRATOS]
-   ├── ✅ Irene:      Git creado + acuerdos cerrados con G1/G2/G3 + specs actualizadas
-   ├── ✅ G4 Contratos: openapi-g4.json + examples-g4.zip + ValenciaRugby.G4.Contracts.1.0.0.nupkg listos
-   └── ✅ G2 Recibido: openapi-g2.json + examples-g2.zip + ValenciaRugby.G2.Contracts.1.0.0.nupkg en Contratos_G2/
+[✅ YA HECHO A 1 DE DICIEMBRE]
+   ├── ✅ Git + .NET 10.0.404 + acuerdos G1/G2/G3 + specs actualizadas
+   ├── ✅ Contratos y NuGet: openapi-g4.json + examples-g4.zip + ValenciaRugby.G4.Contracts.1.0.0.nupkg
+   ├── ✅ Irene (Base + BD): solución .sln, EF Core + SQLite (Avisos), Program.cs + Swagger,
+   │       ApiErrorMiddleware, MockInfraestructuraClient (6 usuarios), AuthorizationPolicies y FoundationContractTests
+   └── ✅ Juan Carlos (US2): Aviso.cs, eventos+idempotencia, AvisosEndpoints.cs, tests xUnit,
+           NoticeCenter.tsx y texto Sec. 7 DCU  ──▶  ✅ 22/22 PRUEBAS EN VERDE
         │
-        ▼ (EMPEZAMOS AQUÍ MAÑANA 1 DE DICIEMBRE)
-[1-6 dic · SPRINT 1]  ⚡ CREAR ESQUELETOS + BASE DE DATOS (1-4 dic) + PRUEBAS + DISEÑO:
-   ├── Paso 1 (1-3 dic): Carlota crea solución backend/ y BD central (🔒 Sin esto nadie guarda datos)
-   │                     Nicolás crea proyecto frontend/ (React+TS+Playwright) en paralelo
-   └── Paso 2 (3-6 dic, EN PARALELO):
-        ├── Irene:       mock de G1 (MockInfraestructuraClient.cs) + candado de seguridad (permisos)
-        ├── Carlota:     tablas y pruebas de Noticias y Contacto + filtros de logs sin datos personales
-        ├── ✅ Juan Carlos: Aviso.cs, eventos+idempotencia, API Avisos, tests xUnit, NoticeCenter.tsx y texto Sec. 7 DCU (HECHO · falta integrar con BD/apiClient y capturas 12 dic)
-        ├── Giorgia:     tablas y pruebas de Equipaciones e Incidencias
-        └── Nicolás:     colores (4 temas), apiClient y base del diseño + parte teórica del Word DCU
+        ▼ (LO QUE FALTA POR HACER EN ORDEN DESDE HOY)
+[PASO 1 · 1-4 dic]  ⚡ EN PARALELO AHORA MISMO:
+   ├── Nicolás: crear proyecto frontend/ (React+TS+Playwright), colores (4 temas) y apiClient.ts
+   ├── Carlota: añadir tablas Noticia y SolicitudContacto al DbContext + migraciones EF Core + tests
+   └── Giorgia: añadir tablas Equipacion, HistorialEquipacion e IncidenciaMaterial al DbContext + tests
+        │
+        ▼ (🔒 Cuando estén las tablas de Carlota y Giorgia y el frontend de Nicolás)
+[PASO 2 · 5-12 dic]  ⚡ EN PARALELO (8 dic festivo):
+   ├── Carlota: endpoints y pantallas Admin de Noticias y Solicitudes de Contacto
+   ├── Giorgia: endpoints y pantallas de Equipaciones e Incidencias
+   ├── Nicolás: pantallas públicas (Noticias, «Quiero unirme»), bloque de inicio para G1 y conectar NoticeCenter.tsx
+   └── Todos:   completar su parte del Word DCU (Trabajo academico 2.docx)
+        │
+        ▼ (🔒 Cuando estén todas las pantallas)
+[PASO 3 · 12-15 dic]  Capturas reales + pruebas con 3-5 usuarios + test WCAG ──▶ ENTREGA 15 DIC (Word/PDF DCU)
         │
         ▼
-[7-15 dic · SPRINT 2]  ⚡ LOS 5 EN PARALELO (8 dic festivo) → ENTREGA 15 DIC (App + Trabajo academico 2.docx)
-        │
-        ▼
-[14-22 dic · SPRINT 3]  🔒 Integración real con G1/G2/G3, pruebas finales y entrega 22 de diciembre
+[PASO 4 · 14-22 dic]  Conectar G1/G2/G3 reales (JWT Bearer aud=g4-api) + pruebas finales ──▶ ENTREGA 22 DIC
 </pre>
 
 <h3 id="sec-2">Tabla de bloqueos: ¿Qué NO puede empezar hasta que termine otra cosa?</h3>

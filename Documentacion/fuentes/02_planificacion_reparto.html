@@ -15,7 +15,7 @@
     <div style="font-size:15pt;">Comunicaciones y Equipaciones · del 25 de noviembre al 22 de diciembre de 2026</div>
   </div>
   <table class="meta">
-    <tr><td><b>Fecha:</b></td><td>30 de noviembre de 2026 (actualizado al cierre del Sprint 0)</td></tr>
+    <tr><td><b>Fecha:</b></td><td>1 de diciembre de 2026 (actualizado con BD, servidor base y US2 en verde)</td></tr>
     <tr><td><b>Integrantes (5):</b></td><td><b>Irene</b> (Scrum Master), <b>Carlota</b>, <b>Juan Carlos</b>, <b>Giorgia</b> y <b>Nicolás</b></td></tr>
     <tr><td><b>Arquitectura:</b></td><td>Base de datos propia + API REST propia por módulo + paquetes <b>NuGet</b> para compartir contratos y clientes entre módulos</td></tr>
     <tr><td><b>Entrega 15 de diciembre:</b></td><td><b>Documento de DCU</b> («Prototipo del Club de Rugby…» en <b>Word o PDF</b>) + hito técnico de las 3 capas de G4 listas</td></tr>
@@ -47,8 +47,15 @@
   <li><span class="tag t-ok">HECHO</span> Repositorio Git creado y <b>.NET 10.0.404</b> instalado.</li>
   <li><span class="tag t-ok">HECHO</span> Dependencias alineadas con G1, G2 y G3; <code>specs/001-comunicacion-equipaciones/</code> actualizadas a roles comunes, <code>/api/v1/</code> y <code>application/problem+json</code>.</li>
   <li><span class="tag t-ok">HECHO</span> Contratos y mocks de G4 publicados en <code>Documentacion/Contratos_G4/</code> (<code>openapi-g4.json</code>, <code>examples-g4.zip</code> y <code>ValenciaRugby.G4.Contracts.1.0.0.nupkg</code>) y contratos de G2 recibidos en <code>Documentacion/Contratos_G2/</code>.</li>
-  <li><span class="tag t-ok">HECHO (Juan Carlos · 1 dic)</span> Módulo de Avisos y Eventos (US2): entidad <code>Aviso.cs</code>, contratos/fixtures/adaptador en memoria y manejador idempotente G2/G3, API <code>AvisosEndpoints.cs</code>, tests xUnit (<code>AvisosReadTests</code>, <code>AvisosCreateTests</code>, <code>AvisoSourceAndIdempotencyTests</code> unificando T031+T038), pantalla <code>NoticeCenter.tsx</code> y texto de Sec. 7 (7.1–7.3, 7.5) en <code>Trabajo academico 2.docx</code> (pendiente de enlazar al <code>DbContext</code> de Carlota, <code>apiClient</code> de Nicolás y capturas el 12 dic).</li>
-  <li><span class="tag t-pend">SIGUIENTE (1 dic)</span> Crear esqueletos <code>backend/</code> y <code>frontend/</code>, Base de Datos (1–4 dic) y avanzar el resto de <code>Trabajo academico 2.docx</code> (DCU).</li>
+  <li><span class="tag t-ok">HECHO (Juan Carlos · 1 dic)</span> Módulo de Avisos y Eventos (US2): <code>Aviso.cs</code>, eventos G2/G3 idempotentes, <code>AvisosEndpoints.cs</code>, tests xUnit, <code>NoticeCenter.tsx</code> y texto de Sec. 7 (7.1–7.3, 7.5) en <code>Trabajo academico 2.docx</code>.</li>
+  <li><span class="tag t-ok">HECHO (Irene · 1 dic)</span> Solución <code>backend/ValenciaRugby.G4.sln</code> (.NET 10), <b>BD con EF Core + SQLite</b> (<code>ComunicacionEquipacionesDbContext</code> + <code>EfAvisoRepository</code>), <code>Program.cs</code> + Swagger, <code>ApiErrorMiddleware</code>, <code>MockInfraestructuraClient</code> (6 usuarios), <code>AuthorizationPolicies</code> y <code>FoundationContractTests</code>. <b>22/22 tests pasando</b>.</li>
+  <li><span class="tag t-pend">FALTA POR HACER (en orden)</span>
+    <b>1º)</b> <b>Nicolás:</b> crear <code>frontend/</code> (React+TS+Playwright), diseño (4 temas) y <code>apiClient.ts</code>.<br>
+    <b>2º)</b> <b>Carlota:</b> añadir tablas <code>Noticia</code>/<code>SolicitudContacto</code> al <code>DbContext</code> + migraciones EF Core + endpoints/pantallas de Noticias, Contacto y Admin.<br>
+    <b>3º)</b> <b>Giorgia:</b> añadir tablas, endpoints y pantallas de Equipaciones e Incidencias.<br>
+    <b>4º)</b> <b>Todos (hasta 15 dic):</b> terminar <code>Trabajo academico 2.docx</code> con capturas y pruebas de usuarios.<br>
+    <b>5º)</b> <b>14–22 dic:</b> conectar G1/G2/G3 reales, pruebas finales y entrega final.
+  </li>
 </ul></div>
 
 <h2 id="sec-1">1. Punto de partida y arquitectura</h2>

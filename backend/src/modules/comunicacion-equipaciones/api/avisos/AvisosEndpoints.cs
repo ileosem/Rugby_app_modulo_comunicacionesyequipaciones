@@ -128,16 +128,6 @@ public static class AvisosEndpoints
         PropagateCorrelationId(httpContext);
 
         var caller = await identityResolver.ResolveAsync(httpContext, cancellationToken);
-        if (caller.Status == CallerResolutionStatus.Unauthenticated || caller.Context is null)
-        {
-            return Problem(
-                httpContext,
-                StatusCodes.Status401Unauthorized,
-                "g4.auth.required",
-                "Autenticación requerida",
-                caller.ErrorDetail ?? "Es necesario iniciar sesión con un token válido de G1.");
-        }
-
         if (caller.Status == CallerResolutionStatus.DependencyUnavailable)
         {
             return Problem(
@@ -146,6 +136,16 @@ public static class AvisosEndpoints
                 "g4.dependency.unavailable",
                 "Dependencia no disponible",
                 caller.ErrorDetail ?? "No se pudo validar la sesión con G1 en este momento.");
+        }
+
+        if (caller.Status == CallerResolutionStatus.Unauthenticated || caller.Context is null)
+        {
+            return Problem(
+                httpContext,
+                StatusCodes.Status401Unauthorized,
+                "g4.auth.required",
+                "Autenticación requerida",
+                caller.ErrorDetail ?? "Es necesario iniciar sesión con un token válido de G1.");
         }
 
         var invalidParams = new List<string>();
@@ -208,16 +208,6 @@ public static class AvisosEndpoints
         PropagateCorrelationId(httpContext);
 
         var caller = await identityResolver.ResolveAsync(httpContext, cancellationToken);
-        if (caller.Status == CallerResolutionStatus.Unauthenticated || caller.Context is null)
-        {
-            return Problem(
-                httpContext,
-                StatusCodes.Status401Unauthorized,
-                "g4.auth.required",
-                "Autenticación requerida",
-                caller.ErrorDetail ?? "Es necesario iniciar sesión con un token válido de G1.");
-        }
-
         if (caller.Status == CallerResolutionStatus.DependencyUnavailable)
         {
             return Problem(
@@ -226,6 +216,16 @@ public static class AvisosEndpoints
                 "g4.dependency.unavailable",
                 "Dependencia no disponible",
                 caller.ErrorDetail ?? "No se pudo validar la sesión o los ámbitos en este momento.");
+        }
+
+        if (caller.Status == CallerResolutionStatus.Unauthenticated || caller.Context is null)
+        {
+            return Problem(
+                httpContext,
+                StatusCodes.Status401Unauthorized,
+                "g4.auth.required",
+                "Autenticación requerida",
+                caller.ErrorDetail ?? "Es necesario iniciar sesión con un token válido de G1.");
         }
 
         var isAdmin = caller.Context.Roles.Contains("club_admin", StringComparer.OrdinalIgnoreCase);

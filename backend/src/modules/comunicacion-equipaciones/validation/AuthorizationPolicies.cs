@@ -1,0 +1,40 @@
+using ComunicacionEquipaciones.Api.Api.Avisos;
+
+namespace ComunicacionEquipaciones.Api.Validation;
+
+/// <summary>
+/// Políticas de autorización en servidor basadas únicamente en el contexto validado por G1 (T013).
+/// Nunca acepta userId ni roles enviados libremente por el cliente (FR-008).
+/// </summary>
+public static class AuthorizationPolicies
+{
+    public static readonly IReadOnlySet<string> ValidG1Roles = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "club_admin", "coach", "player", "tutor", "member",
+        "sponsor", "supporter", "sports_manager", "kit_staff", "communications_staff"
+    };
+
+    public static bool HasRole(AvisoCallerContext context, string role) =>
+        context.Roles.Any(r => string.Equals(r, role, StringComparison.Ordinal));
+
+    public static bool CanManageNewsOrContacts(AvisoCallerContext context) =>
+        HasRole(context, "club_admin");
+
+    public static bool CanEmitManualNotice(AvisoCallerContext context, IReadOnlyCollection<string> targetScopes)
+    {
+        if (HasRole(context, "club_admin"))
+        {
+            return true;
+        }
+
+        if (!HasRole(context, "coach") || targetScopes.Count == 0)
+        {
+            return false;
+        }
+
+        return targetScopes.All(s => context.Ambitos.Contains(s, StringComparer.Ordinal));
+    }
+
+    public static bool CanManageEquipmentOrIncidents(AvisoCallerContext context) =>
+        HasRole(context, "kit_staff");
+}
