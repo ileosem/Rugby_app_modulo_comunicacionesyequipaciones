@@ -47,7 +47,8 @@
   <li><span class="tag t-ok">HECHO</span> Repositorio Git creado y <b>.NET 10.0.404</b> instalado.</li>
   <li><span class="tag t-ok">HECHO</span> Dependencias alineadas con G1, G2 y G3; <code>specs/001-comunicacion-equipaciones/</code> actualizadas a roles comunes, <code>/api/v1/</code> y <code>application/problem+json</code>.</li>
   <li><span class="tag t-ok">HECHO</span> Contratos y mocks de G4 publicados en <code>Documentacion/Contratos_G4/</code> (<code>openapi-g4.json</code>, <code>examples-g4.zip</code> y <code>ValenciaRugby.G4.Contracts.1.0.0.nupkg</code>) y contratos de G2 recibidos en <code>Documentacion/Contratos_G2/</code>.</li>
-  <li><span class="tag t-pend">SIGUIENTE (1 dic)</span> Crear esqueletos <code>backend/</code> y <code>frontend/</code>, Base de Datos (1–4 dic) y avanzar <code>Trabajo academico 2.docx</code> (DCU).</li>
+  <li><span class="tag t-ok">HECHO (Juan Carlos · 1 dic)</span> Módulo de Avisos y Eventos (US2): entidad <code>Aviso.cs</code>, contratos/fixtures/adaptador en memoria y manejador idempotente G2/G3, API <code>AvisosEndpoints.cs</code>, tests xUnit (<code>AvisosReadTests</code>, <code>AvisosCreateTests</code>, <code>AvisoSourceAndIdempotencyTests</code> unificando T031+T038), pantalla <code>NoticeCenter.tsx</code> y texto de Sec. 7 (7.1–7.3, 7.5) en <code>Trabajo academico 2.docx</code> (pendiente de enlazar al <code>DbContext</code> de Carlota, <code>apiClient</code> de Nicolás y capturas el 12 dic).</li>
+  <li><span class="tag t-pend">SIGUIENTE (1 dic)</span> Crear esqueletos <code>backend/</code> y <code>frontend/</code>, Base de Datos (1–4 dic) y avanzar el resto de <code>Trabajo academico 2.docx</code> (DCU).</li>
 </ul></div>
 
 <h2 id="sec-1">1. Punto de partida y arquitectura</h2>
@@ -139,7 +140,7 @@
   <tr><th>Integrante</th><th>Rol y área principal</th><th>Lo que construye en código</th><th>Su parte del Doc DCU</th><th>Horas</th></tr>
   <tr class="p1"><td><b>Irene</b><br><i>(Scrum Master)</i></td><td>Coordinación, seguridad, NuGet de G1 y calidad</td><td>Repo Git, cliente y mock de G1 (identidad/vínculos), políticas de autorización en servidor, pruebas de seguridad y regresión, ejecución de quickstart</td><td>Portada, Índice, Sec. 1, Sec. 2, Sec. 4, Sec. 11 (con Nicolás), Sec. 12 y 13</td><td><b>46 h</b></td></tr>
   <tr class="p2"><td><b>Carlota</b></td><td>Backend base, BD, Noticias, Contacto, Admin (API + UI)</td><td>Solución .NET 10, BD + EF Core + migraciones + seeding, <code>problem+json</code>, Swagger, API de Noticias (US1), Contacto (US1), Admin (US5) y <b>pantallas de Admin</b> (<code>T061</code>)</td><td><b>Sec. 3.3–3.4</b> (herramientas y unión), <b>Sec. 6 completa</b> (Presentación G4) y <b>Sec. 7.4</b> (Noticias)</td><td><b>47 h</b></td></tr>
-  <tr class="p3"><td><b>Juan Carlos</b></td><td>Avisos y Eventos (Backend + Frontend)</td><td>Entidad <code>Aviso</code> + idempotencia, NuGet de eventos (<code>evento.cambiado</code>, <code>cuota.vence</code>), adaptador de eventos, API de avisos, pantalla Centro de Avisos y pop-up urgente (US2)</td><td>Sec. 7 (Comunicaciones: 7.1, 7.2, 7.3 y 7.5 + ejemplo cambio horario)</td><td><b>46 h</b></td></tr>
+  <tr class="p3"><td><b>Juan Carlos</b></td><td>Avisos y Eventos (Backend + Frontend)</td><td><span class="tag t-ok">HECHO</span> Entidad <code>Aviso</code> + idempotencia, NuGet de eventos (<code>evento.cambiado</code>, <code>cuota.vence</code>), adaptador de eventos, API de avisos, tests xUnit y pantalla Centro de Avisos + pop-up urgente (US2) <i>(pendiente de integración con BD/frontend común)</i></td><td><span class="tag t-ok">TEXTO HECHO</span> Sec. 7 (Comunicaciones: 7.1, 7.2, 7.3 y 7.5 + ejemplo cambio horario; <i>capturas 12 dic</i>)</td><td><b>46 h</b></td></tr>
   <tr class="p4"><td><b>Giorgia</b></td><td>Equipaciones e Incidencias (Backend + Frontend)</td><td>Entidades <code>Equipacion</code>, <code>HistorialEquipacion</code>, <code>IncidenciaMaterial</code>, ciclo de lavado/devolución, API de equipaciones e incidencias, pantallas de Equipación, «Pasar nota» y revisión (US3 y US4)</td><td>Sec. 8 (Equipaciones completa: 8.1 a 8.4 + ejemplo lavado tras partido)</td><td><b>47 h</b></td></tr>
   <tr class="p5"><td><b>Nicolás</b></td><td>Frontend base, Sistema de diseño, Vistas públicas y Accesibilidad</td><td>Proyecto React/TS + Playwright, sistema de diseño común (4 temas), cliente API, pantallas de Noticias y «Quiero unirme», bloque de inicio para G1, pruebas E2E y WCAG</td><td>Sec. 3.1–3.2–3.5, Sec. 5 (Diseño visual), Sec. 9 (Usabilidad), Sec. 10 (Accesibilidad), Sec. 11 (Evaluación) y Anexos A y B</td><td><b>45 h</b></td></tr>
 </table>
@@ -149,7 +150,7 @@
   <li><b>C1 (Crítico – Copias de seguridad):</b> <b>Carlota</b> añade en Sprint 3 (antes de datos reales, <code>T069</code>) una prueba documentada de copia y restauración de la BD de G4.</li>
   <li><b>C2 (Crítico – Logs sin datos personales):</b> <b>Carlota + Irene</b> añaden en Sprint 1 filtro en logs/errores para que nunca salga email ni teléfono en trazas.</li>
   <li><b>C3 (6º perfil mock de G1):</b> <b>Irene</b> confirma con G1 el 6º usuario de prueba (p. ej. <code>member</code> / socio no jugador).</li>
-  <li><b>I1 (Ruta de test):</b> <b>Juan Carlos</b> unifica <code>T031</code> y <code>T038</code> en <code>AvisoSourceAndIdempotencyTests.cs</code>.</li>
+  <li><b>I1 (Ruta de test):</b> <span class="tag t-ok">HECHO</span> <b>Juan Carlos</b> unifica <code>T031</code> y <code>T038</code> en <code>AvisoSourceAndIdempotencyTests.cs</code>.</li>
   <li><b>U1–U3 (Evidencias SC-006/007/008):</b> <b>Irene/JC</b> prueban caída de G1, G2 y G3 por separado; <b>Nicolás/Irene</b> separan las pruebas humanas (Word DCU Sec. 11) de Playwright y guardan evidencia del checklist visual por pantalla y 4 temas.</li>
 </ul></div>
 
@@ -171,7 +172,7 @@
   <tr><td>4. Estructura y navegación</td><td><b>Irene</b> + <b>Nicolás</b></td><td>7–11 dic</td></tr>
   <tr><td>5. Diseño visual común</td><td>Colores (verde <code>#0F5B47</code>, naranja <code>#F28C1B</code>), Inter, 4 temas, componentes, responsive</td><td><b>Nicolás</b></td><td>4–7 dic</td></tr>
   <tr><td>6. Presentación del módulo G4</td><td>Necesidades, roles en G4, relación con G1/G2/G3</td><td><b>Carlota</b> (revisa Irene)</td><td>28 nov–4 dic</td></tr>
-  <tr><td>7. Comunicaciones (7.1 a 7.5)</td><td>Enviar notificación, destinatarios, estimación, canal app/WhatsApp, errores, historial, campana, pop-up, noticias (7.4 Carlota), ejemplo cambio horario</td><td><b>Juan Carlos</b> (7.4 <b>Carlota</b>)</td><td>9–13 dic</td></tr>
+  <tr><td>7. Comunicaciones (7.1 a 7.5)</td><td>Enviar notificación, destinatarios, estimación, canal app/WhatsApp, errores, historial, campana, pop-up, noticias (7.4 Carlota), ejemplo cambio horario</td><td><b>Juan Carlos</b> <span class="tag t-ok">TEXTO HECHO</span> (7.4 <b>Carlota</b>)</td><td>9–13 dic <i>(capturas 12 dic)</i></td></tr>
   <tr><td>8. Equipaciones (8.1 a 8.4)</td><td>Listado, personales vs reutilizables, fases de lavado/devolución, filtros, vista jugador, panel inicio, ejemplo lavado tras partido</td><td><b>Giorgia</b></td><td>9–13 dic</td></tr>
   <tr><td>9. Decisiones de diseño y usabilidad</td><td>Organización de pantallas, color de estados, botones, textos, validación de formularios, iconos, responsive, coherencia</td><td><b>Nicolás</b> (apoyo Giorgia/JC)</td><td>11–13 dic</td></tr>
   <tr><td>10. Accesibilidad del módulo</td><td>Contraste, no depender del color, teclado/foco, lectores de pantalla, errores en formularios, área táctil, lenguaje claro, equipo adaptado/menores, nivel WCAG 2.1 AA</td><td><b>Nicolás</b></td><td>11–14 dic</td></tr>
@@ -237,7 +238,7 @@
   <tr><td>2</td><td>Swagger abre con los 12 endpoints en <code>/api/v1/…</code></td><td>Carlota</td><td>☐</td></tr>
   <tr><td>3</td><td>Paquetes NuGet publicados y consumidos sin errores de versión</td><td>Irene / Carlota / JC</td><td>☐</td></tr>
   <tr><td>4</td><td>Noticias filtrables y formulario «Quiero unirme» guardando en BD</td><td>Carlota / Nicolás</td><td>☐</td></tr>
-  <tr><td>5</td><td>Avisos segmentados + eventos simulados sin duplicados</td><td>Juan Carlos</td><td>☐</td></tr>
+  <tr><td>5</td><td>Avisos segmentados + eventos simulados sin duplicados</td><td>Juan Carlos</td><td>☑ <span class="tag t-ok">HECHO (código y tests)</span></td></tr>
   <tr><td>6</td><td>Equipaciones reutilizables con historial e incidencias sin mutar prenda</td><td>Giorgia</td><td>☐</td></tr>
   <tr><td>7</td><td>Permisos validados en servidor (401/403 correctos)</td><td>Irene</td><td>☐</td></tr>
   <tr><td>8</td><td>4 temas visuales + móvil + accesibilidad comprobados</td><td>Nicolás</td><td>☐</td></tr>

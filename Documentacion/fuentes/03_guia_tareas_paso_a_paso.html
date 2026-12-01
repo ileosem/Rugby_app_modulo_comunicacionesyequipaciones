@@ -68,7 +68,7 @@
    └── Paso 2 (3-6 dic, EN PARALELO):
         ├── Irene:       mock de G1 (MockInfraestructuraClient.cs) + candado de seguridad (permisos)
         ├── Carlota:     tablas y pruebas de Noticias y Contacto + filtros de logs sin datos personales
-        ├── Juan Carlos: tabla y pruebas de Avisos + instala NuGet de G2/G4
+        ├── ✅ Juan Carlos: Aviso.cs, eventos+idempotencia, API Avisos, tests xUnit, NoticeCenter.tsx y texto Sec. 7 DCU (HECHO · falta integrar con BD/apiClient y capturas 12 dic)
         ├── Giorgia:     tablas y pruebas de Equipaciones e Incidencias
         └── Nicolás:     colores (4 temas), apiClient y base del diseño + parte teórica del Word DCU
         │
@@ -216,7 +216,7 @@ dotnet sln backend\ValenciaRugby.G4.sln add backend\tests\integration\comunicaci
   <li><b>Comprobación:</b> ejecuta <code>dotnet test backend\ValenciaRugby.G4.sln</code>. Si pone «Correcto / Passed», ya está listo.</li>
 </ol>
 
-<h3 id="sec-12">6.3 · Juan Carlos: Crear el paquete NuGet de mensajes para G2 y G3</h3>
+<h3 id="sec-12">6.3 · Juan Carlos: Crear el paquete NuGet de mensajes para G2 y G3 <span class="tag t-ok">HECHO</span></h3>
 <ol>
   <li>Crea una «cajita» de código compartido (Class Library):
     <pre>dotnet new classlib -n ValenciaRugby.G4.Contracts -o backend\src\contracts\ValenciaRugby.G4.Contracts
@@ -266,7 +266,7 @@ npx playwright install</pre>
   <tr><th>Quién</th><th>Qué hace paso a paso</th><th>Cómo sabe que está bien</th></tr>
   <tr><td><b>Irene</b></td><td>1. Crea <code>AuthorizationPolicies.cs</code>: dice qué rol puede entrar en qué ruta.<br>2. Crea <code>FoundationContractTests.cs</code>: prueba que si alguien intenta hacerse pasar por admin enviando un dato falso desde el navegador, el servidor le dice <code>403 Prohibido</code>.</td><td>El test de «acceso falso denegado» pasa en verde.</td></tr>
   <tr><td><b>Carlota</b></td><td>1. Crea las tablas/clases <code>Noticia.cs</code> y <code>SolicitudContacto.cs</code>.<br>2. Crea noticias y contactos falsos en español para probar (ninguno con datos de menores reales).<br>3. Escribe los tests de listar noticias y enviar contacto.</td><td><code>dotnet ef database update</code> actualiza la BD con las 2 tablas.</td></tr>
-  <tr><td><b>Juan Carlos</b></td><td>1. Crea <code>Aviso.cs</code> con una regla de «no repetir mismo evento».<br>2. Crea avisos y eventos falsos de prueba.<br>3. Escribe los tests de leer avisos, crear aviso urgente y no duplicar eventos.</td><td>La BD tiene la tabla <code>Avisos</code> y los tests existen (aunque fallen hasta programar el endpoint).</td></tr>
+  <tr><td><b>Juan Carlos</b><br><span class="tag t-ok">HECHO</span></td><td>1. Crea <code>Aviso.cs</code> con una regla de «no repetir mismo evento».<br>2. Crea avisos y eventos falsos de prueba (<code>EventFixtures.cs</code>).<br>3. Escribe los tests de leer avisos, crear aviso urgente y no duplicar eventos (<code>AvisosReadTests.cs</code>, <code>AvisosCreateTests.cs</code>, <code>AvisoSourceAndIdempotencyTests.cs</code>).</td><td>Código y tests listos en sus rutas de <code>backend/</code> (pendiente de enlazar al <code>DbContext</code> de Carlota al crear la solución).</td></tr>
   <tr><td><b>Giorgia</b></td><td>1. Crea <code>Equipacion.cs</code>, <code>HistorialEquipacion.cs</code> e <code>IncidenciaMaterial.cs</code>.<br>2. Crea prendas falsas de prueba (camisetas reutilizables, pantalones personales…).<br>3. Escribe los tests de consultar prenda, ciclo de lavado e incidencias.</td><td>La BD tiene las 3 tablas y cada cambio de ropa exige guardar una línea en el historial.</td></tr>
   <tr><td><b>Nicolás</b></td><td>1. Crea <code>apiClient.ts</code> (el mensajero que hablará con el servidor).<br>2. Pone los colores de la Constitución (verde <code>#0F5B47</code>, naranja <code>#F28C1B</code>) y el botón para cambiar entre <b>Claro, Oscuro, Alto Contraste y Automático</b>.<br>3. Crea los textos en español (<code>es.json</code>).</td><td>Al abrir la web puedes cambiar entre los 4 temas y los colores cambian al instante.</td></tr>
 </table>
@@ -284,12 +284,12 @@ npx playwright install</pre>
     4. Construye las <b>pantallas de Admin</b>: <code>AdminNewsForm.tsx</code> (crear noticia) y <code>ContactRequestQueue.tsx</code> (lista y seguimiento de contactos) (<code>T061</code>).
   </td><td>Los tests de Carlota pasan en verde. En Swagger y en la pantalla de Admin, solo <code>club_admin</code> puede crear noticias y ver contactos.</td></tr>
 
-  <tr><td><b>Juan Carlos</b></td><td>
-    1. Programa el lector de avisos (<code>GET /avisos</code>) filtrando para que cada usuario solo vea los suyos y nunca los caducados.<br>
+  <tr><td><b>Juan Carlos</b><br><span class="tag t-ok">HECHO</span></td><td>
+    1. Programa el lector de avisos (<code>GET /avisos</code>) filtrando para que cada usuario solo vea los suyos y nunca los caducados (<code>AvisosEndpoints.cs</code>).<br>
     2. Programa la creación manual de avisos (<code>POST /avisos</code>) exigiendo fecha de caducidad si es urgente.<br>
-    3. Programa el receptor de eventos de G2/G3 (con comprobación de no duplicar).<br>
-    4. Crea la pantalla de <b>Centro de Avisos</b> (campana, lista de avisos y ventana emergente si hay uno urgente).
-  </td><td>Mandar el mismo evento falso dos veces solo crea 1 aviso. La ventana emergente se ve bien en tamaño móvil.</td></tr>
+    3. Programa el receptor de eventos de G2/G3 con idempotencia (<code>EventTransportAdapter.cs</code> y <code>EventNoticeHandler.cs</code>).<br>
+    4. Crea la pantalla de <b>Centro de Avisos</b> (<code>NoticeCenter.tsx</code>: campana, lista de avisos y ventana emergente si hay uno urgente).
+  </td><td>Implementado con adaptador en memoria y datos sintéticos; listo para enlazar con <code>Program.cs</code>/<code>DbContext</code> (Carlota), <code>IInfraestructuraClient</code> (Irene) y <code>apiClient</code> (Nicolás).</td></tr>
 
   <tr><td><b>Giorgia</b></td><td>
     1. Programa la consulta de equipación (<code>GET /equipaciones/{userId}</code>): jugador ve la suya, familiar la del menor validado.<br>
@@ -329,7 +329,7 @@ npx playwright install</pre>
   <tr><td><b>4. Estructura y navegación</b></td><td>Irene + Nicolás</td><td>⚡ Base desde 28 nov / ajuste 11 dic</td><td>Barra inferior del móvil (Inicio, Calendario, Cuotas, Noticias, Perfil + Equipos en entrenador), menú lateral en PC y selector de perfil para demostraciones.</td></tr>
   <tr><td><b>5. Diseño visual común</b></td><td>Nicolás</td><td>⚡ <b>Desde ya</b> (25 nov–4 dic)</td><td>Verde <code>#0F5B47</code>, naranja <code>#F28C1B</code>, colores de estado, letra Inter, los 4 modos de tema (claro, oscuro, alto contraste, automático) y adaptación móvil/PC.</td></tr>
   <tr><td><b>6. Presentación de G4</b></td><td>Carlota (revisa Irene)</td><td>⚡ <b>Desde ya</b> (28 nov–4 dic)</td><td>Qué problemas resuelve G4, tabla de quién puede hacer qué y cómo pide usuarios/eventos a G1/G2/G3 sin copiarles sus datos.</td></tr>
-  <tr><td><b>7. Comunicaciones</b> (7.1–7.5)</td><td>Juan Carlos (7.4 Carlota)</td><td>⚡ Texto desde 1 dic / capturas 12 dic</td><td>Explicar el formulario de enviar aviso, los destinatarios, qué está implementado (app) y qué es diseño futuro (WhatsApp/estimación), historial, campana, pop-up, noticias (7.4) y el ejemplo paso a paso de un entrenador avisando de cambio de hora (7.5).</td></tr>
+  <tr><td><b>7. Comunicaciones</b> (7.1–7.5)</td><td>Juan Carlos <span class="tag t-ok">TEXTO HECHO</span> (7.4 Carlota)</td><td>✅ Texto 7.1–7.3 y 7.5 hecho / capturas 12 dic</td><td>Explicar el formulario de enviar aviso, los destinatarios, qué está implementado (app) y qué es diseño futuro (WhatsApp/estimación), historial, campana, pop-up, noticias (7.4) y el ejemplo paso a paso de un entrenador avisando de cambio de hora (7.5).</td></tr>
   <tr><td><b>8. Equipaciones</b> (8.1–8.4)</td><td>Giorgia</td><td>⚡ Texto desde 1 dic / capturas 12 dic</td><td>Listado de prendas, personales vs reutilizables, las fases (asignada → por lavar → en lavado → lista → entregada), filtros, vista del jugador, resumen en Inicio y el ejemplo de lavar camisetas tras un partido (8.4).</td></tr>
   <tr><td><b>9. Diseño y usabilidad</b></td><td>Nicolás</td><td>9–13 dic</td><td>Cómo se ordenan las pantallas, por qué cada estado lleva color + texto, mensajes de ayuda, validación de formularios, iconos (megáfono, camiseta, campana) y adaptación a móvil.</td></tr>
   <tr><td><b>10. Accesibilidad</b></td><td>Nicolás</td><td>⚡ Reglas desde 1 dic / test 13 dic</td><td>Contraste y modo alto contraste, no depender del color, uso con teclado, lectores de pantalla, errores claros en formularios, botones grandes en móvil (≥44 px), lenguaje sencillo (para rugby adaptado, menores y tutores) y nivel WCAG 2.1 AA.</td></tr>
