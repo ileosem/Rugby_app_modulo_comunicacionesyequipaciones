@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Conflicto",
+  "status": 409,
+  "detail": "La solicitud entra en conflicto con el estado del recurso o la clave de idempotencia.",
+  "instance": "/api/v1/socios/pagos",
+  "code": "CONFLICTO"
+}

@@ -1,0 +1,1016 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>G1.Identity.Client</name>
+    </assembly>
+    <members>
+        <member name="T:G1.Identity.Client.RequireG1PermissionAttribute">
+            <summary>
+            Exige que el token de G1 conceda un permiso. Sirve para Minimal APIs y controladores.
+            </summary>
+            <param name="permission">Código de permiso (ver <see cref="T:G1.Identity.Client.G1Permissions"/> o los permisos de tu módulo).</param>
+        </member>
+        <member name="M:G1.Identity.Client.RequireG1PermissionAttribute.#ctor(System.String)">
+            <summary>
+            Exige que el token de G1 conceda un permiso. Sirve para Minimal APIs y controladores.
+            </summary>
+            <param name="permission">Código de permiso (ver <see cref="T:G1.Identity.Client.G1Permissions"/> o los permisos de tu módulo).</param>
+        </member>
+        <member name="P:G1.Identity.Client.RequireG1PermissionAttribute.Permission">
+            <summary>Código de permiso exigido.</summary>
+        </member>
+        <member name="M:G1.Identity.Client.RequireG1PermissionAttribute.GetRequirements">
+            <inheritdoc />
+        </member>
+        <member name="T:G1.Identity.Client.RequireG1RoleAttribute">
+            <summary>
+            Exige que el token de G1 incluya al menos uno de los roles indicados.
+            </summary>
+            <param name="roles">Códigos de rol aceptados (ver <see cref="T:G1.Identity.Client.G1Roles"/>).</param>
+        </member>
+        <member name="M:G1.Identity.Client.RequireG1RoleAttribute.#ctor(System.String[])">
+            <summary>
+            Exige que el token de G1 incluya al menos uno de los roles indicados.
+            </summary>
+            <param name="roles">Códigos de rol aceptados (ver <see cref="T:G1.Identity.Client.G1Roles"/>).</param>
+        </member>
+        <member name="P:G1.Identity.Client.RequireG1RoleAttribute.AcceptedRoles">
+            <summary>Códigos de rol aceptados.</summary>
+        </member>
+        <member name="M:G1.Identity.Client.RequireG1RoleAttribute.GetRequirements">
+            <inheritdoc />
+        </member>
+        <member name="T:G1.Identity.Client.G1EndpointAuthorizationExtensions">
+            <summary>
+            Extensiones de autorización por permiso y rol de G1 para Minimal APIs.
+            </summary>
+        </member>
+        <member name="M:G1.Identity.Client.G1EndpointAuthorizationExtensions.RequireG1Permission``1(``0,System.String)">
+            <summary>Exige que el token conceda el permiso indicado.</summary>
+            <typeparam name="TBuilder">Tipo del builder del endpoint o grupo.</typeparam>
+            <param name="builder">Endpoint o grupo de endpoints.</param>
+            <param name="permission">Código de permiso.</param>
+            <returns>El mismo builder.</returns>
+        </member>
+        <member name="M:G1.Identity.Client.G1EndpointAuthorizationExtensions.RequireG1Role``1(``0,System.String[])">
+            <summary>Exige que el token incluya al menos uno de los roles indicados.</summary>
+            <typeparam name="TBuilder">Tipo del builder del endpoint o grupo.</typeparam>
+            <param name="builder">Endpoint o grupo de endpoints.</param>
+            <param name="roles">Códigos de rol aceptados.</param>
+            <returns>El mismo builder.</returns>
+        </member>
+        <member name="T:G1.Identity.Client.ClaimsPrincipalExtensions">
+            <summary>
+            Lectura de los claims de G1 desde el usuario autenticado de la petición.
+            </summary>
+        </member>
+        <member name="M:G1.Identity.Client.ClaimsPrincipalExtensions.GetG1UserId(System.Security.Claims.ClaimsPrincipal)">
+            <summary>Obtiene el <c>userId</c> opaco de G1 (claim <c>sub</c>).</summary>
+            <param name="principal">Usuario de la petición.</param>
+            <returns>El identificador, o <see langword="null"/> si no está autenticado con G1.</returns>
+        </member>
+        <member name="M:G1.Identity.Client.ClaimsPrincipalExtensions.GetG1SessionId(System.Security.Claims.ClaimsPrincipal)">
+            <summary>Obtiene el <c>sessionId</c> de G1 (claim <c>sid</c>).</summary>
+            <param name="principal">Usuario de la petición.</param>
+            <returns>El identificador de sesión, o <see langword="null"/>.</returns>
+        </member>
+        <member name="M:G1.Identity.Client.ClaimsPrincipalExtensions.GetG1Roles(System.Security.Claims.ClaimsPrincipal)">
+            <summary>Obtiene los códigos de rol del token.</summary>
+            <param name="principal">Usuario de la petición.</param>
+            <returns>Los códigos de rol.</returns>
+        </member>
+        <member name="M:G1.Identity.Client.ClaimsPrincipalExtensions.GetG1Permissions(System.Security.Claims.ClaimsPrincipal)">
+            <summary>Obtiene los códigos de permiso del token.</summary>
+            <param name="principal">Usuario de la petición.</param>
+            <returns>Los códigos de permiso.</returns>
+        </member>
+        <member name="M:G1.Identity.Client.ClaimsPrincipalExtensions.HasG1Permission(System.Security.Claims.ClaimsPrincipal,System.String)">
+            <summary>Indica si el token concede el permiso. Los códigos desconocidos se tratan como no concedidos.</summary>
+            <param name="principal">Usuario de la petición.</param>
+            <param name="permission">Código de permiso.</param>
+            <returns><see langword="true"/> si el permiso está concedido.</returns>
+        </member>
+        <member name="M:G1.Identity.Client.ClaimsPrincipalExtensions.HasG1Role(System.Security.Claims.ClaimsPrincipal,System.String)">
+            <summary>Indica si el token incluye el rol.</summary>
+            <param name="principal">Usuario de la petición.</param>
+            <param name="role">Código de rol (ver <see cref="T:G1.Identity.Client.G1Roles"/>).</param>
+            <returns><see langword="true"/> si el rol está asignado.</returns>
+        </member>
+        <member name="T:G1.Identity.Client.G1ClaimTypes">
+            <summary>
+            Nombres de los claims que emite G1 en sus tokens de acceso e identidad.
+            </summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.Subject">
+            <summary>Identificador opaco del usuario (<c>userId</c>).</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.SessionId">
+            <summary>Identificador de la sesión (<c>sessionId</c>).</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.Name">
+            <summary>Nombre visible del usuario.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.Email">
+            <summary>Correo del usuario autenticado; solo en el ID token y en userinfo con el scope <c>email</c>.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.Roles">
+            <summary>Códigos de rol efectivos en el momento de emisión.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.Permissions">
+            <summary>Códigos de permiso efectivos en el momento de emisión.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.EmailVerified">
+            <summary>Estado de verificación del correo.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.PhoneVerified">
+            <summary>Estado de verificación del teléfono.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.ClientId">
+            <summary>Cliente OAuth que obtuvo el token.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ClaimTypes.Scope">
+            <summary>Scopes concedidos, separados por espacios.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.G1ErrorCodes">
+            <summary>
+            Códigos estables de error de la API de identidad (campo <c>code</c> de <c>application/problem+json</c>).
+            </summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ErrorCodes.SessionRequired">
+            <summary>401: no se ha enviado credencial.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ErrorCodes.SessionInvalid">
+            <summary>401: credencial caducada, revocada o inválida.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ErrorCodes.PermissionDenied">
+            <summary>403: identidad válida sin permiso suficiente.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ErrorCodes.UserNotFound">
+            <summary>404: usuario o recurso inexistente o no visible.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ErrorCodes.RequestInvalid">
+            <summary>400: cuerpo, parámetros o cabeceras inválidos.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ErrorCodes.RateLimited">
+            <summary>429: límite de peticiones superado.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1ErrorCodes.InternalError">
+            <summary>500: error no expuesto al cliente.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.G1IdentityApiException">
+            <summary>
+            Error devuelto por la API de identidad de G1.
+            </summary>
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityApiException.#ctor(System.Net.HttpStatusCode,G1.Identity.Client.Models.G1Problem)">
+            <summary>Crea la excepción a partir del código HTTP y del problema devuelto.</summary>
+            <param name="statusCode">Código HTTP de la respuesta.</param>
+            <param name="problem">Cuerpo <c>application/problem+json</c>, si la respuesta lo incluía.</param>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityApiException.StatusCode">
+            <summary>Código HTTP de la respuesta.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityApiException.Problem">
+            <summary>Problema devuelto por la API, si existe.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityApiException.ErrorCode">
+            <summary>Código estable del error (ver <see cref="T:G1.Identity.Client.G1ErrorCodes"/>), si existe.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.G1IdentityClient">
+            <inheritdoc />
+            <param name="httpClient">Cliente HTTP con <see cref="P:System.Net.Http.HttpClient.BaseAddress"/> apuntando al emisor de G1.</param>
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.#ctor(System.Net.Http.HttpClient)">
+            <inheritdoc />
+            <param name="httpClient">Cliente HTTP con <see cref="P:System.Net.Http.HttpClient.BaseAddress"/> apuntando al emisor de G1.</param>
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.GetCurrentIdentityAsync(System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.GetUserSummaryAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.LookupUsersAsync(System.Collections.Generic.IEnumerable{System.String},System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.ListSessionsAsync(System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.RevokeSessionAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.RevokeAllSessionsAsync(System.Boolean,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.LogoutAsync(System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.GetRoleCatalogAsync(System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClient.GetPermissionCatalogAsync(System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:G1.Identity.Client.G1IdentityClientBuilderExtensions">
+            <summary>
+            Extensiones del builder del cliente HTTP de G1.
+            </summary>
+        </member>
+        <member name="M:G1.Identity.Client.G1IdentityClientBuilderExtensions.ForwardCurrentUserAccessToken(Microsoft.Extensions.DependencyInjection.IHttpClientBuilder)">
+            <summary>
+            Reenvía a G1 el access token Bearer de la petición entrante, para que G1 aplique los permisos del usuario.
+            </summary>
+            <param name="builder">Builder devuelto por <c>AddG1IdentityClient</c>.</param>
+            <returns>El mismo builder.</returns>
+        </member>
+        <member name="T:G1.Identity.Client.ForwardAccessTokenHandler">
+            <summary>
+            Copia el encabezado <c>Authorization: Bearer</c> de la petición entrante a las llamadas a G1.
+            </summary>
+            <param name="httpContextAccessor">Acceso a la petición entrante.</param>
+        </member>
+        <member name="M:G1.Identity.Client.ForwardAccessTokenHandler.#ctor(Microsoft.AspNetCore.Http.IHttpContextAccessor)">
+            <summary>
+            Copia el encabezado <c>Authorization: Bearer</c> de la petición entrante a las llamadas a G1.
+            </summary>
+            <param name="httpContextAccessor">Acceso a la petición entrante.</param>
+        </member>
+        <member name="M:G1.Identity.Client.ForwardAccessTokenHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:G1.Identity.Client.G1IdentityOptions">
+            <summary>
+            Configuración para consumir G1 desde la API de un módulo (sección <c>G1Identity</c> por defecto).
+            </summary>
+            <example>
+            <code>
+            "G1Identity": {
+              "Authority": "https://localhost:7180",
+              "Audience": "g2-api"
+            }
+            </code>
+            </example>
+        </member>
+        <member name="F:G1.Identity.Client.G1IdentityOptions.DefaultSectionName">
+            <summary>Nombre por defecto de la sección de configuración.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityOptions.Authority">
+            <summary>Emisor OIDC de G1 (mock o servidor real). Se usa para el descubrimiento y como base del cliente HTTP.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityOptions.Audience">
+            <summary>Audiencia que debe contener el access token para que tu API lo acepte (por ejemplo, <c>g2-api</c>).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityOptions.AdditionalAudiences">
+            <summary>Audiencias adicionales aceptadas, además de <see cref="P:G1.Identity.Client.G1IdentityOptions.Audience"/>.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityOptions.RequireHttpsMetadata">
+            <summary>Exige HTTPS para obtener los metadatos OIDC. Desactívalo solo en desarrollo con el mock por HTTP.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityOptions.ClockSkew">
+            <summary>Tolerancia de reloj al validar <c>exp</c> y <c>nbf</c>. Por defecto, 2 minutos (D-004).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityOptions.WriteProblemDetails">
+            <summary>
+            Escribe los 401 y 403 como <c>application/problem+json</c> con los códigos de <see cref="T:G1.Identity.Client.G1ErrorCodes"/>.
+            </summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1IdentityOptions.BackchannelHttpHandler">
+            <summary>
+            Manejador HTTP para descargar los metadatos y el JWKS. Solo para pruebas de integración.
+            </summary>
+        </member>
+        <member name="T:G1.Identity.Client.G1Permissions">
+            <summary>
+            Códigos estables de los permisos v1 propiedad de G1.
+            </summary>
+            <remarks>
+            Los permisos de G2, G3 y G4 los publica cada módulo propietario. Un permiso desconocido se trata como no concedido.
+            </remarks>
+        </member>
+        <member name="F:G1.Identity.Client.G1Permissions.UsersSummaryRead">
+            <summary>Consultar el resumen mínimo de otro usuario.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Permissions.UsersLookup">
+            <summary>Resolver hasta 100 identificadores de usuario por petición.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Permissions.Admin">
+            <summary>Reservado para operaciones administrativas futuras; no habilita endpoints en v1.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1Permissions.All">
+            <summary>Todos los códigos de permiso de G1 en v1.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.G1Problems">
+            <summary>
+            Construye y escribe errores <c>application/problem+json</c> con el formato del contrato de G1.
+            </summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Problems.ContentType">
+            <summary>Tipo de contenido de los errores.</summary>
+        </member>
+        <member name="M:G1.Identity.Client.G1Problems.Create(Microsoft.AspNetCore.Http.HttpContext,System.Int32,System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String[]})">
+            <summary>Crea un problema para la petición actual.</summary>
+            <param name="httpContext">Contexto HTTP de la petición.</param>
+            <param name="status">Código HTTP.</param>
+            <param name="code">Código estable (ver <see cref="T:G1.Identity.Client.G1ErrorCodes"/>).</param>
+            <param name="detail">Detalle legible en castellano; si es <see langword="null"/>, se usa el texto por defecto del código.</param>
+            <param name="errors">Errores por campo, solo cuando es seguro exponerlos.</param>
+            <returns>El problema.</returns>
+        </member>
+        <member name="M:G1.Identity.Client.G1Problems.WriteAsync(Microsoft.AspNetCore.Http.HttpContext,System.Int32,System.String,System.String)">
+            <summary>Escribe un problema en la respuesta.</summary>
+            <param name="httpContext">Contexto HTTP de la petición.</param>
+            <param name="status">Código HTTP.</param>
+            <param name="code">Código estable (ver <see cref="T:G1.Identity.Client.G1ErrorCodes"/>).</param>
+            <param name="detail">Detalle legible; si es <see langword="null"/>, se usa el texto por defecto del código.</param>
+            <returns>Tarea completada al escribir la respuesta.</returns>
+        </member>
+        <member name="T:G1.Identity.Client.G1Roles">
+            <summary>
+            Códigos estables del catálogo de roles v1 de G1 (provisional, D-002).
+            </summary>
+            <remarks>
+            Los consumidores deben tratar cualquier código no listado como desconocido y no conceder nada por él.
+            </remarks>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.ClubAdmin">
+            <summary>Administrador del club.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.SportsManager">
+            <summary>Gestor deportivo; sus permisos de G2 los define G2.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.Coach">
+            <summary>Entrenador de equipo o categoría.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.Player">
+            <summary>Deportista, incluido menor de edad.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.Tutor">
+            <summary>Tutor legal o familiar de un deportista.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.Member">
+            <summary>Socio del club.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.Sponsor">
+            <summary>Patrocinador del club.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.Supporter">
+            <summary>Simpatizante sin permisos de identidad.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.KitStaff">
+            <summary>Personal de material y equipaciones, coordinado con G4.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Roles.CommunicationsStaff">
+            <summary>Personal de comunicación, coordinado con G4.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.G1Roles.All">
+            <summary>Todos los códigos de rol del catálogo v1.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.G1Scopes">
+            <summary>
+            Scopes OAuth/OIDC publicados por G1 en v1.
+            </summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Scopes.OpenId">
+            <summary>Obligatorio para OIDC; emite el ID token.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Scopes.Profile">
+            <summary>Nombre visible del usuario.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Scopes.Email">
+            <summary>Correo y su verificación del propio usuario.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Scopes.OfflineAccess">
+            <summary>Solicita refresh token rotativo.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Scopes.IdentityApi">
+            <summary>Acceso a la API de identidad de G1.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.G1Audiences">
+            <summary>
+            Audiencias que el mock incluye en los access tokens (D-016, provisional).
+            </summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Audiences.IdentityApi">
+            <summary>API de identidad de G1.</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Audiences.G2Api">
+            <summary>API de G2 (Gestión Deportiva).</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Audiences.G3Api">
+            <summary>API de G3 (Socios y Cuotas).</summary>
+        </member>
+        <member name="F:G1.Identity.Client.G1Audiences.G4Api">
+            <summary>API de G4 (Comunicaciones y Equipaciones).</summary>
+        </member>
+        <member name="T:G1.Identity.Client.IG1IdentityClient">
+            <summary>
+            Cliente tipado de la API de identidad de G1 (<c>/api/v1/identity</c>).
+            </summary>
+            <remarks>
+            Cada llamada se hace en nombre del usuario cuyo access token adjunta el <see cref="T:System.Net.Http.HttpClient"/>
+            (por ejemplo, con <see cref="M:G1.Identity.Client.G1IdentityClientBuilderExtensions.ForwardCurrentUserAccessToken(Microsoft.Extensions.DependencyInjection.IHttpClientBuilder)"/>).
+            Los errores de la API se lanzan como <see cref="T:G1.Identity.Client.G1IdentityApiException"/>.
+            </remarks>
+        </member>
+        <member name="M:G1.Identity.Client.IG1IdentityClient.GetCurrentIdentityAsync(System.Threading.CancellationToken)">
+            <summary>Obtiene la identidad, roles y permisos efectivos del usuario autenticado.</summary>
+            <param name="cancellationToken">Token de cancelación.</param>
+            <returns>La identidad del usuario.</returns>
+            <exception cref="T:G1.Identity.Client.G1IdentityApiException">Credencial ausente o inválida (401) u otro error de la API.</exception>
+        </member>
+        <member name="M:G1.Identity.Client.IG1IdentityClient.GetUserSummaryAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Obtiene el resumen mínimo de otro usuario. Requiere <see cref="F:G1.Identity.Client.G1Permissions.UsersSummaryRead"/>.</summary>
+            <param name="userId">Identificador opaco del usuario.</param>
+            <param name="cancellationToken">Token de cancelación.</param>
+            <returns>El resumen, o <see langword="null"/> si el usuario no existe o no es visible (404).</returns>
+            <exception cref="T:G1.Identity.Client.G1IdentityApiException">Permiso insuficiente (403), credencial inválida (401) u otro error.</exception>
+        </member>
+        <member name="M:G1.Identity.Client.IG1IdentityClient.LookupUsersAsync(System.Collections.Generic.IEnumerable{System.String},System.Threading.CancellationToken)">
+            <summary>
+            Resuelve usuarios por lote. Requiere <see cref="F:G1.Identity.Client.G1Permissions.UsersLookup"/>. Deduplica y divide
+            automáticamente en peticiones de 100 identificadores como máximo.
+            </summary>
+            <param name="userIds">Identificadores a resolver.</param>
+            <param name="cancellationToken">Token de cancelación.</param>
+            <returns>Usuarios encontrados y ausentes.</returns>
+            <exception cref="T:G1.Identity.Client.G1IdentityApiException">Petición inválida (400), permiso insuficiente (403) u otro error.</exception>
+        </member>
+        <member name="M:G1.Identity.Client.IG1IdentityClient.ListSessionsAsync(System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>Lista las sesiones propias del usuario autenticado.</summary>
+            <param name="page">Página, desde 1.</param>
+            <param name="pageSize">Tamaño de página, de 1 a 100.</param>
+            <param name="cancellationToken">Token de cancelación.</param>
+            <returns>La página de sesiones.</returns>
+            <exception cref="T:G1.Identity.Client.G1IdentityApiException">Credencial ausente o inválida u otro error.</exception>
+        </member>
+        <member name="M:G1.Identity.Client.IG1IdentityClient.RevokeSessionAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Revoca una sesión propia y sus refresh tokens. Es idempotente.</summary>
+            <param name="sessionId">Identificador de la sesión.</param>
+            <param name="cancellationToken">Token de cancelación.</param>
+            <returns><see langword="true"/> si se revocó; <see langword="false"/> si no existe o es ajena (404).</returns>
+            <exception cref="T:G1.Identity.Client.G1IdentityApiException">Credencial ausente o inválida u otro error.</exception>
+        </member>
+        <member name="M:G1.Identity.Client.IG1IdentityClient.RevokeAllSessionsAsync(System.Boolean,System.Threading.CancellationToken)">
+            <summary>Revoca todas las sesiones del usuario y sus refresh tokens. Es idempotente.</summary>
+            <param name="keepCurrentSession">Si es <see langword="true"/>, mantiene la sesión actual.</param>
+            <param name="cancellationToken">Token de cancelación.</param>
+            <returns>Tarea completada cuando la revocación se ha aplicado.</returns>
+            <exception cref="T:G1.Identity.Client.G1IdentityApiException">Credencial ausente o inválida u otro error.</exception>
+        </member>
+        <member name="M:G1.Identity.Client.IG1IdentityClient.LogoutAsync(System.Threading.CancellationToken)">
+            <summary>Cierra la sesión actual. El access token sigue siendo válido hasta su <c>exp</c>.</summary>
+            <param name="cancellationToken">Token de cancelación.</param>
+            <returns>Tarea completada cuando la sesión se ha cerrado.</returns>
+            <exception cref="T:G1.Identity.Client.G1IdentityApiException">Credencial ausente o inválida u otro error.</exception>
+        </member>
+        <member name="M:G1.Identity.Client.IG1IdentityClient.GetRoleCatalogAsync(System.Threading.CancellationToken)">
+            <summary>Obtiene el catálogo versionado de roles.</summary>
+            <param name="cancellationToken">Token de cancelación.</param>
+            <returns>El catálogo de roles.</returns>
+            <exception cref="T:G1.Identity.Client.G1IdentityApiException">Credencial ausente o inválida u otro error.</exception>
+        </member>
+        <member name="M:G1.Identity.Client.IG1IdentityClient.GetPermissionCatalogAsync(System.Threading.CancellationToken)">
+            <summary>Obtiene el catálogo versionado de permisos de G1.</summary>
+            <param name="cancellationToken">Token de cancelación.</param>
+            <returns>El catálogo de permisos.</returns>
+            <exception cref="T:G1.Identity.Client.G1IdentityApiException">Credencial ausente o inválida u otro error.</exception>
+        </member>
+        <member name="T:G1.Identity.Client.Models.MeResponse">
+            <summary>
+            Identidad del usuario autenticado y sus permisos efectivos (<c>GET /api/v1/identity/me</c>).
+            </summary>
+            <param name="UserId">Identificador opaco y estable (<c>usr_…</c>). Guárdalo como referencia; no lo interpretes.</param>
+            <param name="DisplayName">Nombre visible.</param>
+            <param name="Email">Correo del propio usuario.</param>
+            <param name="EmailVerified">Indica si el correo está verificado.</param>
+            <param name="PhoneVerified">Indica si el teléfono está verificado.</param>
+            <param name="Roles">Códigos de rol efectivos (ver <see cref="T:G1.Identity.Client.G1Roles"/>).</param>
+            <param name="Permissions">Códigos de permiso efectivos (ver <see cref="T:G1.Identity.Client.G1Permissions"/>).</param>
+            <param name="SessionId">Identificador de la sesión actual (<c>ses_…</c>).</param>
+            <param name="AuthenticatedAt">Momento de autenticación (UTC).</param>
+            <param name="ExpiresAt">Expiración de la sesión por inactividad (UTC).</param>
+            <param name="AuthenticationMethods">Métodos de autenticación usados.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.MeResponse.#ctor(System.String,System.String,System.String,System.Boolean,System.Boolean,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.String,System.DateTimeOffset,System.DateTimeOffset,System.Collections.Generic.IReadOnlyList{System.String})">
+            <summary>
+            Identidad del usuario autenticado y sus permisos efectivos (<c>GET /api/v1/identity/me</c>).
+            </summary>
+            <param name="UserId">Identificador opaco y estable (<c>usr_…</c>). Guárdalo como referencia; no lo interpretes.</param>
+            <param name="DisplayName">Nombre visible.</param>
+            <param name="Email">Correo del propio usuario.</param>
+            <param name="EmailVerified">Indica si el correo está verificado.</param>
+            <param name="PhoneVerified">Indica si el teléfono está verificado.</param>
+            <param name="Roles">Códigos de rol efectivos (ver <see cref="T:G1.Identity.Client.G1Roles"/>).</param>
+            <param name="Permissions">Códigos de permiso efectivos (ver <see cref="T:G1.Identity.Client.G1Permissions"/>).</param>
+            <param name="SessionId">Identificador de la sesión actual (<c>ses_…</c>).</param>
+            <param name="AuthenticatedAt">Momento de autenticación (UTC).</param>
+            <param name="ExpiresAt">Expiración de la sesión por inactividad (UTC).</param>
+            <param name="AuthenticationMethods">Métodos de autenticación usados.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.UserId">
+            <summary>Identificador opaco y estable (<c>usr_…</c>). Guárdalo como referencia; no lo interpretes.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.DisplayName">
+            <summary>Nombre visible.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.Email">
+            <summary>Correo del propio usuario.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.EmailVerified">
+            <summary>Indica si el correo está verificado.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.PhoneVerified">
+            <summary>Indica si el teléfono está verificado.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.Roles">
+            <summary>Códigos de rol efectivos (ver <see cref="T:G1.Identity.Client.G1Roles"/>).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.Permissions">
+            <summary>Códigos de permiso efectivos (ver <see cref="T:G1.Identity.Client.G1Permissions"/>).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.SessionId">
+            <summary>Identificador de la sesión actual (<c>ses_…</c>).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.AuthenticatedAt">
+            <summary>Momento de autenticación (UTC).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.ExpiresAt">
+            <summary>Expiración de la sesión por inactividad (UTC).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.MeResponse.AuthenticationMethods">
+            <summary>Métodos de autenticación usados.</summary>
+        </member>
+        <member name="M:G1.Identity.Client.Models.MeResponse.HasPermission(System.String)">
+            <summary>Indica si el usuario tiene el permiso indicado. Los códigos desconocidos se tratan como no concedidos.</summary>
+            <param name="permission">Código de permiso.</param>
+            <returns><see langword="true"/> si el permiso está concedido.</returns>
+        </member>
+        <member name="M:G1.Identity.Client.Models.MeResponse.IsInRole(System.String)">
+            <summary>Indica si el usuario tiene el rol indicado.</summary>
+            <param name="role">Código de rol.</param>
+            <returns><see langword="true"/> si el rol está asignado.</returns>
+        </member>
+        <member name="T:G1.Identity.Client.Models.UserSummary">
+            <summary>
+            Resumen mínimo de otro usuario. No incluye correo, teléfono ni datos del tutor.
+            </summary>
+            <param name="UserId">Identificador opaco del usuario.</param>
+            <param name="DisplayName">Nombre visible.</param>
+            <param name="Roles">Códigos de rol.</param>
+            <param name="Active">Indica si la cuenta está activa.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.UserSummary.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Boolean)">
+            <summary>
+            Resumen mínimo de otro usuario. No incluye correo, teléfono ni datos del tutor.
+            </summary>
+            <param name="UserId">Identificador opaco del usuario.</param>
+            <param name="DisplayName">Nombre visible.</param>
+            <param name="Roles">Códigos de rol.</param>
+            <param name="Active">Indica si la cuenta está activa.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.UserSummary.UserId">
+            <summary>Identificador opaco del usuario.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.UserSummary.DisplayName">
+            <summary>Nombre visible.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.UserSummary.Roles">
+            <summary>Códigos de rol.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.UserSummary.Active">
+            <summary>Indica si la cuenta está activa.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.LookupRequest">
+            <summary>
+            Petición de resolución de usuarios por lote (máximo 100 identificadores).
+            </summary>
+            <param name="UserIds">Identificadores a resolver.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.LookupRequest.#ctor(System.Collections.Generic.IReadOnlyList{System.String})">
+            <summary>
+            Petición de resolución de usuarios por lote (máximo 100 identificadores).
+            </summary>
+            <param name="UserIds">Identificadores a resolver.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.LookupRequest.UserIds">
+            <summary>Identificadores a resolver.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.LookupResponse">
+            <summary>
+            Resultado de la resolución por lote.
+            </summary>
+            <param name="Users">Usuarios encontrados y visibles.</param>
+            <param name="Missing">Identificadores inexistentes o no visibles.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.LookupResponse.#ctor(System.Collections.Generic.IReadOnlyList{G1.Identity.Client.Models.UserSummary},System.Collections.Generic.IReadOnlyList{System.String})">
+            <summary>
+            Resultado de la resolución por lote.
+            </summary>
+            <param name="Users">Usuarios encontrados y visibles.</param>
+            <param name="Missing">Identificadores inexistentes o no visibles.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.LookupResponse.Users">
+            <summary>Usuarios encontrados y visibles.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.LookupResponse.Missing">
+            <summary>Identificadores inexistentes o no visibles.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.SessionInfo">
+            <summary>
+            Sesión propia del usuario autenticado. No contiene IP ni secretos.
+            </summary>
+            <param name="SessionId">Identificador de la sesión.</param>
+            <param name="Current">Indica si es la sesión de la petición actual.</param>
+            <param name="CreatedAt">Creación (UTC).</param>
+            <param name="LastSeenAt">Última actividad (UTC).</param>
+            <param name="ExpiresAt">Expiración por inactividad (UTC).</param>
+            <param name="ClientId">Cliente OAuth que inició la sesión.</param>
+            <param name="DeviceLabel">Etiqueta legible del dispositivo.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.SessionInfo.#ctor(System.String,System.Boolean,System.DateTimeOffset,System.DateTimeOffset,System.DateTimeOffset,System.String,System.String)">
+            <summary>
+            Sesión propia del usuario autenticado. No contiene IP ni secretos.
+            </summary>
+            <param name="SessionId">Identificador de la sesión.</param>
+            <param name="Current">Indica si es la sesión de la petición actual.</param>
+            <param name="CreatedAt">Creación (UTC).</param>
+            <param name="LastSeenAt">Última actividad (UTC).</param>
+            <param name="ExpiresAt">Expiración por inactividad (UTC).</param>
+            <param name="ClientId">Cliente OAuth que inició la sesión.</param>
+            <param name="DeviceLabel">Etiqueta legible del dispositivo.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionInfo.SessionId">
+            <summary>Identificador de la sesión.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionInfo.Current">
+            <summary>Indica si es la sesión de la petición actual.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionInfo.CreatedAt">
+            <summary>Creación (UTC).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionInfo.LastSeenAt">
+            <summary>Última actividad (UTC).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionInfo.ExpiresAt">
+            <summary>Expiración por inactividad (UTC).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionInfo.ClientId">
+            <summary>Cliente OAuth que inició la sesión.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionInfo.DeviceLabel">
+            <summary>Etiqueta legible del dispositivo.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.SessionList">
+            <summary>
+            Página de sesiones propias.
+            </summary>
+            <param name="Items">Sesiones de la página.</param>
+            <param name="Page">Número de página (desde 1).</param>
+            <param name="PageSize">Tamaño de página (máximo 100).</param>
+            <param name="Total">Total de sesiones activas.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.SessionList.#ctor(System.Collections.Generic.IReadOnlyList{G1.Identity.Client.Models.SessionInfo},System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Página de sesiones propias.
+            </summary>
+            <param name="Items">Sesiones de la página.</param>
+            <param name="Page">Número de página (desde 1).</param>
+            <param name="PageSize">Tamaño de página (máximo 100).</param>
+            <param name="Total">Total de sesiones activas.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionList.Items">
+            <summary>Sesiones de la página.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionList.Page">
+            <summary>Número de página (desde 1).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionList.PageSize">
+            <summary>Tamaño de página (máximo 100).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.SessionList.Total">
+            <summary>Total de sesiones activas.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.RevokeAllRequest">
+            <summary>
+            Cuerpo de <c>POST /api/v1/identity/sessions/revoke-all</c>.
+            </summary>
+            <param name="KeepCurrentSession">Si es <see langword="true"/>, la sesión actual sigue activa.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.RevokeAllRequest.#ctor(System.Boolean)">
+            <summary>
+            Cuerpo de <c>POST /api/v1/identity/sessions/revoke-all</c>.
+            </summary>
+            <param name="KeepCurrentSession">Si es <see langword="true"/>, la sesión actual sigue activa.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.RevokeAllRequest.KeepCurrentSession">
+            <summary>Si es <see langword="true"/>, la sesión actual sigue activa.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.RoleDefinition">
+            <summary>
+            Rol del catálogo.
+            </summary>
+            <param name="Code">Código estable en inglés.</param>
+            <param name="Label">Etiqueta en castellano.</param>
+            <param name="Description">Descripción en castellano.</param>
+            <param name="Assignable">Indica si puede asignarse.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.RoleDefinition.#ctor(System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Rol del catálogo.
+            </summary>
+            <param name="Code">Código estable en inglés.</param>
+            <param name="Label">Etiqueta en castellano.</param>
+            <param name="Description">Descripción en castellano.</param>
+            <param name="Assignable">Indica si puede asignarse.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.RoleDefinition.Code">
+            <summary>Código estable en inglés.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.RoleDefinition.Label">
+            <summary>Etiqueta en castellano.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.RoleDefinition.Description">
+            <summary>Descripción en castellano.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.RoleDefinition.Assignable">
+            <summary>Indica si puede asignarse.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.PermissionDefinition">
+            <summary>
+            Permiso del catálogo.
+            </summary>
+            <param name="Code">Código estable con espacio de nombres.</param>
+            <param name="Label">Etiqueta en castellano.</param>
+            <param name="OwnerModule">Módulo propietario (<c>G1</c> en v1).</param>
+            <param name="Description">Descripción en castellano.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.PermissionDefinition.#ctor(System.String,System.String,System.String,System.String)">
+            <summary>
+            Permiso del catálogo.
+            </summary>
+            <param name="Code">Código estable con espacio de nombres.</param>
+            <param name="Label">Etiqueta en castellano.</param>
+            <param name="OwnerModule">Módulo propietario (<c>G1</c> en v1).</param>
+            <param name="Description">Descripción en castellano.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PermissionDefinition.Code">
+            <summary>Código estable con espacio de nombres.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PermissionDefinition.Label">
+            <summary>Etiqueta en castellano.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PermissionDefinition.OwnerModule">
+            <summary>Módulo propietario (<c>G1</c> en v1).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PermissionDefinition.Description">
+            <summary>Descripción en castellano.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.RoleCatalog">
+            <summary>
+            Catálogo versionado de roles.
+            </summary>
+            <param name="CatalogVersion">Versión del catálogo.</param>
+            <param name="Provisional">Indica si el catálogo aún no está ratificado.</param>
+            <param name="Items">Roles.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.RoleCatalog.#ctor(System.String,System.Boolean,System.Collections.Generic.IReadOnlyList{G1.Identity.Client.Models.RoleDefinition})">
+            <summary>
+            Catálogo versionado de roles.
+            </summary>
+            <param name="CatalogVersion">Versión del catálogo.</param>
+            <param name="Provisional">Indica si el catálogo aún no está ratificado.</param>
+            <param name="Items">Roles.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.RoleCatalog.CatalogVersion">
+            <summary>Versión del catálogo.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.RoleCatalog.Provisional">
+            <summary>Indica si el catálogo aún no está ratificado.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.RoleCatalog.Items">
+            <summary>Roles.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.PermissionCatalog">
+            <summary>
+            Catálogo versionado de permisos de G1.
+            </summary>
+            <param name="CatalogVersion">Versión del catálogo.</param>
+            <param name="Provisional">Indica si el catálogo aún no está ratificado.</param>
+            <param name="Items">Permisos.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.PermissionCatalog.#ctor(System.String,System.Boolean,System.Collections.Generic.IReadOnlyList{G1.Identity.Client.Models.PermissionDefinition})">
+            <summary>
+            Catálogo versionado de permisos de G1.
+            </summary>
+            <param name="CatalogVersion">Versión del catálogo.</param>
+            <param name="Provisional">Indica si el catálogo aún no está ratificado.</param>
+            <param name="Items">Permisos.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PermissionCatalog.CatalogVersion">
+            <summary>Versión del catálogo.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PermissionCatalog.Provisional">
+            <summary>Indica si el catálogo aún no está ratificado.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PermissionCatalog.Items">
+            <summary>Permisos.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.Persona">
+            <summary>
+            Persona ficticia del mock (solo desarrollo y pruebas).
+            </summary>
+            <param name="Key">Clave estable del fixture (por ejemplo, <c>coach.ana</c>).</param>
+            <param name="UserId">Identificador opaco y estable.</param>
+            <param name="DisplayName">Nombre visible ficticio.</param>
+            <param name="Email">Correo ficticio.</param>
+            <param name="EmailVerified">Estado de verificación del correo.</param>
+            <param name="PhoneVerified">Estado de verificación del teléfono.</param>
+            <param name="Status">Estado: <c>active</c>, <c>inactive</c> o <c>locked</c>.</param>
+            <param name="IsMinor">Indica si es menor de edad.</param>
+            <param name="Roles">Códigos de rol.</param>
+            <param name="Permissions">Permisos efectivos.</param>
+            <param name="AuthenticationMethods">Métodos de autenticación.</param>
+            <param name="Labels">Etiquetas del caso que cubre.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.Persona.#ctor(System.String,System.String,System.String,System.String,System.Boolean,System.Boolean,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String})">
+            <summary>
+            Persona ficticia del mock (solo desarrollo y pruebas).
+            </summary>
+            <param name="Key">Clave estable del fixture (por ejemplo, <c>coach.ana</c>).</param>
+            <param name="UserId">Identificador opaco y estable.</param>
+            <param name="DisplayName">Nombre visible ficticio.</param>
+            <param name="Email">Correo ficticio.</param>
+            <param name="EmailVerified">Estado de verificación del correo.</param>
+            <param name="PhoneVerified">Estado de verificación del teléfono.</param>
+            <param name="Status">Estado: <c>active</c>, <c>inactive</c> o <c>locked</c>.</param>
+            <param name="IsMinor">Indica si es menor de edad.</param>
+            <param name="Roles">Códigos de rol.</param>
+            <param name="Permissions">Permisos efectivos.</param>
+            <param name="AuthenticationMethods">Métodos de autenticación.</param>
+            <param name="Labels">Etiquetas del caso que cubre.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.Key">
+            <summary>Clave estable del fixture (por ejemplo, <c>coach.ana</c>).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.UserId">
+            <summary>Identificador opaco y estable.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.DisplayName">
+            <summary>Nombre visible ficticio.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.Email">
+            <summary>Correo ficticio.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.EmailVerified">
+            <summary>Estado de verificación del correo.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.PhoneVerified">
+            <summary>Estado de verificación del teléfono.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.Status">
+            <summary>Estado: <c>active</c>, <c>inactive</c> o <c>locked</c>.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.IsMinor">
+            <summary>Indica si es menor de edad.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.Roles">
+            <summary>Códigos de rol.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.Permissions">
+            <summary>Permisos efectivos.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.AuthenticationMethods">
+            <summary>Métodos de autenticación.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.Persona.Labels">
+            <summary>Etiquetas del caso que cubre.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.PersonaList">
+            <summary>
+            Página de personas del mock.
+            </summary>
+            <param name="FixtureVersion">Versión del conjunto de fixtures.</param>
+            <param name="Items">Personas.</param>
+            <param name="Page">Número de página.</param>
+            <param name="PageSize">Tamaño de página.</param>
+            <param name="Total">Total de personas.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.PersonaList.#ctor(System.String,System.Collections.Generic.IReadOnlyList{G1.Identity.Client.Models.Persona},System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Página de personas del mock.
+            </summary>
+            <param name="FixtureVersion">Versión del conjunto de fixtures.</param>
+            <param name="Items">Personas.</param>
+            <param name="Page">Número de página.</param>
+            <param name="PageSize">Tamaño de página.</param>
+            <param name="Total">Total de personas.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PersonaList.FixtureVersion">
+            <summary>Versión del conjunto de fixtures.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PersonaList.Items">
+            <summary>Personas.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PersonaList.Page">
+            <summary>Número de página.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PersonaList.PageSize">
+            <summary>Tamaño de página.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.PersonaList.Total">
+            <summary>Total de personas.</summary>
+        </member>
+        <member name="T:G1.Identity.Client.Models.G1Problem">
+            <summary>
+            Error de la API de identidad (<c>application/problem+json</c>, RFC 9457).
+            </summary>
+            <param name="Type">URI del tipo de error.</param>
+            <param name="Title">Título legible.</param>
+            <param name="Status">Código HTTP.</param>
+            <param name="Detail">Detalle legible.</param>
+            <param name="Instance">Ruta de la petición.</param>
+            <param name="Code">Código estable (ver <see cref="T:G1.Identity.Client.G1ErrorCodes"/>).</param>
+            <param name="TraceId">Identificador de traza.</param>
+            <param name="Errors">Errores por campo, cuando es seguro exponerlos.</param>
+        </member>
+        <member name="M:G1.Identity.Client.Models.G1Problem.#ctor(System.String,System.String,System.Int32,System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String[]})">
+            <summary>
+            Error de la API de identidad (<c>application/problem+json</c>, RFC 9457).
+            </summary>
+            <param name="Type">URI del tipo de error.</param>
+            <param name="Title">Título legible.</param>
+            <param name="Status">Código HTTP.</param>
+            <param name="Detail">Detalle legible.</param>
+            <param name="Instance">Ruta de la petición.</param>
+            <param name="Code">Código estable (ver <see cref="T:G1.Identity.Client.G1ErrorCodes"/>).</param>
+            <param name="TraceId">Identificador de traza.</param>
+            <param name="Errors">Errores por campo, cuando es seguro exponerlos.</param>
+        </member>
+        <member name="P:G1.Identity.Client.Models.G1Problem.Type">
+            <summary>URI del tipo de error.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.G1Problem.Title">
+            <summary>Título legible.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.G1Problem.Status">
+            <summary>Código HTTP.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.G1Problem.Detail">
+            <summary>Detalle legible.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.G1Problem.Instance">
+            <summary>Ruta de la petición.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.G1Problem.Code">
+            <summary>Código estable (ver <see cref="T:G1.Identity.Client.G1ErrorCodes"/>).</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.G1Problem.TraceId">
+            <summary>Identificador de traza.</summary>
+        </member>
+        <member name="P:G1.Identity.Client.Models.G1Problem.Errors">
+            <summary>Errores por campo, cuando es seguro exponerlos.</summary>
+        </member>
+        <member name="T:Microsoft.Extensions.DependencyInjection.G1IdentityServiceCollectionExtensions">
+            <summary>
+            Registro de la autenticación y del cliente de G1 en la API de un módulo consumidor.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.G1IdentityServiceCollectionExtensions.AddG1Authentication(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration,System.String)">
+            <summary>
+            Valida los access tokens de G1 (firma con JWKS, emisor, audiencia y caducidad) como esquema por defecto
+            <see cref="F:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme"/>, sin renombrar claims (<c>sub</c>, <c>roles</c>, <c>permissions</c>).
+            </summary>
+            <param name="services">Servicios de la aplicación.</param>
+            <param name="configuration">Configuración que contiene la sección <paramref name="sectionName"/>.</param>
+            <param name="sectionName">Nombre de la sección; por defecto, <c>G1Identity</c>.</param>
+            <returns>El builder de autenticación para añadir más esquemas.</returns>
+            <exception cref="T:System.InvalidOperationException">Falta <c>Authority</c> o <c>Audience</c>.</exception>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.G1IdentityServiceCollectionExtensions.AddG1Authentication(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{G1.Identity.Client.G1IdentityOptions})">
+            <summary>
+            Valida los access tokens de G1 como esquema por defecto, con configuración por código.
+            </summary>
+            <param name="services">Servicios de la aplicación.</param>
+            <param name="configure">Configura <see cref="T:G1.Identity.Client.G1IdentityOptions"/>.</param>
+            <returns>El builder de autenticación para añadir más esquemas.</returns>
+            <exception cref="T:System.InvalidOperationException">Falta <c>Authority</c> o <c>Audience</c>.</exception>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.G1IdentityServiceCollectionExtensions.AddG1IdentityClient(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration,System.String)">
+            <summary>
+            Registra <see cref="T:G1.Identity.Client.IG1IdentityClient"/> apuntando a <c>G1Identity:Authority</c>.
+            Encadena <see cref="M:G1.Identity.Client.G1IdentityClientBuilderExtensions.ForwardCurrentUserAccessToken(Microsoft.Extensions.DependencyInjection.IHttpClientBuilder)"/> para llamar en nombre del usuario.
+            </summary>
+            <param name="services">Servicios de la aplicación.</param>
+            <param name="configuration">Configuración que contiene la sección <paramref name="sectionName"/>.</param>
+            <param name="sectionName">Nombre de la sección; por defecto, <c>G1Identity</c>.</param>
+            <returns>El builder del cliente HTTP.</returns>
+            <exception cref="T:System.InvalidOperationException">Falta <c>Authority</c>.</exception>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.G1IdentityServiceCollectionExtensions.AddG1IdentityClient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Uri)">
+            <summary>Registra <see cref="T:G1.Identity.Client.IG1IdentityClient"/> apuntando a la URL indicada.</summary>
+            <param name="services">Servicios de la aplicación.</param>
+            <param name="authority">URL del emisor de G1.</param>
+            <returns>El builder del cliente HTTP.</returns>
+        </member>
+    </members>
+</doc>

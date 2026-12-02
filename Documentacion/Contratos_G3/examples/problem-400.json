@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Solicitud inválida",
+  "status": 400,
+  "detail": "Revisa los campos de la solicitud.",
+  "instance": "/api/v1/socios/pagos",
+  "code": "SOLICITUD_INVALIDA"
+}

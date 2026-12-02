@@ -21,6 +21,12 @@ public sealed class Aviso
     /// <summary>Solo se rellena cuando Origen == AvisoOrigen.FuenteConselleria.</summary>
     public string? FuenteExternaId { get; init; }
 
+    /// <summary>URL oficial verificada cuando el aviso procede de la Conselleria (acuerdo G4).</summary>
+    public string? UrlFuenteOficial { get; init; }
+
+    /// <summary>Fecha y hora de comprobación contra el canal oficial de la Conselleria.</summary>
+    public DateTimeOffset? ComprobadoEn { get; init; }
+
     /// <summary>
     /// Obligatoria para avisos derivados de eventos (evento_g2, evento_g3).
     /// Única por (Origen, ClaveIdempotencia) en la persistencia de G4.
@@ -97,7 +103,10 @@ public sealed class Aviso
         IReadOnlyCollection<string>? userIdsDestino,
         IReadOnlyCollection<string>? ambitosDestino,
         DateTimeOffset? expiraEn,
-        DateTimeOffset ahora)
+        DateTimeOffset ahora,
+        bool esFuenteConselleria = false,
+        string? urlFuenteOficial = null,
+        DateTimeOffset? comprobadoEn = null)
     {
         var camposInvalidos = new List<string>();
 
@@ -148,6 +157,21 @@ public sealed class Aviso
             }
         }
 
+        if (esFuenteConselleria)
+        {
+            if (string.IsNullOrWhiteSpace(urlFuenteOficial) ||
+                !Uri.TryCreate(urlFuenteOficial.Trim(), UriKind.Absolute, out var uri) ||
+                !string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+            {
+                camposInvalidos.Add("urlFuenteOficial");
+            }
+
+            if (!comprobadoEn.HasValue)
+            {
+                camposInvalidos.Add("comprobadoEn");
+            }
+        }
+
         return camposInvalidos;
     }
 
@@ -166,7 +190,10 @@ public sealed class Aviso
         IReadOnlyList<string>? userIdsDestino,
         IReadOnlyList<string>? ambitosDestino,
         DateTimeOffset creadoEn,
-        DateTimeOffset? expiraEn)
+        DateTimeOffset? expiraEn,
+        bool esFuenteConselleria = false,
+        string? urlFuenteOficial = null,
+        DateTimeOffset? comprobadoEn = null)
     {
         var errores = ValidarCreacionManual(
             titulo,
@@ -177,7 +204,10 @@ public sealed class Aviso
             userIdsDestino,
             ambitosDestino,
             expiraEn,
-            creadoEn);
+            creadoEn,
+            esFuenteConselleria,
+            urlFuenteOficial,
+            comprobadoEn);
 
         if (errores.Count > 0)
         {
@@ -192,8 +222,10 @@ public sealed class Aviso
             Mensaje = mensaje.Trim(),
             Prioridad = prioridad,
             Tipo = tipo,
-            Origen = AvisoOrigen.Manual,
+            Origen = esFuenteConselleria ? AvisoOrigen.FuenteConselleria : AvisoOrigen.Manual,
             FuenteExternaId = null,
+            UrlFuenteOficial = esFuenteConselleria ? urlFuenteOficial?.Trim() : null,
+            ComprobadoEn = esFuenteConselleria ? comprobadoEn : null,
             ClaveIdempotencia = null,
             RolesDestino = (rolesDestino ?? []).Where(r => !string.IsNullOrWhiteSpace(r)).Distinct(StringComparer.OrdinalIgnoreCase).ToArray(),
             UserIdsDestino = (userIdsDestino ?? []).Where(u => !string.IsNullOrWhiteSpace(u)).Distinct(StringComparer.Ordinal).ToArray(),

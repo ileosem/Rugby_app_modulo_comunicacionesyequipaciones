@@ -1,0 +1,21 @@
+Buenas! Desde G3 - Socios y Cuotas proponemos esta configuración para registrar nuestro cliente:
+
+- client_id: g3-web (frontend PC y PWA).
+- Tipo: público; token_endpoint_auth_method=none, sin secreto en el navegador.
+- Audiencia de nuestra API: socios-api.
+- Scopes iniciales: openid profile socios.api.
+- Scope nuevo solicitado: socios.api asociado al recurso/audiencia socios-api.
+- redirect_uri de desarrollo: https://localhost:5173/auth/callback
+- post_logout_redirect_uri: https://localhost:5173/auth/logout-callback
+- Origen de desarrollo OAuth: https://localhost:5173
+- Producción: dominio todavía pendiente; lo comunicaremos antes de registrar las URL finales.
+
+Integración prevista: OpenID Connect Authorization Code + PKCE S256. El frontend está preparado con oidc-client-ts y nuestra API .NET validará access tokens con emisor, audiencia socios-api, expiración y scope socios.api. La autorización de socios/cuotas/pagos y propiedad de recursos se comprueba en G3. Un token cuya única audiencia sea identity-api no sirve para nuestra API.
+
+Solicitaríamos email si se utiliza el correo; identity.api para las llamadas protegidas a G1 que acordemos; y offline_access si habilitáis renovación con refresh tokens protegidos mediante rotación. No se solicitan como requisito inicial sin necesidad funcional.
+
+Necesitamos que nos confirméis el issuer/discovery, formato del access token y validación (JWKS si es JWT firmado), nombres de claims de roles/permisos, correspondencia entre sub y userId y soporte CORS para el origen indicado. También el contrato para verificar identidades antes de crear membresías.
+
+El contrato OpenAPI, los DTO y el mock local de G3 están preparados para compartir. El modo demo usa HTTP local y usuarios ficticios propios, separados de OAuth. Las URL HTTPS anteriores están previstas en el frontend, pendientes de certificado local y registro en vuestro servidor. Si todo se compone en el frontend común, coordinamos si se reutiliza el cliente compartido.
+
+Gracias!

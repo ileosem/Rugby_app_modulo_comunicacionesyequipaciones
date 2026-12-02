@@ -15,7 +15,7 @@
     <div style="font-size:15pt;">Comunicaciones y Equipaciones · del 25 de noviembre al 22 de diciembre de 2026</div>
   </div>
   <table class="meta">
-    <tr><td><b>Fecha:</b></td><td>30 de noviembre de 2026 (actualizado al cierre del Sprint 0)</td></tr>
+    <tr><td><b>Fecha:</b></td><td>2 de diciembre de 2026 (actualizado con acuerdos G1–G4, JWT/clientes REST, 32/32 tests y Parte I DCU)</td></tr>
     <tr><td><b>Integrantes (5):</b></td><td><b>Irene</b> (Scrum Master), <b>Carlota</b>, <b>Juan Carlos</b>, <b>Giorgia</b> y <b>Nicolás</b></td></tr>
     <tr><td><b>Arquitectura:</b></td><td>Base de datos propia + API REST propia por módulo + paquetes <b>NuGet</b> para compartir contratos y clientes entre módulos</td></tr>
     <tr><td><b>Entrega 15 de diciembre:</b></td><td><b>Documento de DCU</b> («Prototipo del Club de Rugby…» en <b>Word o PDF</b>) + hito técnico de las 3 capas de G4 listas</td></tr>
@@ -42,23 +42,29 @@
 </ol>
 
 <!-- ======================= 1 ======================= -->
-<div class="box ok"><b>Estado a 30/11/2026 — Sprint 0 de contratos y mocks COMPLETADO:</b>
+<div class="box ok"><b>Estado real a 02/12/2026 — Base, US2, Contratos G1–G4 y Acuerdos de Integración COMPLETADOS:</b>
 <ul>
-  <li><span class="tag t-ok">HECHO</span> Repositorio Git creado y <b>.NET 10.0.404</b> instalado.</li>
-  <li><span class="tag t-ok">HECHO</span> Dependencias alineadas con G1, G2 y G3; <code>specs/001-comunicacion-equipaciones/</code> actualizadas a roles comunes, <code>/api/v1/</code> y <code>application/problem+json</code>.</li>
-  <li><span class="tag t-ok">HECHO</span> Contratos y mocks de G4 publicados en <code>Documentacion/Contratos_G4/</code> (<code>openapi-g4.json</code>, <code>examples-g4.zip</code> y <code>ValenciaRugby.G4.Contracts.1.0.0.nupkg</code>) y contratos de G2 recibidos en <code>Documentacion/Contratos_G2/</code>.</li>
-  <li><span class="tag t-ok">HECHO (Juan Carlos · 1 dic)</span> Módulo de Avisos y Eventos (US2): entidad <code>Aviso.cs</code>, contratos/fixtures/adaptador en memoria y manejador idempotente G2/G3, API <code>AvisosEndpoints.cs</code>, tests xUnit (<code>AvisosReadTests</code>, <code>AvisosCreateTests</code>, <code>AvisoSourceAndIdempotencyTests</code> unificando T031+T038), pantalla <code>NoticeCenter.tsx</code> y texto de Sec. 7 (7.1–7.3, 7.5) en <code>Trabajo academico 2.docx</code> (pendiente de enlazar al <code>DbContext</code> de Carlota, <code>apiClient</code> de Nicolás y capturas el 12 dic).</li>
-  <li><span class="tag t-pend">SIGUIENTE (1 dic)</span> Crear esqueletos <code>backend/</code> y <code>frontend/</code>, Base de Datos (1–4 dic) y avanzar el resto de <code>Trabajo academico 2.docx</code> (DCU).</li>
+  <li><span class="tag t-ok">HECHO (Irene · 25 nov–2 dic)</span> Repositorio Git creado, <b>.NET 10.0.404</b> instalado y contratos de los 4 grupos guardados en <code>Documentacion/Contratos_G1/</code>, <code>Contratos_G2/</code>, <code>Contratos_G3/</code> y <code>Contratos_G4/</code>.</li>
+  <li><span class="tag t-ok">HECHO (Irene · 1 dic)</span> Solución <code>backend/ValenciaRugby.G4.sln</code>, <b>BD con EF Core + SQLite</b> (<code>ComunicacionEquipacionesDbContext</code> + <code>EfAvisoRepository</code>), <code>Program.cs</code> + Swagger, <code>ApiErrorMiddleware</code>, <code>MockInfraestructuraClient</code>, <code>AuthorizationPolicies</code> y <code>FoundationContractTests</code>.</li>
+  <li><span class="tag t-ok">HECHO (Juan Carlos · 1 dic)</span> Módulo de Avisos y Eventos (US2): <code>Aviso.cs</code>, eventos G2/G3 idempotentes (<code>EventContracts.cs</code>, <code>EventNoticeHandler.cs</code>, <code>EventTransportAdapter.cs</code>), <code>AvisosEndpoints.cs</code>, tests xUnit, <code>NoticeCenter.tsx</code> y texto de Sec. 7 (7.1–7.3, 7.5) en <code>Trabajo academico 2.docx</code>.</li>
+  <li><span class="tag t-ok">HECHO (Irene · 2 dic)</span> Implementación completa de los acuerdos de <code>G4.md</code> (v1.1): validación JWT RS256/JWKS (<code>JwtTokenValidator.cs</code>, <code>JwtInfraestructuraClient.cs</code>), CORS exacto, políticas para <code>communications_staff</code>/<code>kit_staff</code>, verificación oficial Conselleria (<code>urlFuenteOficial</code> + <code>comprobadoEn</code>), proveedor <code>g4-service</code> (<code>ServiceTokenProvider.cs</code>), clientes REST G2/G3/G1 (<code>G2DeportivaClient.cs</code>, <code>G3SociosClient.cs</code>, <code>G1ContactsClient.cs</code>), <code>IntegrationSyncService.cs</code>, config PKCE <code>g4-web</code> (<code>oidcConfig.ts</code>), <b>32/32 tests en verde</b> (24 contrato + 8 integración) y <b>Introducción + Parte I (Sec. 1–5)</b> de <code>Trabajo academico 2_actualizado.docx</code>.</li>
+  <li><span class="tag t-pend">FALTA POR HACER (en orden)</span>
+    <b>1º)</b> <b>Nicolás:</b> completar <code>frontend/</code> (React+TS+Vite+Playwright), diseño (4 temas), <code>apiClient.ts</code>, pantallas públicas (Noticias, «Quiero unirme») y conectar <code>NoticeCenter.tsx</code> + <code>oidcConfig.ts</code>.<br>
+    <b>2º)</b> <b>Carlota:</b> añadir tablas <code>Noticia</code>/<code>SolicitudContacto</code> al <code>DbContext</code> + migraciones EF Core + endpoints/pantallas de Noticias, Contacto y Admin + Sec. 6 DCU.<br>
+    <b>3º)</b> <b>Giorgia:</b> añadir tablas, endpoints y pantallas de Equipaciones e Incidencias + Sec. 8 DCU.<br>
+    <b>4º)</b> <b>Todos (hasta 15 dic):</b> completar Sec. 6, 8–13 y Anexos de <code>Trabajo academico 2_actualizado.docx</code> con capturas reales, pruebas con 3–5 usuarios y test WCAG.<br>
+    <b>5º)</b> <b>14–22 dic:</b> conectar G1/G2/G3 reales mediante variables de entorno, pruebas E2E y entrega final.
+  </li>
 </ul></div>
 
 <h2 id="sec-1">1. Punto de partida y arquitectura</h2>
 <div class="kpis">
   <div class="kpi"><b>100 %</b><span>Análisis y diseño hechos</span></div>
-  <div class="kpi"><b>0 / 69</b><span>Tareas de código hechas</span></div>
-  <div class="kpi"><b>5</b><span>Personas (45–47 h c/u)</span></div>
+  <div class="kpi"><b>~26 / 69</b><span>Tareas hechas (Irene y JC)</span></div>
+  <div class="kpi"><b>32 / 32</b><span>Tests xUnit en verde</span></div>
   <div class="kpi"><b>15 dic</b><span>Entrega 3 capas + Doc DCU</span></div>
 </div>
-<p>Todo el análisis y el diseño de G4 está terminado (ver <code>01_Informe_Estado_Proyecto_G4.pdf</code>). Falta <b>toda la implementación</b> (no existen <code>backend/</code> ni <code>frontend/</code>) y completar la memoria de la asignatura <b>Diseño Centrado en el Usuario (DCU)</b>.</p>
+<p>Todo el análisis y el diseño de G4 están terminados (ver <code>01_Informe_Estado_Proyecto_G4.pdf</code>). <b>El repositorio Git, la base del backend (.NET 10 + EF Core), US2 (Avisos/Eventos), los contratos G1–G4 y la integración OIDC/REST ya están implementados y probados</b> por Irene y Juan Carlos. Queda pendiente completar las funcionalidades de Noticias/Contacto (Carlota), Equipaciones/Incidencias (Giorgia), el frontend completo (Nicolás) y terminar la memoria de <b>DCU</b>.</p>
 
 <div class="box danger"><b>Cumplimiento obligatorio de la Constitución (v1.4.0):</b> todo el equipo debe usar exactamente el stack oficial (<b>.NET 10 / C# 14 Minimal APIs</b>, <b>EF Core</b>, <b>OAuth 2.0 Bearer</b>, <b>OpenAPI/Swagger</b>, <b>React + TypeScript</b>, <b>xUnit</b>, <b>Playwright</b>) y trabajar según sus reglas: contrato antes que código, BD propia sin leer tablas de otros grupos, validación de permisos en servidor, sistema de diseño común en los 4 temas (WCAG 2.1 AA), estados de carga/vacío/éxito/error en español y cero secretos o datos personales reales.</div>
 

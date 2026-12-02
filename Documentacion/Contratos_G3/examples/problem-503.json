@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Integración no disponible",
+  "status": 503,
+  "detail": "No se ha acordado o no está disponible el contrato de consulta de identidades de G1.",
+  "instance": "/api/v1/socios/pagos",
+  "code": "IDENTIDAD_NO_DISPONIBLE"
+}

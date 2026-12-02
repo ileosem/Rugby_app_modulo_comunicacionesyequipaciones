@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:g3:cuota-vence:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "eventId",
+    "userId",
+    "fecha"
+  ],
+  "description": "Payload compatible con CuotaVenceV1 de G4. userId identifica al destinatario resuelto por el emisor. No se resuelven tutores mientras el vínculo y sus permisos no estén acordados. Transporte y regla temporal pendientes."
+}

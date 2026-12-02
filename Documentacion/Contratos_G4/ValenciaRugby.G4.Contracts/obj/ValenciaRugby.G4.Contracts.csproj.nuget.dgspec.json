@@ -10,11 +10,11 @@
         "projectUniqueName": "C:\\Users\\irene\\Documents\\UNI3.4\\RUGBY-APP\\Documentacion\\Contratos_G4\\ValenciaRugby.G4.Contracts\\ValenciaRugby.G4.Contracts.csproj",
         "projectName": "ValenciaRugby.G4.Contracts",
         "projectPath": "C:\\Users\\irene\\Documents\\UNI3.4\\RUGBY-APP\\Documentacion\\Contratos_G4\\ValenciaRugby.G4.Contracts\\ValenciaRugby.G4.Contracts.csproj",
-        "packagesPath": "C:\\Users\\irene\\.gemini\\antigravity\\brain\\bcb630d3-a80a-4190-996a-02de657150fc\\scratch\\dotnet_home\\pkgs",
+        "packagesPath": "C:\\Users\\irene\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\irene\\Documents\\UNI3.4\\RUGBY-APP\\Documentacion\\Contratos_G4\\ValenciaRugby.G4.Contracts\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\irene\\.gemini\\antigravity\\brain\\bcb630d3-a80a-4190-996a-02de657150fc\\scratch\\dotnet_home\\appdata\\NuGet\\NuGet.Config"
+          "C:\\Users\\irene\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
