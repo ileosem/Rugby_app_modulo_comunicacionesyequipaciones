@@ -300,7 +300,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
       aria-labelledby={headingId}
       style={{
         backgroundColor: "var(--surface)",
-        color: "var(--text)",
+        color: "var(--ink)",
         padding: "1rem",
         maxWidth: "48rem",
         margin: "0 auto",
@@ -315,7 +315,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
           justifyContent: "space-between",
           gap: "0.75rem",
           marginBottom: "1rem",
-          borderBottom: "1px solid var(--border)",
+          borderBottom: "1px solid var(--line)",
           paddingBottom: "0.75rem",
         }}
       >
@@ -354,7 +354,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
                   padding: "0 5px",
                   borderRadius: "999px",
                   backgroundColor: "var(--accent)",
-                  color: "var(--text)",
+                  color: "var(--ink)",
                   fontSize: "0.75rem",
                   fontWeight: 700,
                   display: "inline-flex",
@@ -370,7 +370,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
             <h1 id={headingId} style={{ margin: 0, fontSize: "1.35rem" }}>
               Centro de avisos
             </h1>
-            <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--text-muted)" }}>
+            <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--muted)" }}>
               Avisos segmentados para tu perfil y alertas urgentes del club
             </p>
           </div>
@@ -385,9 +385,9 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
               minHeight: "44px",
               padding: "0.5rem 0.9rem",
               borderRadius: "10px",
-              border: "1px solid var(--border)",
-              backgroundColor: "var(--surface-alt)",
-              color: "var(--text)",
+              border: "1px solid var(--line)",
+              backgroundColor: "var(--app)",
+              color: "var(--ink)",
               cursor: "pointer",
               fontWeight: 600,
             }}
@@ -429,7 +429,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
             borderRadius: "16px",
             padding: "1rem 1.25rem",
             marginBottom: "1rem",
-            backgroundColor: "var(--surface-alt)",
+            backgroundColor: "var(--app)",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
@@ -437,7 +437,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
               [!] Aviso urgente vigente
             </strong>
             {activeUrgentPopup.expiraEn && (
-              <span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+              <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
                 Vigente hasta: {formatDate(activeUrgentPopup.expiraEn)}
               </span>
             )}
@@ -474,11 +474,11 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
           noValidate
           aria-label="Enviar nuevo aviso manual"
           style={{
-            border: "1px solid var(--border)",
+            border: "1px solid var(--line)",
             borderRadius: "16px",
             padding: "1rem",
             marginBottom: "1.25rem",
-            backgroundColor: "var(--surface-alt)",
+            backgroundColor: "var(--app)",
             display: "grid",
             gap: "0.75rem",
           }}
@@ -496,7 +496,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
               onChange={(e) => setTitulo(e.target.value)}
               aria-invalid={Boolean(formErrors.titulo)}
               aria-describedby={formErrors.titulo ? "err-titulo" : undefined}
-              style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--border)" }}
+              style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--line)" }}
             />
             {formErrors.titulo && (
               <p id="err-titulo" role="alert" style={{ color: "var(--danger)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
@@ -516,7 +516,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
               onChange={(e) => setMensaje(e.target.value)}
               aria-invalid={Boolean(formErrors.mensaje)}
               aria-describedby={formErrors.mensaje ? "err-mensaje" : undefined}
-              style={{ width: "100%", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--border)" }}
+              style={{ width: "100%", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--line)" }}
             />
             {formErrors.mensaje && (
               <p id="err-mensaje" role="alert" style={{ color: "var(--danger)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
@@ -534,7 +534,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
                 id="aviso-prioridad"
                 value={prioridad}
                 onChange={(e) => setPrioridad(e.target.value as AvisoPrioridad)}
-                style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--border)" }}
+                style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--line)" }}
               >
                 <option value="informativa">Informativa</option>
                 <option value="importante">Importante</option>
@@ -550,7 +550,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
                 id="aviso-tipo"
                 value={tipo}
                 onChange={(e) => setTipo(e.target.value as AvisoTipo)}
-                style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--border)" }}
+                style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--line)" }}
               >
                 <option value="general">General</option>
                 <option value="cambio_campo">Cambio de campo (Conselleria / manual)</option>
@@ -573,9 +573,9 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
               onChange={(e) => setDestinatariosTexto(e.target.value)}
               aria-invalid={Boolean(formErrors.destinatarios)}
               aria-describedby={formErrors.destinatarios ? "err-dest" : "help-dest"}
-              style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--border)" }}
+              style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--line)" }}
             />
-            <p id="help-dest" style={{ margin: "0.25rem 0 0", fontSize: "0.8rem", color: "var(--text-muted)" }}>
+            <p id="help-dest" style={{ margin: "0.25rem 0 0", fontSize: "0.8rem", color: "var(--muted)" }}>
               Canal implementado en v1: notificación en la app. Estimación automática de colectivos y WhatsApp quedan como diseño futuro.
             </p>
             {formErrors.destinatarios && (
@@ -596,7 +596,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
               onChange={(e) => setExpiraEn(e.target.value)}
               aria-invalid={Boolean(formErrors.expiraEn)}
               aria-describedby={formErrors.expiraEn ? "err-expira" : undefined}
-              style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--border)" }}
+              style={{ width: "100%", minHeight: "44px", padding: "0.5rem", borderRadius: "8px", border: "1px solid var(--line)" }}
             />
             {formErrors.expiraEn && (
               <p id="err-expira" role="alert" style={{ color: "var(--danger)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
@@ -611,7 +611,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
             </p>
           )}
           {formFeedback && (
-            <p role="status" aria-live="polite" style={{ color: "var(--success)", margin: 0, fontWeight: 600 }}>
+            <p role="status" aria-live="polite" style={{ color: "var(--ok)", margin: 0, fontWeight: 600 }}>
               {formFeedback}
             </p>
           )}
@@ -650,7 +650,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
             border: "1px solid var(--danger)",
             borderRadius: "12px",
             padding: "1rem",
-            backgroundColor: "var(--surface-alt)",
+            backgroundColor: "var(--app)",
           }}
         >
           <p style={{ margin: "0 0 0.75rem", color: "var(--danger)", fontWeight: 600 }}>
@@ -663,9 +663,9 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
               minHeight: "44px",
               padding: "0.5rem 1rem",
               borderRadius: "10px",
-              border: "1px solid var(--border)",
+              border: "1px solid var(--line)",
               backgroundColor: "var(--surface)",
-              color: "var(--text)",
+              color: "var(--ink)",
               cursor: "pointer",
             }}
           >
@@ -679,11 +679,11 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
         <div
           role="status"
           style={{
-            border: "1px dashed var(--border)",
+            border: "1px dashed var(--line)",
             borderRadius: "16px",
             padding: "1.5rem",
             textAlign: "center",
-            color: "var(--text-muted)",
+            color: "var(--muted)",
           }}
         >
           No tienes avisos {soloActivos ? "vigentes" : "registrados"} en este momento.
@@ -705,11 +705,11 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
               <li
                 key={aviso.id}
                 style={{
-                  border: "1px solid var(--border)",
+                  border: "1px solid var(--line)",
                   borderLeft: `5px solid ${meta.tokenVar}`,
                   borderRadius: "16px",
                   padding: "1rem",
-                  backgroundColor: "var(--surface-alt)",
+                  backgroundColor: "var(--app)",
                   opacity: expired ? 0.75 : 1,
                 }}
               >
@@ -728,7 +728,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
                     >
                       [{meta.icon}] {meta.label}
                     </span>
-                    <span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+                    <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
                       {ORIGEN_LABEL[aviso.origen]}
                     </span>
                     {expired && (
@@ -736,14 +736,14 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
                         style={{
                           fontSize: "0.78rem",
                           fontWeight: 700,
-                          color: "var(--text-muted)",
+                          color: "var(--muted)",
                         }}
                       >
                         (Caducado)
                       </span>
                     )}
                   </div>
-                  <time dateTime={aviso.creadoEn} style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+                  <time dateTime={aviso.creadoEn} style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
                     {formatDate(aviso.creadoEn)}
                   </time>
                 </div>
@@ -752,7 +752,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
                 <p style={{ margin: "0 0 0.75rem" }}>{aviso.mensaje}</p>
 
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
-                  <span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+                  <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
                     {aviso.expiraEn ? `Caduca: ${formatDate(aviso.expiraEn)}` : "Sin fecha de caducidad"}
                   </span>
                   {!isRead ? (
@@ -763,9 +763,9 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
                         minHeight: "44px",
                         padding: "0.4rem 0.85rem",
                         borderRadius: "10px",
-                        border: "1px solid var(--border)",
+                        border: "1px solid var(--line)",
                         backgroundColor: "var(--surface)",
-                        color: "var(--text)",
+                        color: "var(--ink)",
                         cursor: "pointer",
                         fontWeight: 600,
                       }}
@@ -773,7 +773,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
                       Marcar como leído
                     </button>
                   ) : (
-                    <span style={{ fontSize: "0.8rem", color: "var(--success)", fontWeight: 600 }}>
+                    <span style={{ fontSize: "0.8rem", color: "var(--ok)", fontWeight: 600 }}>
                       Leído
                     </span>
                   )}

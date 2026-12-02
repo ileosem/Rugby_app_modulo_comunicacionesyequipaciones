@@ -61,7 +61,7 @@ const MOCK_SOLICITUDES: SolicitudContactoItem[] = [
 const ESTADO_META: Record<SolicitudEstado, { label: string; icon: string; tokenVar: string }> = {
   recibida: { label: "Recibida", icon: "N", tokenVar: "var(--info)" },
   en_seguimiento: { label: "En seguimiento", icon: "~", tokenVar: "var(--accent)" },
-  cerrada: { label: "Cerrada", icon: "v", tokenVar: "var(--success)" },
+  cerrada: { label: "Cerrada", icon: "v", tokenVar: "var(--ok)" },
 };
 
 const INTERES_LABEL: Record<SolicitudInteres, string> = {
@@ -146,7 +146,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
         role="alert"
         style={{
           backgroundColor: "var(--surface)",
-          color: "var(--text)",
+          color: "var(--ink)",
           border: "1px solid var(--danger)",
           borderRadius: "16px",
           padding: "1.25rem",
@@ -201,7 +201,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
       aria-labelledby={headingId}
       style={{
         backgroundColor: "var(--surface)",
-        color: "var(--text)",
+        color: "var(--ink)",
         padding: "1rem",
         maxWidth: "56rem",
         margin: "0 auto",
@@ -215,7 +215,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
           alignItems: "center",
           gap: "0.75rem",
           marginBottom: "1rem",
-          borderBottom: "1px solid var(--border)",
+          borderBottom: "1px solid var(--line)",
           paddingBottom: "0.75rem",
         }}
       >
@@ -223,7 +223,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
           <h1 id={headingId} style={{ margin: 0, fontSize: "1.35rem" }}>
             Solicitudes de contacto («Quiero unirme»)
           </h1>
-          <p style={{ margin: "0.25rem 0 0", fontSize: "0.875rem", color: "var(--text-muted)" }}>
+          <p style={{ margin: "0.25rem 0 0", fontSize: "0.875rem", color: "var(--muted)" }}>
             Seguimiento interno exclusivo de administración: Recibida → En seguimiento → Cerrada.
           </p>
         </div>
@@ -242,9 +242,9 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                   minHeight: "44px",
                   padding: "0.45rem 0.85rem",
                   borderRadius: "10px",
-                  border: active ? "2px solid var(--brand)" : "1px solid var(--border)",
-                  backgroundColor: active ? "var(--brand)" : "var(--surface-alt)",
-                  color: active ? "var(--surface)" : "var(--text)",
+                  border: active ? "2px solid var(--brand)" : "1px solid var(--line)",
+                  backgroundColor: active ? "var(--brand)" : "var(--app)",
+                  color: active ? "var(--surface)" : "var(--ink)",
                   cursor: "pointer",
                   fontWeight: 600,
                 }}
@@ -261,13 +261,13 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
           role="status"
           aria-live="polite"
           style={{
-            color: "var(--success)",
+            color: "var(--ok)",
             fontWeight: 600,
             margin: "0 0 0.75rem",
             padding: "0.6rem 0.85rem",
             borderRadius: "10px",
-            border: "1px solid var(--success)",
-            backgroundColor: "var(--surface-alt)",
+            border: "1px solid var(--ok)",
+            backgroundColor: "var(--app)",
           }}
         >
           {actionFeedback}
@@ -284,7 +284,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
             padding: "0.6rem 0.85rem",
             borderRadius: "10px",
             border: "1px solid var(--danger)",
-            backgroundColor: "var(--surface-alt)",
+            backgroundColor: "var(--app)",
           }}
         >
           {actionError}
@@ -304,7 +304,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
             border: "1px solid var(--danger)",
             borderRadius: "12px",
             padding: "1rem",
-            backgroundColor: "var(--surface-alt)",
+            backgroundColor: "var(--app)",
           }}
         >
           <p style={{ margin: "0 0 0.75rem", color: "var(--danger)", fontWeight: 600 }}>
@@ -317,9 +317,9 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
               minHeight: "44px",
               padding: "0.5rem 1rem",
               borderRadius: "10px",
-              border: "1px solid var(--border)",
+              border: "1px solid var(--line)",
               backgroundColor: "var(--surface)",
-              color: "var(--text)",
+              color: "var(--ink)",
               cursor: "pointer",
             }}
           >
@@ -332,11 +332,11 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
         <div
           role="status"
           style={{
-            border: "1px dashed var(--border)",
+            border: "1px dashed var(--line)",
             borderRadius: "16px",
             padding: "1.5rem",
             textAlign: "center",
-            color: "var(--text-muted)",
+            color: "var(--muted)",
           }}
         >
           No hay solicitudes de contacto en este estado.
@@ -355,11 +355,11 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
               <li
                 key={item.id}
                 style={{
-                  border: "1px solid var(--border)",
+                  border: "1px solid var(--line)",
                   borderLeft: `5px solid ${meta.tokenVar}`,
                   borderRadius: "16px",
                   padding: "1rem",
-                  backgroundColor: "var(--surface-alt)",
+                  backgroundColor: "var(--app)",
                   display: "grid",
                   gap: "0.5rem",
                 }}
@@ -380,12 +380,12 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                       [{meta.icon}] {meta.label}
                     </span>
                     {item.interes && (
-                      <span style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+                      <span style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
                         Interés: {INTERES_LABEL[item.interes]}
                       </span>
                     )}
                   </div>
-                  <time dateTime={item.creadaEn} style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+                  <time dateTime={item.creadaEn} style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
                     Recibida: {formatDate(item.creadaEn)}
                   </time>
                 </div>
@@ -400,7 +400,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                 </div>
 
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
-                  <span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+                  <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
                     {item.actualizadaEn
                       ? `Última actualización: ${formatDate(item.actualizadaEn)} (${item.actualizadaPorUserId ?? "admin"})`
                       : "Pendiente de primera revisión"}
@@ -447,7 +447,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                   )}
 
                   {item.estado === "cerrada" && (
-                    <span style={{ fontSize: "0.82rem", color: "var(--success)", fontWeight: 700 }}>
+                    <span style={{ fontSize: "0.82rem", color: "var(--ok)", fontWeight: 700 }}>
                       Seguimiento finalizado
                     </span>
                   )}

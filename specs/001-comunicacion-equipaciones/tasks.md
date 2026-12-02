@@ -19,13 +19,13 @@ implemented and validated independently after the foundational phase.
 **Purpose**: Create the independent application/test roots and resolve project
 decisions that must not be silently selected by G4.
 
-- [ ] T001 Create the backend solution, .NET 10 API project, xUnit contract-test project and xUnit integration-test project in `backend/ValenciaRugby.G4.sln`, `backend/src/modules/comunicacion-equipaciones/ComunicacionEquipaciones.Api.csproj`, `backend/tests/contract/comunicacion-equipaciones/ComunicacionEquipaciones.ContractTests.csproj` and `backend/tests/integration/comunicacion-equipaciones/ComunicacionEquipaciones.IntegrationTests.csproj`
+- [x] T001 Create the backend solution, .NET 10 API project, xUnit contract-test project and xUnit integration-test project in `backend/ValenciaRugby.G4.sln`, `backend/src/modules/comunicacion-equipaciones/ComunicacionEquipaciones.Api.csproj`, `backend/tests/contract/comunicacion-equipaciones/ComunicacionEquipaciones.ContractTests.csproj` and `backend/tests/integration/comunicacion-equipaciones/ComunicacionEquipaciones.IntegrationTests.csproj`
 - [ ] T002 [P] Create the React/TypeScript PWA root, npm test scripts and Playwright configuration in `frontend/package.json`, `frontend/tsconfig.json` and `frontend/playwright.config.ts`
-- [ ] T003 [P] Create the G4 API, application, domain, integration, mock, persistence and validation folders under `backend/src/modules/comunicacion-equipaciones/` and contract/integration test folders under `backend/tests/`
+- [x] T003 [P] Create the G4 API, application, domain, integration, mock, persistence and validation folders under `backend/src/modules/comunicacion-equipaciones/` and contract/integration test folders under `backend/tests/`
 - [ ] T004 Research approved React/TypeScript build and PWA tooling candidates, coordinate the project decision and record alternatives/rationale in `specs/001-comunicacion-equipaciones/research.md` and `specs/001-comunicacion-equipaciones/plan.md` without adding a parallel design system
-- [ ] T005 Document deprecation behavior, migration plan and compatibility period for the agreed `/api/v1/` route-based REST versioning (with `application/problem+json` `g4.*` and `X-Correlation-ID`) in `specs/001-comunicacion-equipaciones/contracts/rest-api.md`, `specs/001-comunicacion-equipaciones/spec.md` and `specs/001-comunicacion-equipaciones/plan.md`
-- [ ] T006 Coordinate the EF Core relational provider decision and record provider, migration approach and rationale in `specs/001-comunicacion-equipaciones/research.md` and `specs/001-comunicacion-equipaciones/plan.md`
-- [ ] T007 [ALINEADO CON G2/G3] Confirm final `eventId` in `cuota.vence` (G3 resolves tutor `userId` for minors and emission timing), transport (HTTP/Service Bus/simulated) and title/priority mapping; update `specs/001-comunicacion-equipaciones/contracts/integration-events.md` and `specs/001-comunicacion-equipaciones/research.md`
+- [x] T005 Document deprecation behavior, migration plan and compatibility period for the agreed `/api/v1/` route-based REST versioning (with `application/problem+json` `g4.*` and `X-Correlation-ID`) in `specs/001-comunicacion-equipaciones/contracts/rest-api.md`, `specs/001-comunicacion-equipaciones/spec.md` and `specs/001-comunicacion-equipaciones/plan.md`
+- [x] T006 Coordinate the EF Core relational provider decision and record provider, migration approach and rationale in `specs/001-comunicacion-equipaciones/research.md` and `specs/001-comunicacion-equipaciones/plan.md`
+- [x] T007 [ALINEADO CON G2/G3] Confirm final `eventId` in `cuota.vence` (G3 resolves tutor `userId` for minors and emission timing), transport (HTTP/Service Bus/simulated) and title/priority mapping; update `specs/001-comunicacion-equipaciones/contracts/integration-events.md` and `specs/001-comunicacion-equipaciones/research.md`
 - [ ] T008 Obtain project/legal approval for contact-purpose notice and retention/deletion policy before real data collection, then document the decision in `specs/001-comunicacion-equipaciones/spec.md` and `specs/001-comunicacion-equipaciones/contracts/rest-api.md`
 - [ ] T009 Coordinate public-form abuse controls and the owner of the public web channel, then record the approved publication boundary in `specs/001-comunicacion-equipaciones/plan.md` and `specs/001-comunicacion-equipaciones/quickstart.md`
 
@@ -36,14 +36,14 @@ decisions that must not be silently selected by G4.
 **Purpose**: Establish reusable security, persistence, API and UI boundaries
 before implementing user stories.
 
-- [ ] T010 Configure the selected REST versioning strategy and OpenAPI documents in `backend/src/modules/comunicacion-equipaciones/Program.cs` and `backend/src/modules/comunicacion-equipaciones/api/OpenApiConfiguration.cs`
-- [ ] T011 Implement the stable error response and exception-to-error mapping from `contracts/rest-api.md` in `backend/src/modules/comunicacion-equipaciones/api/errors/ApiError.cs` and `backend/src/modules/comunicacion-equipaciones/api/errors/ApiErrorMiddleware.cs`
-- [ ] T012 Define the G1 OpenAPI/REST identity client boundary (sin NuGet de DTOs de G1, validando `aud` propia tras D-016), G2 scope client boundary and development/test-only mock guard in `backend/src/modules/comunicacion-equipaciones/integrations/infraestructura/IInfraestructuraClient.cs` and `backend/src/modules/comunicacion-equipaciones/mocks/MockInfraestructuraClient.cs`
-- [ ] T013 Implement server-side authorization policies using only the validated G1 context, never client-supplied role or `userId`, in `backend/src/modules/comunicacion-equipaciones/validation/AuthorizationPolicies.cs`
-- [ ] T014 Configure the EF Core `DbContext`, transaction boundary and migrations for the project-selected provider in `backend/src/modules/comunicacion-equipaciones/persistence/ComunicacionEquipacionesDbContext.cs`
+- [x] T010 Configure the selected REST versioning strategy and OpenAPI documents in `backend/src/modules/comunicacion-equipaciones/Program.cs` and `backend/src/modules/comunicacion-equipaciones/api/OpenApiConfiguration.cs`
+- [x] T011 Implement the stable error response and exception-to-error mapping from `contracts/rest-api.md` in `backend/src/modules/comunicacion-equipaciones/api/errors/ApiError.cs` and `backend/src/modules/comunicacion-equipaciones/api/errors/ApiErrorMiddleware.cs`
+- [x] T012 Define the G1 OpenAPI/REST identity client boundary (sin NuGet de DTOs de G1, validando `aud` propia tras D-016), G2 scope client boundary and development/test-only mock guard in `backend/src/modules/comunicacion-equipaciones/integrations/infraestructura/IInfraestructuraClient.cs` and `backend/src/modules/comunicacion-equipaciones/mocks/MockInfraestructuraClient.cs`
+- [x] T013 Implement server-side authorization policies using only the validated G1 context, never client-supplied role or `userId`, in `backend/src/modules/comunicacion-equipaciones/validation/AuthorizationPolicies.cs`
+- [x] T014 Configure the EF Core `DbContext`, transaction boundary and migrations for the project-selected provider in `backend/src/modules/comunicacion-equipaciones/persistence/ComunicacionEquipacionesDbContext.cs`
 - [ ] T015 [P] Implement the shared frontend API client and stable error-state mapping in `frontend/src/modules/comunicacion-equipaciones/api/apiClient.ts`
 - [ ] T016 Integrate the project-shared design-system provider and Spanish localization without local palette/theme duplication in `frontend/src/modules/comunicacion-equipaciones/ui/ModuleLayout.tsx` and `frontend/src/modules/comunicacion-equipaciones/i18n/es.json`
-- [ ] T017 Add foundational xUnit coverage for error shapes, unauthorized client identity claims and production mock exclusion in `backend/tests/contract/comunicacion-equipaciones/FoundationContractTests.cs`
+- [x] T017 Add foundational xUnit coverage for error shapes, unauthorized client identity claims and production mock exclusion in `backend/tests/contract/comunicacion-equipaciones/FoundationContractTests.cs`
 
 **Checkpoint**: Application roots, versioned API boundary, identity policies,
 provider configuration and shared UI integration are ready. Story work may use
@@ -62,18 +62,18 @@ identify correctable fields and unpublished/unknown news returns `404`.
 
 ### Tests for User Story 1
 
-- [ ] T018 [P] [US1] Add xUnit contract tests for public news listing, categories `general`, `base`, `senior`, pagination and invalid filters in `backend/tests/contract/comunicacion-equipaciones/NoticiasListTests.cs`
-- [ ] T019 [P] [US1] Add xUnit contract tests for published, unpublished and unknown news details in `backend/tests/contract/comunicacion-equipaciones/NoticiasDetailTests.cs`
-- [ ] T020 [P] [US1] Add xUnit contract tests for contact submission requiring adult contact name, at least one valid email/phone and `aceptaAvisoPrivacidad=true` in `backend/tests/contract/comunicacion-equipaciones/SolicitudContactoCreateTests.cs`
+- [x] T018 [P] [US1] Add xUnit contract tests for public news listing, categories `general`, `base`, `senior`, pagination and invalid filters in `backend/tests/contract/comunicacion-equipaciones/NoticiasListTests.cs`
+- [x] T019 [P] [US1] Add xUnit contract tests for published, unpublished and unknown news details in `backend/tests/contract/comunicacion-equipaciones/NoticiasDetailTests.cs`
+- [x] T020 [P] [US1] Add xUnit contract tests for contact submission requiring adult contact name, at least one valid email/phone and `aceptaAvisoPrivacidad=true` in `backend/tests/contract/comunicacion-equipaciones/SolicitudContactoCreateTests.cs`
 - [ ] T021 [P] [US1] Add Playwright coverage for public news filters, agenda CTA, valid form confirmation and invalid form errors in `frontend/tests/e2e/comunicacion-equipaciones/PublicNewsContact.spec.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T022 [P] [US1] Create `Noticia` with `categoria` restricted to `general`, `base`, `senior`, `tipo` restricted to `noticia`, `jornada_puertas_abiertas`, `acto_institucional`, and public visibility only when `publicada=true` in `backend/src/modules/comunicacion-equipaciones/domain/Noticia.cs`
-- [ ] T023 [P] [US1] Create `SolicitudContacto` with adult `nombreContacto`, email or phone required, optional `interes` in `general`, `base`, `senior`, `otro`, mandatory `aceptaAvisoPrivacidad=true`, and initial `estado=recibida` in `backend/src/modules/comunicacion-equipaciones/domain/SolicitudContacto.cs`
-- [ ] T024 [P] [US1] Add Spanish mock news for each category, a public event CTA, and synthetic valid/invalid contact payloads that contain no minor identifiers in `backend/src/modules/comunicacion-equipaciones/mocks/NoticiasAndContactFixtures.cs`
-- [ ] T025 [US1] Implement public `GET /api/v1/comunicacion/noticias` filtering/pagination and `GET /api/v1/comunicacion/noticias/{id}` visibility rules in `backend/src/modules/comunicacion-equipaciones/api/noticias/NoticiasEndpoints.cs`
-- [ ] T026 [US1] Implement `POST /api/v1/comunicacion/solicitudes-contacto` with explicit validation, confirmation and the approved anti-abuse controls; do not collect minor identifiers or enable real collection before T008-T009 gates in `backend/src/modules/comunicacion-equipaciones/api/solicitudes-contacto/SolicitudContactoEndpoints.cs`
+- [x] T022 [P] [US1] Create `Noticia` with `categoria` restricted to `general`, `base`, `senior`, `tipo` restricted to `noticia`, `jornada_puertas_abiertas`, `acto_institucional`, and public visibility only when `publicada=true` in `backend/src/modules/comunicacion-equipaciones/domain/Noticia.cs`
+- [x] T023 [P] [US1] Create `SolicitudContacto` with adult `nombreContacto`, email or phone required, optional `interes` in `general`, `base`, `senior`, `otro`, mandatory `aceptaAvisoPrivacidad=true`, and initial `estado=recibida` in `backend/src/modules/comunicacion-equipaciones/domain/SolicitudContacto.cs`
+- [x] T024 [P] [US1] Add Spanish mock news for each category, a public event CTA, and synthetic valid/invalid contact payloads that contain no minor identifiers in `backend/src/modules/comunicacion-equipaciones/mocks/NoticiasAndContactFixtures.cs`
+- [x] T025 [US1] Implement public `GET /api/v1/comunicacion/noticias` filtering/pagination and `GET /api/v1/comunicacion/noticias/{id}` visibility rules in `backend/src/modules/comunicacion-equipaciones/api/noticias/NoticiasEndpoints.cs`
+- [x] T026 [US1] Implement `POST /api/v1/comunicacion/solicitudes-contacto` with explicit validation, confirmation and the approved anti-abuse controls; do not collect minor identifiers or enable real collection before T008-T009 gates in `backend/src/modules/comunicacion-equipaciones/api/solicitudes-contacto/SolicitudContactoEndpoints.cs`
 - [ ] T027 [US1] Build mobile-first news list/detail cards, category filters, the «Quiero unirme» form and the route integration approved by the public-channel owner using shared design-system components in `frontend/src/modules/comunicacion-equipaciones/ui/NewsList.tsx`, `frontend/src/modules/comunicacion-equipaciones/ui/NewsDetail.tsx`, `frontend/src/modules/comunicacion-equipaciones/ui/ContactForm.tsx` and `frontend/src/modules/comunicacion-equipaciones/ui/PublicRoutes.tsx`
 - [ ] T028 [US1] Verify the independent public news and contact journey against `specs/001-comunicacion-equipaciones/quickstart.md` using `frontend/tests/e2e/comunicacion-equipaciones/PublicNewsContact.spec.ts`
 
@@ -93,19 +93,19 @@ handling without calling G2/G3 read APIs.
 
 ### Tests for User Story 2
 
-- [ ] T029 [P] [US2] Add xUnit tests for `GET /api/v1/comunicacion/avisos` covering authenticated recipient filtering, expiry, invalid context `401` and G1 outage `503` in `backend/tests/contract/comunicacion-equipaciones/AvisosReadTests.cs`
-- [ ] T030 [P] [US2] Add xUnit tests for manual notice creation by `coach`/`club_admin`, explicit recipients, urgent expiry and denied roles in `backend/tests/contract/comunicacion-equipaciones/AvisosCreateTests.cs`
-- [ ] T031 [P] [US2] Add xUnit integration tests for manual Conselleria `cambio_campo` notices (`origen=manual`), duplicate `(origen,eventId)` events creating one notice, and conflicting key reuse in `backend/tests/integration/comunicacion-equipaciones/AvisoSourceAndIdempotencyTests.cs`
+- [x] T029 [P] [US2] Add xUnit tests for `GET /api/v1/comunicacion/avisos` covering authenticated recipient filtering, expiry, invalid context `401` and G1 outage `503` in `backend/tests/contract/comunicacion-equipaciones/AvisosReadTests.cs`
+- [x] T030 [P] [US2] Add xUnit tests for manual notice creation by `coach`/`club_admin`, explicit recipients, urgent expiry and denied roles in `backend/tests/contract/comunicacion-equipaciones/AvisosCreateTests.cs`
+- [x] T031 [P] [US2] Add xUnit integration tests for manual Conselleria `cambio_campo` notices (`origen=manual`), duplicate `(origen,eventId)` events creating one notice, and conflicting key reuse in `backend/tests/integration/comunicacion-equipaciones/AvisoSourceAndIdempotencyTests.cs`
 
 ### Implementation for User Story 2
 
-- [ ] T032 [P] [US2] Create `Aviso` with `prioridad` in `informativa`, `importante`, `urgente`, origins `manual`, `fuente_conselleria`, `evento_g2`, `evento_g3`, and an origin-unique `claveIdempotencia` for event notices in `backend/src/modules/comunicacion-equipaciones/domain/Aviso.cs`
-- [ ] T033 [P] [US2] After T007 approves producer payloads, add DTOs and contract-faithful fixtures for the agreed v1 `evento.cambiado` and `cuota.vence` schemas in `backend/src/modules/comunicacion-equipaciones/integrations/events/EventContracts.cs` and `backend/src/modules/comunicacion-equipaciones/mocks/EventFixtures.cs`
-- [ ] T034 [US2] Implement the G1 REST client (identidad/sesión) and G2 scope REST client; G4 keeps Conselleria notices as manual creation in v1 (`origen=manual`) without calling Conselleria or G1 `/dependents` in Fase A in `backend/src/modules/comunicacion-equipaciones/integrations/infraestructura/InfraestructuraClient.cs`
-- [ ] T035 [US2] Implement the T007-approved event transport adapter and transport-neutral G2/G3 handlers that map explicit recipients and atomically persist `(origen,eventId)` with the notice; do not infer title/priority before the project mapping decision in `backend/src/modules/comunicacion-equipaciones/integrations/events/EventTransportAdapter.cs` and `backend/src/modules/comunicacion-equipaciones/integrations/events/EventNoticeHandler.cs`
-- [ ] T036 [US2] Implement authenticated notice reading and manual creation with role/scope checks, urgent expiry and explicit cohort `userIdsDestino` in `backend/src/modules/comunicacion-equipaciones/api/avisos/AvisosEndpoints.cs`
-- [ ] T037 [US2] Build the segmented notice center and urgent pop-up with accessible loading, empty, expired, success and error states in `frontend/src/modules/comunicacion-equipaciones/ui/NoticeCenter.tsx`
-- [ ] T038 [US2] Verify manual notices (including manual Conselleria field changes) and G2/G3 event idempotency against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/AvisoSourceAndIdempotencyTests.cs`
+- [x] T032 [P] [US2] Create `Aviso` with `prioridad` in `informativa`, `importante`, `urgente`, origins `manual`, `fuente_conselleria`, `evento_g2`, `evento_g3`, and an origin-unique `claveIdempotencia` for event notices in `backend/src/modules/comunicacion-equipaciones/domain/Aviso.cs`
+- [x] T033 [P] [US2] After T007 approves producer payloads, add DTOs and contract-faithful fixtures for the agreed v1 `evento.cambiado` and `cuota.vence` schemas in `backend/src/modules/comunicacion-equipaciones/integrations/events/EventContracts.cs` and `backend/src/modules/comunicacion-equipaciones/mocks/EventFixtures.cs`
+- [x] T034 [US2] Implement the G1 REST client (identidad/sesión) and G2 scope REST client; G4 keeps Conselleria notices as manual creation in v1 (`origen=manual`) without calling Conselleria or G1 `/dependents` in Fase A in `backend/src/modules/comunicacion-equipaciones/integrations/infraestructura/InfraestructuraClient.cs`
+- [x] T035 [US2] Implement the T007-approved event transport adapter and transport-neutral G2/G3 handlers that map explicit recipients and atomically persist `(origen,eventId)` with the notice; do not infer title/priority before the project mapping decision in `backend/src/modules/comunicacion-equipaciones/integrations/events/EventTransportAdapter.cs` and `backend/src/modules/comunicacion-equipaciones/integrations/events/EventNoticeHandler.cs`
+- [x] T036 [US2] Implement authenticated notice reading and manual creation with role/scope checks, urgent expiry and explicit cohort `userIdsDestino` in `backend/src/modules/comunicacion-equipaciones/api/avisos/AvisosEndpoints.cs`
+- [x] T037 [US2] Build the segmented notice center and urgent pop-up with accessible loading, empty, expired, success and error states in `frontend/src/modules/comunicacion-equipaciones/ui/NoticeCenter.tsx`
+- [x] T038 [US2] Verify manual notices (including manual Conselleria field changes) and G2/G3 event idempotency against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/AvisoSourceAndIdempotencyTests.cs`
 
 **Checkpoint**: Users see only notices authorized for their validated context;
 G2/G3 are consumed only through the versioned event contracts.
@@ -180,16 +180,16 @@ other profiles, private request data and the only valid sequence
 
 ### Tests for User Story 5
 
-- [ ] T056 [P] [US5] Add xUnit tests for `POST /api/v1/comunicacion/noticias` covering administrator creation, actor derivation and non-administrator `403` in `backend/tests/contract/comunicacion-equipaciones/NoticiasCreateTests.cs`
-- [ ] T057 [P] [US5] Add xUnit tests for contact-request listing and state changes, including administrator-only access, actor/time audit and `409` for invalid transitions in `backend/tests/contract/comunicacion-equipaciones/SolicitudContactoAdminTests.cs`
+- [x] T056 [P] [US5] Add xUnit tests for `POST /api/v1/comunicacion/noticias` covering administrator creation, actor derivation and non-administrator `403` in `backend/tests/contract/comunicacion-equipaciones/NoticiasCreateTests.cs`
+- [x] T057 [P] [US5] Add xUnit tests for contact-request listing and state changes, including administrator-only access, actor/time audit and `409` for invalid transitions in `backend/tests/contract/comunicacion-equipaciones/SolicitudContactoAdminTests.cs`
 
 ### Implementation for User Story 5
 
-- [ ] T058 [US5] Implement administrator-only `POST /api/v1/comunicacion/noticias`, derive `autorUserId` from G1 and validate the news schema in `backend/src/modules/comunicacion-equipaciones/api/noticias/NoticiasCreateEndpoint.cs`
-- [ ] T059 [US5] Implement administrator-only paginated `GET /api/v1/comunicacion/solicitudes-contacto` without exposing records to other profiles in `backend/src/modules/comunicacion-equipaciones/api/solicitudes-contacto/SolicitudContactoReadEndpoint.cs`
-- [ ] T060 [US5] Implement administrator-only `PATCH /api/v1/comunicacion/solicitudes-contacto/{id}/estado` allowing only `recibida` → `en_seguimiento` → `cerrada` and auditing actor/time in `backend/src/modules/comunicacion-equipaciones/api/solicitudes-contacto/SolicitudContactoStateEndpoint.cs`
-- [ ] T061 [US5] Build the administrator news form and private contact follow-up queue using shared design-system components and role-gated navigation in `frontend/src/modules/comunicacion-equipaciones/ui/AdminNewsForm.tsx` and `frontend/src/modules/comunicacion-equipaciones/ui/ContactRequestQueue.tsx`
-- [ ] T062 [US5] Verify administrator-only news/contact workflows and privacy boundaries against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/SolicitudContactoAdminTests.cs`
+- [x] T058 [US5] Implement administrator-only `POST /api/v1/comunicacion/noticias`, derive `autorUserId` from G1 and validate the news schema in `backend/src/modules/comunicacion-equipaciones/api/noticias/NoticiasCreateEndpoint.cs`
+- [x] T059 [US5] Implement administrator-only paginated `GET /api/v1/comunicacion/solicitudes-contacto` without exposing records to other profiles in `backend/src/modules/comunicacion-equipaciones/api/solicitudes-contacto/SolicitudContactoReadEndpoint.cs`
+- [x] T060 [US5] Implement administrator-only `PATCH /api/v1/comunicacion/solicitudes-contacto/{id}/estado` allowing only `recibida` → `en_seguimiento` → `cerrada` and auditing actor/time in `backend/src/modules/comunicacion-equipaciones/api/solicitudes-contacto/SolicitudContactoStateEndpoint.cs`
+- [x] T061 [US5] Build the administrator news form and private contact follow-up queue using shared design-system components and role-gated navigation in `frontend/src/modules/comunicacion-equipaciones/ui/AdminNewsForm.tsx` and `frontend/src/modules/comunicacion-equipaciones/ui/ContactRequestQueue.tsx`
+- [x] T062 [US5] Verify administrator-only news/contact workflows and privacy boundaries against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/SolicitudContactoAdminTests.cs`
 
 **Checkpoint**: Administrative writing and contact follow-up are auditable and
 restricted to `club_admin`.

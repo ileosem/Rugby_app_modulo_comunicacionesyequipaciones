@@ -98,7 +98,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
         role="alert"
         style={{
           backgroundColor: "var(--surface)",
-          color: "var(--text)",
+          color: "var(--ink)",
           border: "1px solid var(--danger)",
           borderRadius: "16px",
           padding: "1.25rem",
@@ -223,7 +223,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
       aria-labelledby={headingId}
       style={{
         backgroundColor: "var(--surface)",
-        color: "var(--text)",
+        color: "var(--ink)",
         padding: "1rem",
         maxWidth: "48rem",
         margin: "0 auto",
@@ -232,14 +232,14 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
       <header
         style={{
           marginBottom: "1rem",
-          borderBottom: "1px solid var(--border)",
+          borderBottom: "1px solid var(--line)",
           paddingBottom: "0.75rem",
         }}
       >
         <h1 id={headingId} style={{ margin: 0, fontSize: "1.35rem" }}>
           Gestión de noticias y actos del club
         </h1>
-        <p style={{ margin: "0.25rem 0 0", fontSize: "0.875rem", color: "var(--text-muted)" }}>
+        <p style={{ margin: "0.25rem 0 0", fontSize: "0.875rem", color: "var(--muted)" }}>
           Crea noticias, jornadas de puertas abiertas o actos institucionales para la web pública y la app móvil.
         </p>
       </header>
@@ -249,10 +249,10 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
         noValidate
         aria-label="Formulario para crear una noticia o acto institucional"
         style={{
-          border: "1px solid var(--border)",
+          border: "1px solid var(--line)",
           borderRadius: "16px",
           padding: "1rem",
-          backgroundColor: "var(--surface-alt)",
+          backgroundColor: "var(--app)",
           display: "grid",
           gap: "0.85rem",
         }}
@@ -275,9 +275,9 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
               minHeight: "44px",
               padding: "0.5rem",
               borderRadius: "8px",
-              border: "1px solid var(--border)",
+              border: "1px solid var(--line)",
               backgroundColor: "var(--surface)",
-              color: "var(--text)",
+              color: "var(--ink)",
             }}
           />
           {errors.titulo && (
@@ -305,9 +305,9 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
               minHeight: "44px",
               padding: "0.5rem",
               borderRadius: "8px",
-              border: "1px solid var(--border)",
+              border: "1px solid var(--line)",
               backgroundColor: "var(--surface)",
-              color: "var(--text)",
+              color: "var(--ink)",
             }}
           />
           {errors.resumen && (
@@ -332,9 +332,9 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
               width: "100%",
               padding: "0.5rem",
               borderRadius: "8px",
-              border: "1px solid var(--border)",
+              border: "1px solid var(--line)",
               backgroundColor: "var(--surface)",
-              color: "var(--text)",
+              color: "var(--ink)",
             }}
           />
           {errors.contenido && (
@@ -358,9 +358,9 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
                 minHeight: "44px",
                 padding: "0.5rem",
                 borderRadius: "8px",
-                border: "1px solid var(--border)",
+                border: "1px solid var(--line)",
                 backgroundColor: "var(--surface)",
-                color: "var(--text)",
+                color: "var(--ink)",
               }}
             >
               <option value="general">General (Club)</option>
@@ -382,9 +382,9 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
                 minHeight: "44px",
                 padding: "0.5rem",
                 borderRadius: "8px",
-                border: "1px solid var(--border)",
+                border: "1px solid var(--line)",
                 backgroundColor: "var(--surface)",
-                color: "var(--text)",
+                color: "var(--ink)",
               }}
             >
               <option value="noticia">Noticia</option>
@@ -411,12 +411,12 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
               minHeight: "44px",
               padding: "0.5rem",
               borderRadius: "8px",
-              border: "1px solid var(--border)",
+              border: "1px solid var(--line)",
               backgroundColor: "var(--surface)",
-              color: "var(--text)",
+              color: "var(--ink)",
             }}
           />
-          <p id="help-noticia-imagen" style={{ margin: "0.25rem 0 0", fontSize: "0.8rem", color: "var(--text-muted)" }}>
+          <p id="help-noticia-imagen" style={{ margin: "0.25rem 0 0", fontSize: "0.8rem", color: "var(--muted)" }}>
             Solo se admiten direcciones seguras (https://) o rutas relativas del portal.
           </p>
           {errors.imagenUrl && (
@@ -429,7 +429,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
         {/* Bloque opcional de CTA «Quiero unirme» */}
         <fieldset
           style={{
-            border: "1px solid var(--border)",
+            border: "1px solid var(--line)",
             borderRadius: "12px",
             padding: "0.75rem",
             margin: 0,
@@ -464,9 +464,9 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
                     minHeight: "44px",
                     padding: "0.5rem",
                     borderRadius: "8px",
-                    border: "1px solid var(--border)",
+                    border: "1px solid var(--line)",
                     backgroundColor: "var(--surface)",
-                    color: "var(--text)",
+                    color: "var(--ink)",
                   }}
                 />
                 {errors.ctaTexto && (
@@ -492,9 +492,9 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
                     minHeight: "44px",
                     padding: "0.5rem",
                     borderRadius: "8px",
-                    border: "1px solid var(--border)",
+                    border: "1px solid var(--line)",
                     backgroundColor: "var(--surface)",
-                    color: "var(--text)",
+                    color: "var(--ink)",
                   }}
                 />
                 {errors.ctaUrl && (
@@ -534,7 +534,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
         )}
 
         {feedback && (
-          <p role="status" aria-live="polite" style={{ color: "var(--success)", margin: 0, fontWeight: 600 }}>
+          <p role="status" aria-live="polite" style={{ color: "var(--ok)", margin: 0, fontWeight: 600 }}>
             {feedback}
           </p>
         )}
@@ -565,10 +565,10 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
               <li
                 key={item.id}
                 style={{
-                  border: "1px solid var(--border)",
+                  border: "1px solid var(--line)",
                   borderRadius: "12px",
                   padding: "0.75rem",
-                  backgroundColor: "var(--surface-alt)",
+                  backgroundColor: "var(--app)",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
@@ -578,7 +578,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
               >
                 <div>
                   <strong>{item.titulo}</strong>
-                  <div style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+                  <div style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
                     Categoría: {item.categoria} · Tipo: {item.tipo}
                   </div>
                 </div>
@@ -588,8 +588,8 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
                     fontWeight: 700,
                     padding: "0.2rem 0.6rem",
                     borderRadius: "999px",
-                    border: `1px solid ${item.publicada ? "var(--success)" : "var(--accent)"}`,
-                    color: item.publicada ? "var(--success)" : "var(--accent)",
+                    border: `1px solid ${item.publicada ? "var(--ok)" : "var(--accent)"}`,
+                    color: item.publicada ? "var(--ok)" : "var(--accent)",
                   }}
                 >
                   {item.publicada ? "[v] Publicada" : "[~] Borrador"}

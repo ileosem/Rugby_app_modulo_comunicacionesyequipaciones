@@ -1,0 +1,19 @@
+# .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+
+# Node / Frontend
+node_modules/
+dist/
+playwright-report/
+test-results/
+
+# Secrets / Local overrides
+appsettings.Production.json
+.env
+.env.local
