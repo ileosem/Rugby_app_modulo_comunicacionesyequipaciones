@@ -19,6 +19,10 @@ public sealed class ComunicacionEquipacionesDbContext(
 
     public DbSet<SolicitudContacto> SolicitudesContacto => Set<SolicitudContacto>();
 
+    public DbSet<Equipacion> Equipaciones => Set<Equipacion>();
+    public DbSet<HistorialEquipacion> HistorialEquipaciones => Set<HistorialEquipacion>();
+    public DbSet<IncidenciaMaterial> IncidenciasMaterial => Set<IncidenciaMaterial>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         var listConverter = new ValueConverter<IReadOnlyList<string>, string>(
@@ -117,5 +121,9 @@ public sealed class ComunicacionEquipacionesDbContext(
 
             entity.HasIndex(s => new { s.Estado, s.CreadaEn });
         });
+
+        modelBuilder.ApplyConfiguration(new EquipacionConfiguration());
+        modelBuilder.ApplyConfiguration(new HistorialEquipacionConfiguration());
+        modelBuilder.ApplyConfiguration(new IncidenciaMaterialConfiguration());
     }
 }
