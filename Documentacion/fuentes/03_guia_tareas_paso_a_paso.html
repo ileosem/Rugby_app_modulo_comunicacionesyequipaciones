@@ -15,7 +15,7 @@
   </div>
   <table class="meta">
     <tr><td><b>Equipo:</b></td><td>Irene (SM), Carlota, Juan Carlos, Giorgia y Nicolás</td></tr>
-    <tr><td><b>Fecha:</b></td><td>2 de diciembre de 2026 — <b>¡Base, BD, US2, Contratos G1–G4, JWT/REST G4 y 32/32 tests YA HECHOS!</b></td></tr>
+    <tr><td><b>Fecha:</b></td><td>2 de diciembre de 2026 — <b>¡Base, BD, US2, Contratos G1–G4, JWT/REST G4 y 76/76 tests YA HECHOS (Irene, Juan Carlos y Carlota)!</b></td></tr>
     <tr><td><b>Cómo leer este documento:</b></td><td><b>1º)</b> Mira el apartado 1 para ver qué está <span class="tag t-ok">HECHO</span> y el orden exacto de lo que falta.<br><b>2º)</b> Busca tu nombre y sigue tus pasos pendientes.</td></tr>
   </table>
 </div>
@@ -64,17 +64,19 @@
    │       clientes REST G2/G3/G1 + IntegrationSyncService, Conselleria oficial, oidcConfig.ts (g4-web)
    │       y Parte I + Introducción de Trabajo academico 2_actualizado.docx
    └── ✅ Juan Carlos (US2): Aviso.cs, eventos+idempotencia, AvisosEndpoints.cs, tests xUnit,
-           NoticeCenter.tsx y texto Sec. 7 DCU  ──▶  ✅ 32/32 PRUEBAS EN VERDE
+           NoticeCenter.tsx y texto Sec. 7 DCU
+   └── ✅ Carlota (US1 backend + US5): Noticia.cs, SolicitudContacto.cs, EF Core, endpoints Noticias/Contacto,
+           PiiSanitizer, AdminNewsForm.tsx, ContactRequestQueue.tsx  ──▶  ✅ 76/76 PRUEBAS EN VERDE
         │
         ▼ (LO QUE FALTA POR HACER EN ORDEN DESDE HOY)
 [PASO 1 · 1-4 dic]  ⚡ EN PARALELO AHORA MISMO:
    ├── Nicolás: crear proyecto frontend/ (React+TS+Playwright), colores (4 temas) y apiClient.ts
-   ├── Carlota: añadir tablas Noticia y SolicitudContacto al DbContext + migraciones EF Core + tests
+   ├── ✅ Carlota: tablas Noticia/SolicitudContacto, endpoints y pantallas Admin YA HECHOS
    └── Giorgia: añadir tablas Equipacion, HistorialEquipacion e IncidenciaMaterial al DbContext + tests
         │
         ▼ (🔒 Cuando estén las tablas de Carlota y Giorgia y el frontend de Nicolás)
 [PASO 2 · 5-12 dic]  ⚡ EN PARALELO (8 dic festivo):
-   ├── Carlota: endpoints y pantallas Admin de Noticias y Solicitudes de Contacto
+   ├── ✅ Carlota: completado (pendiente solo su Sec. 6 DCU)
    ├── Giorgia: endpoints y pantallas de Equipaciones e Incidencias
    ├── Nicolás: pantallas públicas (Noticias, «Quiero unirme»), bloque de inicio para G1 y conectar NoticeCenter.tsx
    └── Todos:   completar su parte del Word DCU (Trabajo academico 2.docx)
