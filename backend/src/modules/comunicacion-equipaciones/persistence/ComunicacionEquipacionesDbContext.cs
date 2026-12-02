@@ -15,6 +15,10 @@ public sealed class ComunicacionEquipacionesDbContext(
 {
     public DbSet<Aviso> Avisos => Set<Aviso>();
 
+    public DbSet<Noticia> Noticias => Set<Noticia>();
+
+    public DbSet<SolicitudContacto> SolicitudesContacto => Set<SolicitudContacto>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         var listConverter = new ValueConverter<IReadOnlyList<string>, string>(
@@ -25,6 +29,15 @@ public sealed class ComunicacionEquipacionesDbContext(
             (a, b) => (a ?? Array.Empty<string>()).SequenceEqual(b ?? Array.Empty<string>(), StringComparer.Ordinal),
             v => v.Aggregate(0, (h, s) => HashCode.Combine(h, StringComparer.Ordinal.GetHashCode(s))),
             v => v.ToArray());
+
+        var ctaConverter = new ValueConverter<NoticiaCta?, string?>(
+            v => v == null ? null : JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),
+            v => string.IsNullOrWhiteSpace(v) ? null : JsonSerializer.Deserialize<NoticiaCta>(v, (JsonSerializerOptions?)null));
+
+        var ctaComparer = new ValueComparer<NoticiaCta?>(
+            (a, b) => EqualityComparer<NoticiaCta?>.Default.Equals(a, b),
+            v => v == null ? 0 : v.GetHashCode(),
+            v => v == null ? null : new NoticiaCta(v.Texto, v.Url, v.Externo));
 
         modelBuilder.Entity<Aviso>(entity =>
         {
@@ -61,6 +74,48 @@ public sealed class ComunicacionEquipacionesDbContext(
             entity.HasIndex(a => new { a.Origen, a.ClaveIdempotencia })
                 .IsUnique()
                 .HasFilter("[ClaveIdempotencia] IS NOT NULL");
+        });
+
+        modelBuilder.Entity<Noticia>(entity =>
+        {
+            entity.ToTable("Noticias");
+            entity.HasKey(n => n.Id);
+
+            entity.Property(n => n.Id).HasMaxLength(128).IsRequired();
+            entity.Property(n => n.Titulo).HasMaxLength(200).IsRequired();
+            entity.Property(n => n.Resumen).HasMaxLength(500).IsRequired();
+            entity.Property(n => n.Contenido).IsRequired();
+            entity.Property(n => n.Categoria).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(n => n.Tipo).HasConversion<string>().HasMaxLength(40).IsRequired();
+            entity.Property(n => n.ImagenUrl).HasMaxLength(512);
+            entity.Property(n => n.Cta)
+                .HasConversion(ctaConverter)
+                .Metadata.SetValueComparer(ctaComparer);
+            entity.Property(n => n.AutorUserId).HasMaxLength(128).IsRequired();
+            entity.Property(n => n.Publicada).IsRequired();
+            entity.Property(n => n.FechaPublicacion).IsRequired();
+            entity.Property(n => n.FechaActualizacion).IsRequired();
+
+            entity.HasIndex(n => new { n.Publicada, n.Categoria, n.FechaPublicacion });
+        });
+
+        modelBuilder.Entity<SolicitudContacto>(entity =>
+        {
+            entity.ToTable("SolicitudesContacto");
+            entity.HasKey(s => s.Id);
+
+            entity.Property(s => s.Id).HasMaxLength(128).IsRequired();
+            entity.Property(s => s.NombreContacto).HasMaxLength(150).IsRequired();
+            entity.Property(s => s.Email).HasMaxLength(254);
+            entity.Property(s => s.Telefono).HasMaxLength(32);
+            entity.Property(s => s.Interes).HasConversion<string>().HasMaxLength(32);
+            entity.Property(s => s.AceptaAvisoPrivacidad).IsRequired();
+            entity.Property(s => s.Estado).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(s => s.CreadaEn).IsRequired();
+            entity.Property(s => s.ActualizadaPorUserId).HasMaxLength(128);
+            entity.Property(s => s.ActualizadaEn);
+
+            entity.HasIndex(s => new { s.Estado, s.CreadaEn });
         });
     }
 }
