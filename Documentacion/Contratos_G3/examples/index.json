@@ -1,0 +1,141 @@
+{
+  "description": "Ejemplos ficticios de G3. Los ejemplos de pago no forman parte del seed inicial.",
+  "files": [
+    {
+      "file": "socio.json",
+      "schema": "Socio"
+    },
+    {
+      "file": "socios-page.json",
+      "schema": "SocioPage"
+    },
+    {
+      "file": "socios-empty.json",
+      "schema": "SocioPage"
+    },
+    {
+      "file": "crear-socio.json",
+      "schema": "CrearSocio"
+    },
+    {
+      "file": "actualizar-socio.json",
+      "schema": "ActualizarSocio"
+    },
+    {
+      "file": "cuota.json",
+      "schema": "Cuota"
+    },
+    {
+      "file": "crear-cuota.json",
+      "schema": "CrearCuota"
+    },
+    {
+      "file": "cuotas-page.json",
+      "schema": "CuotaPage"
+    },
+    {
+      "file": "asignacion.json",
+      "schema": "Asignacion"
+    },
+    {
+      "file": "crear-asignacion.json",
+      "schema": "CrearAsignacion"
+    },
+    {
+      "file": "asignaciones-page.json",
+      "schema": "AsignacionPage"
+    },
+    {
+      "file": "registrar-pago.json",
+      "schema": "RegistrarPago"
+    },
+    {
+      "file": "pago.json",
+      "schema": "Pago"
+    },
+    {
+      "file": "pagos-page.json",
+      "schema": "PagoPage"
+    },
+    {
+      "file": "pagos-empty.json",
+      "schema": "PagoPage"
+    },
+    {
+      "file": "mis-cuotas.json",
+      "schema": null
+    },
+    {
+      "file": "mis-pagos.json",
+      "schema": null
+    },
+    {
+      "file": "carnet-provisional.json",
+      "schema": "Carnet"
+    },
+    {
+      "file": "resumen-cuota.json",
+      "schema": "ResumenCuota"
+    },
+    {
+      "file": "cuota-vence-g3.json",
+      "schema": "CuotaVenceV1"
+    },
+    {
+      "file": "events-empty.json",
+      "schema": "CuotaVenceV1Page"
+    },
+    {
+      "file": "preview-vencimientos.json",
+      "schema": "PreviewVencimientos"
+    },
+    {
+      "file": "demo-users.json",
+      "schema": null
+    },
+    {
+      "file": "beneficios-empty.json",
+      "schema": "BeneficiosPendientes"
+    },
+    {
+      "file": "facturas-empty.json",
+      "schema": "FacturasPendientes"
+    },
+    {
+      "file": "auditoria-empty.json",
+      "schema": "TrazaPage"
+    },
+    {
+      "file": "problem-400.json",
+      "schema": "ProblemDetails"
+    },
+    {
+      "file": "problem-401.json",
+      "schema": "ProblemDetails"
+    },
+    {
+      "file": "problem-403.json",
+      "schema": "ProblemDetails"
+    },
+    {
+      "file": "problem-404.json",
+      "schema": "ProblemDetails"
+    },
+    {
+      "file": "problem-409.json",
+      "schema": "ProblemDetails"
+    },
+    {
+      "file": "problem-422.json",
+      "schema": "ProblemDetails"
+    },
+    {
+      "file": "problem-501.json",
+      "schema": "ProblemDetails"
+    },
+    {
+      "file": "problem-503.json",
+      "schema": "ProblemDetails"
+    }
+  ]
+}

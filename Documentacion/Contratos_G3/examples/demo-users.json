@@ -1,0 +1,32 @@
+[
+  {
+    "userId": "usr-g3-admin",
+    "role": "club_admin",
+    "label": "Administración demo"
+  },
+  {
+    "userId": "usr-g3-socio-1",
+    "role": "member",
+    "label": "Socio 1 demo"
+  },
+  {
+    "userId": "usr-g3-socio-2",
+    "role": "member",
+    "label": "Socio 2 demo"
+  },
+  {
+    "userId": "usr-g3-jugador",
+    "role": "player",
+    "label": "Jugador demo"
+  },
+  {
+    "userId": "usr-g3-entrenador",
+    "role": "coach",
+    "label": "Entrenador demo"
+  },
+  {
+    "userId": "usr-g3-sin-ficha",
+    "role": "member",
+    "label": "Usuario sin ficha demo"
+  }
+]

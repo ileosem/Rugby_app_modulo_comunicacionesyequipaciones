@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "asignacionId": "asig-001",
+      "socioId": "soc-001",
+      "cuotaId": "cuota-001",
+      "concepto": "Cuota demostración",
+      "importeCentimos": 4500,
+      "moneda": "EUR",
+      "vencimiento": "2026-12-15",
+      "estado": "pendiente"
+    }
+  ],
+  "page": 1,
+  "pageSize": 20,
+  "total": 1
+}

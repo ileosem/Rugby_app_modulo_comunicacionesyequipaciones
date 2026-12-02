@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Facturación pendiente",
+  "status": 501,
+  "detail": "La emisión definitiva requiere cerrar D07.",
+  "instance": "/api/v1/socios/pagos",
+  "code": "FACTURACION_PENDIENTE"
+}

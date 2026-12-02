@@ -1,0 +1,2684 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "G3 - Socios y Cuotas",
+    "version": "1.0.0",
+    "description": "Propuesta técnica de contrato G3 para revisión intergrupal. Contrato, mock y API local; no acredita aprobación G1/G4 ni integración real. Dinero exacto en céntimos EUR. Reglas de demo documentadas. Facturación, tutores, beneficios definitivos y transporte de eventos siguen pendientes.",
+    "contact": {
+      "name": "Grupo 3"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5083",
+      "description": "Mock o API Development local"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Socios"
+    },
+    {
+      "name": "Cuotas"
+    },
+    {
+      "name": "Pagos"
+    },
+    {
+      "name": "Consulta personal"
+    },
+    {
+      "name": "Auditoría"
+    },
+    {
+      "name": "Integración"
+    },
+    {
+      "name": "Facturación"
+    },
+    {
+      "name": "Servicio"
+    },
+    {
+      "name": "Demo"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Estado del servicio",
+        "tags": [
+          "Servicio"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "summary": "Contrato OpenAPI versionado",
+        "tags": [
+          "Servicio"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/docs": {
+      "get": {
+        "operationId": "getDocs",
+        "summary": "Referencia local del contrato sin CDN",
+        "tags": [
+          "Servicio"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/demo/users": {
+      "get": {
+        "operationId": "getDemoUsers",
+        "summary": "Identidades ficticias de prueba",
+        "tags": [
+          "Demo"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DemoUser"
+                  }
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": [
+                      {
+                        "userId": "usr-g3-admin",
+                        "role": "club_admin",
+                        "label": "Administración demo"
+                      },
+                      {
+                        "userId": "usr-g3-socio-1",
+                        "role": "member",
+                        "label": "Socio 1 demo"
+                      },
+                      {
+                        "userId": "usr-g3-socio-2",
+                        "role": "member",
+                        "label": "Socio 2 demo"
+                      },
+                      {
+                        "userId": "usr-g3-jugador",
+                        "role": "player",
+                        "label": "Jugador demo"
+                      },
+                      {
+                        "userId": "usr-g3-entrenador",
+                        "role": "coach",
+                        "label": "Entrenador demo"
+                      },
+                      {
+                        "userId": "usr-g3-sin-ficha",
+                        "role": "member",
+                        "label": "Usuario sin ficha demo"
+                      }
+                    ],
+                    "x-example-file": "examples/demo-users.json"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Solo mock o Development+modo demo y loopback. No es catálogo ni endpoint de G1; usuarios locales aún no acordados.",
+        "security": []
+      }
+    },
+    "/demo/token": {
+      "post": {
+        "operationId": "createDemoToken",
+        "summary": "Emitir token ficticio para una identidad local",
+        "tags": [
+          "Demo"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenDemo"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Solo mock o Development+modo demo y loopback. Firma HS256 ficticia, una hora, audiencia socios-api. Nunca se habilita en OAuth/producción.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolicitarTokenDemo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/socios/miembros": {
+      "get": {
+        "operationId": "listMiembros",
+        "summary": "Consultar directorio de socios",
+        "tags": [
+          "Socios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SocioPage"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "items": [
+                        {
+                          "socioId": "soc-001",
+                          "userId": "usr-g3-socio-1",
+                          "estado": "activo",
+                          "fechaAlta": "2026-11-24",
+                          "fechaBaja": null,
+                          "version": 1
+                        }
+                      ],
+                      "page": 1,
+                      "pageSize": 20,
+                      "total": 1
+                    },
+                    "x-example-file": "examples/socios-page.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Búsqueda por socioId o userId. Búsqueda por nombre requiere contrato G1.",
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "estado",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "activo",
+                "baja"
+              ]
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createMiembro",
+        "summary": "Crear membresía para una identidad existente",
+        "tags": [
+          "Socios"
+        ],
+        "responses": {
+          "201": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Socio"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "socioId": "soc-001",
+                      "userId": "usr-g3-socio-1",
+                      "estado": "activo",
+                      "fechaAlta": "2026-11-24",
+                      "fechaBaja": null,
+                      "version": 1
+                    },
+                    "x-example-file": "examples/socio.json"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Idempotency-Replayed": {
+                "description": "true cuando la respuesta es una reproducción; su presencia es opcional.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "description": "Alta disponible con directorio demo. OAuth devuelve 503 hasta acordar e implementar el adaptador de consulta G1. No crea identidad, roles ni credenciales. Requiere Idempotency-Key. La clave se aísla por actor. Reintento idéntico devuelve status/body originales; reutilizarla con distinto método, ruta o payload devuelve 409.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrearSocio"
+              },
+              "examples": {
+                "ejemplo": {
+                  "value": {
+                    "userId": "usr-g3-sin-ficha"
+                  },
+                  "x-example-file": "examples/crear-socio.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/socios/miembros/{socioId}": {
+      "get": {
+        "operationId": "getMiembro",
+        "summary": "Consultar un socio autorizado",
+        "tags": [
+          "Socios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Socio"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "socioId": "soc-001",
+                      "userId": "usr-g3-socio-1",
+                      "estado": "activo",
+                      "fechaAlta": "2026-11-24",
+                      "fechaBaja": null,
+                      "version": 1
+                    },
+                    "x-example-file": "examples/socio.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin o propietario con membresía y permiso económico; consulta personal requiere member/player",
+        "parameters": [
+          {
+            "name": "socioId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateMiembro",
+        "summary": "Actualizar estado de membresía con control de versión",
+        "tags": [
+          "Socios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Socio"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "socioId": "soc-001",
+                      "userId": "usr-g3-socio-1",
+                      "estado": "activo",
+                      "fechaAlta": "2026-11-24",
+                      "fechaBaja": null,
+                      "version": 1
+                    },
+                    "x-example-file": "examples/socio.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Propuesta técnica mínima: baja sin deuda, conservación de historial y rechazo de reactivación. Las reglas definitivas siguen pendientes de ratificar. No modifica datos G1.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "name": "socioId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActualizarSocio"
+              },
+              "examples": {
+                "ejemplo": {
+                  "value": {
+                    "estado": "baja",
+                    "version": 1
+                  },
+                  "x-example-file": "examples/actualizar-socio.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/socios/cuotas": {
+      "get": {
+        "operationId": "listCuotas",
+        "summary": "Consultar cuotas",
+        "tags": [
+          "Cuotas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CuotaPage"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "items": [
+                        {
+                          "cuotaId": "cuota-001",
+                          "concepto": "Cuota demostración",
+                          "importeCentimos": 4500,
+                          "moneda": "EUR",
+                          "periodo": "2026-DEMO",
+                          "vencimiento": "2026-12-15"
+                        }
+                      ],
+                      "page": 1,
+                      "pageSize": 20,
+                      "total": 1
+                    },
+                    "x-example-file": "examples/cuotas-page.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createCuota",
+        "summary": "Definir cuota",
+        "tags": [
+          "Cuotas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cuota"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "cuotaId": "cuota-001",
+                      "concepto": "Cuota demostración",
+                      "importeCentimos": 4500,
+                      "moneda": "EUR",
+                      "periodo": "2026-DEMO",
+                      "vencimiento": "2026-12-15"
+                    },
+                    "x-example-file": "examples/cuota.json"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Idempotency-Replayed": {
+                "description": "true cuando la respuesta es una reproducción; su presencia es opcional.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "description": "Requiere Idempotency-Key. La clave se aísla por actor. Reintento idéntico devuelve status/body originales; reutilizarla con distinto método, ruta o payload devuelve 409.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrearCuota"
+              },
+              "examples": {
+                "ejemplo": {
+                  "value": {
+                    "concepto": "Cuota demostración",
+                    "importeCentimos": 4500,
+                    "moneda": "EUR",
+                    "periodo": "2026-DEMO",
+                    "vencimiento": "2026-12-15"
+                  },
+                  "x-example-file": "examples/crear-cuota.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/socios/asignaciones": {
+      "get": {
+        "operationId": "listAsignaciones",
+        "summary": "Consultar asignaciones",
+        "tags": [
+          "Cuotas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AsignacionPage"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "items": [
+                        {
+                          "asignacionId": "asig-001",
+                          "socioId": "soc-001",
+                          "cuotaId": "cuota-001",
+                          "concepto": "Cuota demostración",
+                          "importeCentimos": 4500,
+                          "moneda": "EUR",
+                          "vencimiento": "2026-12-15",
+                          "estado": "pendiente"
+                        }
+                      ],
+                      "page": 1,
+                      "pageSize": 20,
+                      "total": 1
+                    },
+                    "x-example-file": "examples/asignaciones-page.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "socioId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createAsignacion",
+        "summary": "Asignar cuota a socio activo",
+        "tags": [
+          "Cuotas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Asignacion"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "asignacionId": "asig-001",
+                      "socioId": "soc-001",
+                      "cuotaId": "cuota-001",
+                      "concepto": "Cuota demostración",
+                      "importeCentimos": 4500,
+                      "moneda": "EUR",
+                      "vencimiento": "2026-12-15",
+                      "estado": "pendiente"
+                    },
+                    "x-example-file": "examples/asignacion.json"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Idempotency-Replayed": {
+                "description": "true cuando la respuesta es una reproducción; su presencia es opcional.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Unicidad socio+cuota. No duplica obligaciones aunque se envíen con distintas claves. Requiere Idempotency-Key. La clave se aísla por actor. Reintento idéntico devuelve status/body originales; reutilizarla con distinto método, ruta o payload devuelve 409.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrearAsignacion"
+              },
+              "examples": {
+                "ejemplo": {
+                  "value": {
+                    "socioId": "soc-001",
+                    "cuotaId": "cuota-001"
+                  },
+                  "x-example-file": "examples/crear-asignacion.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/socios/pagos": {
+      "get": {
+        "operationId": "listPagos",
+        "summary": "Consultar pagos",
+        "tags": [
+          "Pagos"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagoPage"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "items": [
+                        {
+                          "pagoId": "pago-ejemplo-001",
+                          "asignacionId": "asig-001",
+                          "socioId": "soc-001",
+                          "importeCentimos": 4500,
+                          "moneda": "EUR",
+                          "fecha": "2026-12-01T10:00:00+01:00",
+                          "concepto": "Cobro manual de demostración",
+                          "registradoPor": "usr-g3-admin"
+                        }
+                      ],
+                      "page": 1,
+                      "pageSize": 20,
+                      "total": 1
+                    },
+                    "x-example-file": "examples/pagos-page.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "socioId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createPago",
+        "summary": "Registrar cobro manual íntegro",
+        "tags": [
+          "Pagos"
+        ],
+        "responses": {
+          "201": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pago"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "pagoId": "pago-ejemplo-001",
+                      "asignacionId": "asig-001",
+                      "socioId": "soc-001",
+                      "importeCentimos": 4500,
+                      "moneda": "EUR",
+                      "fecha": "2026-12-01T10:00:00+01:00",
+                      "concepto": "Cobro manual de demostración",
+                      "registradoPor": "usr-g3-admin"
+                    },
+                    "x-example-file": "examples/pago.json"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Idempotency-Replayed": {
+                "description": "true cuando la respuesta es una reproducción; su presencia es opcional.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          }
+        },
+        "description": "No ejecuta ningún cargo bancario. Rechaza pago parcial, exceso o cuota ya pagada. Pago, traza y respuesta idempotente se guardan de forma coherente. Requiere Idempotency-Key. La clave se aísla por actor. Reintento idéntico devuelve status/body originales; reutilizarla con distinto método, ruta o payload devuelve 409.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarPago"
+              },
+              "examples": {
+                "ejemplo": {
+                  "value": {
+                    "asignacionId": "asig-001",
+                    "importeCentimos": 4500,
+                    "fecha": "2026-12-01T10:00:00+01:00",
+                    "concepto": "Cobro manual de demostración"
+                  },
+                  "x-example-file": "examples/registrar-pago.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/socios/mi": {
+      "get": {
+        "operationId": "getMiMembresia",
+        "summary": "Consultar mi membresía",
+        "tags": [
+          "Consulta personal"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Socio"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "socioId": "soc-001",
+                      "userId": "usr-g3-socio-1",
+                      "estado": "activo",
+                      "fechaAlta": "2026-11-24",
+                      "fechaBaja": null,
+                      "version": 1
+                    },
+                    "x-example-file": "examples/socio.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin o propietario con membresía y permiso económico; consulta personal requiere member/player"
+      }
+    },
+    "/api/v1/socios/mi/cuotas": {
+      "get": {
+        "operationId": "getMiCuotas",
+        "summary": "Consultar mis cuotas",
+        "tags": [
+          "Consulta personal"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Asignacion"
+                  }
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": [
+                      {
+                        "asignacionId": "asig-001",
+                        "socioId": "soc-001",
+                        "cuotaId": "cuota-001",
+                        "concepto": "Cuota demostración",
+                        "importeCentimos": 4500,
+                        "moneda": "EUR",
+                        "vencimiento": "2026-12-15",
+                        "estado": "pendiente"
+                      }
+                    ],
+                    "x-example-file": "examples/mis-cuotas.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Solo datos del sujeto autenticado. Cuenta sin membresía: 404. Menores y tutores pendientes; no se concede acceso implícito.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin o propietario con membresía y permiso económico; consulta personal requiere member/player"
+      }
+    },
+    "/api/v1/socios/mi/pagos": {
+      "get": {
+        "operationId": "getMiPagos",
+        "summary": "Consultar mis pagos",
+        "tags": [
+          "Consulta personal"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Pago"
+                  }
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": [],
+                    "x-example-file": "examples/mis-pagos.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Solo datos del sujeto autenticado. Cuenta sin membresía: 404. Menores y tutores pendientes; no se concede acceso implícito.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin o propietario con membresía y permiso económico; consulta personal requiere member/player"
+      }
+    },
+    "/api/v1/socios/mi/carnet": {
+      "get": {
+        "operationId": "getMiCarnet",
+        "summary": "Consultar carnet provisional",
+        "tags": [
+          "Consulta personal"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Carnet"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "socioId": "soc-001",
+                      "userId": "usr-g3-socio-1",
+                      "estado": "activo",
+                      "fechaAlta": "2026-11-24",
+                      "validoHasta": null,
+                      "provisional": true
+                    },
+                    "x-example-file": "examples/carnet-provisional.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Solo datos del sujeto autenticado. Cuenta sin membresía: 404. Menores y tutores pendientes; no se concede acceso implícito.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin o propietario con membresía y permiso económico; consulta personal requiere member/player"
+      }
+    },
+    "/api/v1/socios/mi/resumen": {
+      "get": {
+        "operationId": "getMiResumen",
+        "summary": "Bloque propuesto de resumen para inicio común",
+        "tags": [
+          "Consulta personal"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumenCuota"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "socioId": "soc-001",
+                      "pendientes": 1,
+                      "importePendienteCentimos": 4500,
+                      "moneda": "EUR",
+                      "proximoVencimiento": "2026-12-15"
+                    },
+                    "x-example-file": "examples/resumen-cuota.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Solo datos del sujeto autenticado. Cuenta sin membresía: 404. Menores y tutores pendientes; no se concede acceso implícito.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin o propietario con membresía y permiso económico; consulta personal requiere member/player"
+      }
+    },
+    "/api/v1/socios/mi/beneficios": {
+      "get": {
+        "operationId": "getMiBeneficios",
+        "summary": "Beneficios pendientes de definición",
+        "tags": [
+          "Consulta personal"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BeneficiosPendientes"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": [],
+                    "x-example-file": "examples/beneficios-empty.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Solo datos del sujeto autenticado. Cuenta sin membresía: 404. Menores y tutores pendientes; no se concede acceso implícito.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin o propietario con membresía y permiso económico; consulta personal requiere member/player"
+      }
+    },
+    "/api/v1/socios/mi/facturas": {
+      "get": {
+        "operationId": "getMiFacturas",
+        "summary": "Facturas propias pendientes de D07",
+        "tags": [
+          "Consulta personal"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacturasPendientes"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": [],
+                    "x-example-file": "examples/facturas-empty.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Solo datos del sujeto autenticado. Cuenta sin membresía: 404. Menores y tutores pendientes; no se concede acceso implícito.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin o propietario con membresía y permiso económico; consulta personal requiere member/player"
+      }
+    },
+    "/api/v1/socios/auditoria": {
+      "get": {
+        "operationId": "listAuditoria",
+        "summary": "Consultar trazabilidad administrativa",
+        "tags": [
+          "Auditoría"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrazaPage"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "items": [],
+                      "page": 1,
+                      "pageSize": 20,
+                      "total": 0
+                    },
+                    "x-example-file": "examples/auditoria-empty.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          }
+        ]
+      }
+    },
+    "/api/v1/socios/integration/events": {
+      "get": {
+        "operationId": "listEvents",
+        "summary": "Consultar salida local de outbox",
+        "tags": [
+          "Integración"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CuotaVenceV1Page"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "items": [],
+                      "page": 1,
+                      "pageSize": 20,
+                      "total": 0
+                    },
+                    "x-example-file": "examples/events-empty.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Exportación local propuesta; NO transporte acordado con G4. Sin scheduler ni publicación automática. Un consumidor técnico necesitará permisos y contrato propios antes de su habilitación real.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          }
+        ]
+      }
+    },
+    "/api/v1/socios/integration/preview-vencimientos": {
+      "post": {
+        "operationId": "previewVencimientos",
+        "summary": "Simular vencimientos sin publicar avisos",
+        "tags": [
+          "Integración"
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewVencimientos"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "items": [
+                        {
+                          "eventId": "cuota-vence-asig-001",
+                          "userId": "usr-g3-socio-1",
+                          "fecha": "2026-12-15T00:00:00+00:00"
+                        }
+                      ],
+                      "preview": true
+                    },
+                    "x-example-file": "examples/preview-vencimientos.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          }
+        },
+        "description": "Solo simulación. Cuotas pendientes vencidas hasta fecha. eventId estable por asignación; fecha de vencimiento a medianoche UTC como regla DEMO, no acuerdo de negocio. No modifica la outbox.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrevisualizarVencimientos"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/socios/facturas": {
+      "post": {
+        "operationId": "createFacturaPending",
+        "summary": "Emisión definitiva pendiente de D07",
+        "tags": [
+          "Facturación"
+        ],
+        "responses": {
+          "501": {
+            "description": "Facturación pendiente de definición",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "examples": {
+                  "ejemplo": {
+                    "value": {
+                      "type": "about:blank",
+                      "title": "Facturación pendiente",
+                      "status": 501,
+                      "detail": "La emisión definitiva requiere cerrar D07.",
+                      "instance": "/api/v1/socios/pagos",
+                      "code": "FACTURACION_PENDIENTE"
+                    },
+                    "x-example-file": "examples/problem-501.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          }
+        },
+        "description": "Siempre 501 tras autorización. No se ha implementado emisión definitiva, numeración ni rectificación.",
+        "x-required-scopes": [
+          "socios.api"
+        ],
+        "x-authorization": "club_admin"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Access token G1: aud contiene socios-api; scope socios.api; sub no vacío representa el userId común acordado y los roles siguen el contrato G1. socios.api da acceso delegado a la API; no concede por sí mismo permisos de administración ni acceso a recursos ajenos. Demo HS256 solo local Development. El ID token no se acepta para invocar API. Discovery y formato final G1 pendientes."
+      }
+    },
+    "schemas": {
+      "Socio": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "socioId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "userId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "activo",
+              "baja"
+            ]
+          },
+          "fechaAlta": {
+            "type": "string",
+            "format": "date"
+          },
+          "fechaBaja": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "socioId",
+          "userId",
+          "estado",
+          "fechaAlta",
+          "fechaBaja",
+          "version"
+        ]
+      },
+      "CrearSocio": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "userId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "userId"
+        ],
+        "description": "Identidad existente. No crea una cuenta de G1."
+      },
+      "ActualizarSocio": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "activo",
+              "baja"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "estado",
+          "version"
+        ],
+        "description": "Control optimista de versión. Baja con deuda y reactivación no soportadas por la política demo; su regla definitiva sigue pendiente."
+      },
+      "CrearCuota": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "concepto": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "importeCentimos": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Importe exacto en céntimos de euro; 4500 representa 45,00 EUR. Máximo técnico inicial: 100000000 céntimos."
+          },
+          "moneda": {
+            "type": "string",
+            "enum": [
+              "EUR"
+            ]
+          },
+          "periodo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "vencimiento": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "concepto",
+          "importeCentimos",
+          "moneda",
+          "periodo",
+          "vencimiento"
+        ]
+      },
+      "Cuota": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cuotaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "concepto": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "importeCentimos": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Importe exacto en céntimos de euro; 4500 representa 45,00 EUR. Máximo técnico inicial: 100000000 céntimos."
+          },
+          "moneda": {
+            "type": "string",
+            "enum": [
+              "EUR"
+            ]
+          },
+          "periodo": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "vencimiento": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "cuotaId",
+          "concepto",
+          "importeCentimos",
+          "moneda",
+          "periodo",
+          "vencimiento"
+        ]
+      },
+      "CrearAsignacion": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "socioId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "cuotaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "socioId",
+          "cuotaId"
+        ]
+      },
+      "Asignacion": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "asignacionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "socioId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "cuotaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "concepto": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "importeCentimos": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Importe exacto en céntimos de euro; 4500 representa 45,00 EUR. Máximo técnico inicial: 100000000 céntimos."
+          },
+          "moneda": {
+            "type": "string",
+            "enum": [
+              "EUR"
+            ]
+          },
+          "vencimiento": {
+            "type": "string",
+            "format": "date"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "pendiente",
+              "pagada"
+            ],
+            "description": "Derivado de pagos persistidos; no modificable por el cliente."
+          }
+        },
+        "required": [
+          "asignacionId",
+          "socioId",
+          "cuotaId",
+          "concepto",
+          "importeCentimos",
+          "moneda",
+          "vencimiento",
+          "estado"
+        ]
+      },
+      "RegistrarPago": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "asignacionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "importeCentimos": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Importe exacto en céntimos de euro; 4500 representa 45,00 EUR. Máximo técnico inicial: 100000000 céntimos."
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "concepto": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "asignacionId",
+          "importeCentimos",
+          "fecha",
+          "concepto"
+        ],
+        "description": "Constancia de cobro recibido. Política inicial: solo importe íntegro exacto; sin cargo bancario."
+      },
+      "Pago": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pagoId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "asignacionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "socioId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "importeCentimos": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000,
+            "description": "Importe exacto en céntimos de euro; 4500 representa 45,00 EUR. Máximo técnico inicial: 100000000 céntimos."
+          },
+          "moneda": {
+            "type": "string",
+            "enum": [
+              "EUR"
+            ]
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "concepto": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "registradoPor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "pagoId",
+          "asignacionId",
+          "socioId",
+          "importeCentimos",
+          "moneda",
+          "fecha",
+          "concepto",
+          "registradoPor"
+        ]
+      },
+      "Carnet": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "socioId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "userId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "activo",
+              "baja"
+            ]
+          },
+          "fechaAlta": {
+            "type": "string",
+            "format": "date"
+          },
+          "validoHasta": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "provisional": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "socioId",
+          "userId",
+          "estado",
+          "fechaAlta",
+          "validoHasta",
+          "provisional"
+        ],
+        "description": "Vista provisional de membresía. No acredita formato, validez, QR ni uso offline de un carnet definitivo."
+      },
+      "ResumenCuota": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "socioId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "pendientes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "importePendienteCentimos": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "moneda": {
+            "type": "string",
+            "enum": [
+              "EUR"
+            ]
+          },
+          "proximoVencimiento": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "required": [
+          "socioId",
+          "pendientes",
+          "importePendienteCentimos",
+          "moneda",
+          "proximoVencimiento"
+        ]
+      },
+      "Traza": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "trazaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "operacion": {
+            "type": "string"
+          },
+          "recursoId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "trazaId",
+          "actor",
+          "operacion",
+          "recursoId",
+          "fecha"
+        ]
+      },
+      "CuotaVenceV1": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "userId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "eventId",
+          "userId",
+          "fecha"
+        ],
+        "description": "Payload compatible con CuotaVenceV1 de G4. userId identifica al destinatario resuelto por el emisor. No se resuelven tutores mientras el vínculo y sus permisos no estén acordados. Transporte y regla temporal pendientes."
+      },
+      "PrevisualizarVencimientos": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "fecha"
+        ]
+      },
+      "PreviewVencimientos": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CuotaVenceV1"
+            }
+          },
+          "preview": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "items",
+          "preview"
+        ],
+        "description": "Simulación, sin publicación de eventos ni avisos reales."
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "code"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 400,
+            "maximum": 599
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "mock",
+              "demo",
+              "oauth"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "mode"
+        ]
+      },
+      "DemoUser": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "userId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "role": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "role",
+          "label"
+        ]
+      },
+      "SolicitarTokenDemo": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "userId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "TokenDemo": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "const": "Bearer"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "const": 3600
+          },
+          "userId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accessToken",
+          "tokenType",
+          "expiresIn",
+          "userId",
+          "role"
+        ]
+      },
+      "BeneficiosPendientes": {
+        "type": "array",
+        "maxItems": 0,
+        "items": {
+          "type": "object"
+        },
+        "description": "Lista vacía hasta aprobar elegibilidad, vigencia y administración de beneficios. No se simulan beneficios aprobados."
+      },
+      "FacturasPendientes": {
+        "type": "array",
+        "maxItems": 0,
+        "items": {
+          "type": "object"
+        },
+        "description": "Lista vacía mientras D07 siga abierto. No se emiten documentos definitivos."
+      },
+      "SocioPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Socio"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ]
+      },
+      "CuotaPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Cuota"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ]
+      },
+      "AsignacionPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Asignacion"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ]
+      },
+      "PagoPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Pago"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ]
+      },
+      "TrazaPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Traza"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ]
+      },
+      "CuotaVenceV1Page": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CuotaVenceV1"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ]
+      }
+    },
+    "parameters": {
+      "Page": {
+        "name": "page",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "default": 1
+        }
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "description": "Clave única por actor y operación. Conservarla al reintentar la misma solicitud."
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "Solicitud inválida",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "type": "about:blank",
+                  "title": "Solicitud inválida",
+                  "status": 400,
+                  "detail": "Revisa los campos de la solicitud.",
+                  "instance": "/api/v1/socios/pagos",
+                  "code": "SOLICITUD_INVALIDA"
+                },
+                "x-example-file": "examples/problem-400.json"
+              }
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "Autenticación requerida",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "type": "about:blank",
+                  "title": "Autenticación requerida",
+                  "status": 401,
+                  "detail": "Falta un access token válido.",
+                  "instance": "/api/v1/socios/pagos",
+                  "code": "NO_AUTENTICADO"
+                },
+                "x-example-file": "examples/problem-401.json"
+              }
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Acceso denegado",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "type": "about:blank",
+                  "title": "Acceso denegado",
+                  "status": 403,
+                  "detail": "La identidad no dispone del permiso necesario.",
+                  "instance": "/api/v1/socios/pagos",
+                  "code": "ACCESO_DENEGADO"
+                },
+                "x-example-file": "examples/problem-403.json"
+              }
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Recurso no disponible",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "type": "about:blank",
+                  "title": "Recurso no disponible",
+                  "status": 404,
+                  "detail": "El recurso no existe o no es visible para esta identidad.",
+                  "instance": "/api/v1/socios/pagos",
+                  "code": "NO_ENCONTRADO"
+                },
+                "x-example-file": "examples/problem-404.json"
+              }
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Conflicto",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "type": "about:blank",
+                  "title": "Conflicto",
+                  "status": 409,
+                  "detail": "La solicitud entra en conflicto con el estado del recurso o la clave de idempotencia.",
+                  "instance": "/api/v1/socios/pagos",
+                  "code": "CONFLICTO"
+                },
+                "x-example-file": "examples/problem-409.json"
+              }
+            }
+          }
+        }
+      },
+      "Error422": {
+        "description": "Operación no soportada",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "type": "about:blank",
+                  "title": "Operación no soportada",
+                  "status": 422,
+                  "detail": "Solo se admite el pago íntegro exacto de la obligación.",
+                  "instance": "/api/v1/socios/pagos",
+                  "code": "IMPORTE_NO_SOPORTADO"
+                },
+                "x-example-file": "examples/problem-422.json"
+              }
+            }
+          }
+        }
+      },
+      "Error501": {
+        "description": "Facturación pendiente",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "type": "about:blank",
+                  "title": "Facturación pendiente",
+                  "status": 501,
+                  "detail": "La emisión definitiva requiere cerrar D07.",
+                  "instance": "/api/v1/socios/pagos",
+                  "code": "FACTURACION_PENDIENTE"
+                },
+                "x-example-file": "examples/problem-501.json"
+              }
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "Integración no disponible",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "ejemplo": {
+                "value": {
+                  "type": "about:blank",
+                  "title": "Integración no disponible",
+                  "status": 503,
+                  "detail": "No se ha acordado o no está disponible el contrato de consulta de identidades de G1.",
+                  "instance": "/api/v1/socios/pagos",
+                  "code": "IDENTIDAD_NO_DISPONIBLE"
+                },
+                "x-example-file": "examples/problem-503.json"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-contract-status": "propuesto-para-revision",
+  "x-oauth-client-id": "g3-web",
+  "x-api-audience": "socios-api",
+  "x-api-scope": "socios.api"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Recurso no disponible",
+  "status": 404,
+  "detail": "El recurso no existe o no es visible para esta identidad.",
+  "instance": "/api/v1/socios/pagos",
+  "code": "NO_ENCONTRADO"
+}

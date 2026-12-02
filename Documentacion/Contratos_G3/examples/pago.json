@@ -1,0 +1,10 @@
+{
+  "pagoId": "pago-ejemplo-001",
+  "asignacionId": "asig-001",
+  "socioId": "soc-001",
+  "importeCentimos": 4500,
+  "moneda": "EUR",
+  "fecha": "2026-12-01T10:00:00+01:00",
+  "concepto": "Cobro manual de demostración",
+  "registradoPor": "usr-g3-admin"
+}

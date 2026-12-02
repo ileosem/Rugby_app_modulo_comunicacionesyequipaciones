@@ -59,11 +59,11 @@
     <div style="margin-top:10px;">Documento de traspaso para Scrum Master</div>
   </div>
   <table class="meta">
-    <tr><td><b>Fecha del informe:</b></td><td>1 de diciembre de 2026 (actualizado con base de servidor, BD y US2 pasando 22/22 pruebas)</td></tr>
+    <tr><td><b>Fecha del informe:</b></td><td>2 de diciembre de 2026 (actualizado con acuerdos G1–G4, JWT/clientes REST, 32/32 tests y Parte I DCU)</td></tr>
     <tr><td><b>Carpeta del proyecto:</b></td><td><code>Documents\UNI3.4\RUGBY-APP</code></td></tr>
     <tr><td><b>Rama/feature activa:</b></td><td><code>001-comunicacion-equipaciones</code></td></tr>
     <tr><td><b>Metodología:</b></td><td>Scrum + Spec Kit (desarrollo guiado por especificaciones)</td></tr>
-    <tr><td><b>Fase actual:</b></td><td>Especificación, diseño y backlog completados · Implementación no iniciada</td></tr>
+    <tr><td><b>Fase actual:</b></td><td>Implementación en curso · Base backend, US2, contratos G1–G4 e integración G4 completados (32/32 tests en verde)</td></tr>
     <tr><td><b>Propósito:</b></td><td>Que cualquier persona que asuma el rol de Scrum Master sepa exactamente qué está hecho, qué falta, qué está bloqueado y por dónde seguir.</td></tr>
   </table>
 </div>
@@ -134,36 +134,35 @@
 </ol>
 
 <!-- ======================= 1 ======================= -->
-<div class="box ok"><b>Actualización 30/11/2026 — Hito de contratos y mocks COMPLETADO:</b>
+<div class="box ok"><b>Actualización 02/12/2026 — Base, US2, Contratos G1–G4 y Acuerdos de Integración COMPLETADOS:</b>
 <ul>
-  <li><b>Git y .NET 10:</b> repositorio <code>.git</code> creado y SDK <code>10.0.404</code> instalado.</li>
-  <li><b>Specs de G4 actualizadas:</b> roles comunes de G1, rutas <code>/api/v1/</code>, errores <code>application/problem+json</code> (<code>g4.*</code>), avisos Conselleria manuales en v1, G2 alineado y G3 alineado en base.</li>
-  <li><b>Entregables de G4 listos en <code>Documentacion/Contratos_G4/</code>:</b> <code>openapi-g4.json</code>, <code>examples-g4.zip</code> (17 JSON) y <code>ValenciaRugby.G4.Contracts.1.0.0.nupkg</code> compilado. Entregables de G2 guardados en <code>Documentacion/Contratos_G2/</code>.</li>
+  <li><span class="tag t-ok">HECHO (Irene · 25 nov–2 dic)</span> Repositorio <code>.git</code> creado, SDK <code>10.0.404</code> instalado, specs actualizadas y contratos de los 4 grupos guardados en <code>Documentacion/Contratos_G1/</code>, <code>Contratos_G2/</code>, <code>Contratos_G3/</code> y <code>Contratos_G4/</code>.</li>
+  <li><span class="tag t-ok">HECHO (Irene · 1 dic · Base + BD)</span> Creada solución <code>backend/ValenciaRugby.G4.sln</code> (.NET 10 Minimal APIs), <b>Base de Datos EF Core + SQLite</b> (<code>ComunicacionEquipacionesDbContext.cs</code>, <code>EfAvisoRepository.cs</code>), <code>Program.cs</code> con Swagger, <code>ApiErrorMiddleware.cs</code> (<code>application/problem+json</code>), <code>IInfraestructuraClient.cs</code> + <code>MockInfraestructuraClient.cs</code>, <code>AuthorizationPolicies.cs</code> y <code>FoundationContractTests.cs</code>.</li>
   <li><span class="tag t-ok">HECHO (Juan Carlos · 1 dic · US2)</span> Implementados <code>Aviso.cs</code>, contratos/fixtures/adaptador/manejador idempotente de eventos G2/G3, <code>AvisosEndpoints.cs</code>, tests xUnit (<code>AvisosReadTests</code>, <code>AvisosCreateTests</code>, <code>AvisoSourceAndIdempotencyTests</code>), pantalla <code>NoticeCenter.tsx</code> y redacción de Sec. 7 (7.1–7.3 y 7.5) en <code>Trabajo academico 2.docx</code>.</li>
-  <li><span class="tag t-ok">HECHO (Irene · 1 dic · Base + BD)</span> Creada solución <code>backend/ValenciaRugby.G4.sln</code> (.NET 10 Minimal APIs), <b>Base de Datos EF Core + SQLite</b> (<code>ComunicacionEquipacionesDbContext.cs</code>, <code>EfAvisoRepository.cs</code>), <code>Program.cs</code> con Swagger, <code>ApiErrorMiddleware.cs</code> (<code>application/problem+json</code>), <code>IInfraestructuraClient.cs</code> + <code>MockInfraestructuraClient.cs</code> (6 usuarios solo en dev/test), <code>AuthorizationPolicies.cs</code> y <code>FoundationContractTests.cs</code>. Corregido el 503 en <code>AvisosEndpoints.cs</code>. <b>22/22 pruebas en verde</b> (17 contrato + 5 integración).</li>
-  <li><b>Qué falta por hacer en orden:</b> (1) <b>Nicolás:</b> crear proyecto <code>frontend/</code> (React+TS+Playwright), sistema de diseño (4 temas) y <code>apiClient.ts</code>; (2) <b>Carlota:</b> añadir tablas <code>Noticia</code> y <code>SolicitudContacto</code> al <code>DbContext</code> + migraciones EF Core + endpoints/pantallas de Noticias, Contacto y Admin; (3) <b>Giorgia:</b> añadir tablas y endpoints/pantallas de Equipaciones e Incidencias; (4) <b>Todos:</b> completar <code>Trabajo academico 2.docx</code> y capturas para el <b>15 dic</b>; (5) <b>Integración 14–22 dic:</b> conectar G1/G2/G3 reales y pruebas finales.</li>
+  <li><span class="tag t-ok">HECHO (Irene · 2 dic · Acuerdos G4.md v1.1 + DCU)</span> Validación JWT RS256/JWKS (<code>JwtTokenValidator.cs</code>, <code>JwtInfraestructuraClient.cs</code>), CORS exacto (<code>https://localhost:5173</code>), políticas de <code>communications_staff</code> y <code>kit_staff</code>, verificación oficial Conselleria (<code>urlFuenteOficial</code> + <code>comprobadoEn</code>), proveedor <code>g4-service</code> (<code>ServiceTokenProvider.cs</code>), clientes REST G2/G3/G1 (<code>G2DeportivaClient.cs</code>, <code>G3SociosClient.cs</code>, <code>G1ContactsClient.cs</code>), <code>IntegrationSyncService.cs</code>, config PKCE <code>g4-web</code> (<code>oidcConfig.ts</code>), <b>32/32 pruebas en verde</b> (24 contrato + 8 integración) y <b>Introducción + Parte I (Sec. 1–5)</b> de <code>Trabajo academico 2_actualizado.docx</code>.</li>
+  <li><span class="tag t-pend">FALTA POR HACER</span> (1) <b>Nicolás:</b> completar <code>frontend/</code> (app React+TS+Vite+Playwright, 4 temas, <code>apiClient.ts</code>, pantallas públicas y conexión con <code>NoticeCenter.tsx</code> + <code>oidcConfig.ts</code>); (2) <b>Carlota:</b> tablas <code>Noticia</code> y <code>SolicitudContacto</code> + migraciones EF Core + endpoints/pantallas de Noticias, Contacto y Admin + Sec. 6 DCU; (3) <b>Giorgia:</b> tablas, endpoints y pantallas de Equipaciones e Incidencias + Sec. 8 DCU; (4) <b>Todos (hasta 15 dic):</b> completar Sec. 6, 8–13 y Anexos del Word DCU con capturas y pruebas de usuario; (5) <b>14–22 dic:</b> conectar G1/G2/G3 reales por entorno y pruebas finales.</li>
 </ul></div>
 
 <h2 id="sec-1">1. Resumen ejecutivo</h2>
-<p>El equipo G4 ha completado toda la <b>fase documental</b> del módulo «Comunicaciones y Equipaciones»: existe una constitución común del proyecto (v1.4.0), una especificación funcional detallada y aclarada, un plan técnico, el modelo de datos, los contratos de API y de eventos, una guía de validación (quickstart) y un backlog de 69 tareas ordenadas por fases e historias de usuario.</p>
-<p><b>Todavía no se ha escrito código de la aplicación.</b> No existen las carpetas <code>backend/</code> ni <code>frontend/</code>, ni proyectos .NET, ni <code>package.json</code>, ni pruebas. Las 69 tareas del backlog están sin marcar (pendientes). El propio documento <code>quickstart.md</code> lo confirma: «todavía no hay proyectos .csproj/.sln, package.json o configuración Playwright».</p>
+<p>El equipo G4 ha completado toda la <b>fase documental</b> del módulo «Comunicaciones y Equipaciones» (constitución v1.4.0, especificación funcional, plan técnico, modelo de datos, contratos de API y eventos, quickstart y backlog de 69 tareas) y ha avanzado de forma sólida en la <b>implementación</b>.</p>
+<p><b>Estado real del código a 2 de diciembre:</b> el repositorio Git ya está creado y operativo; existen las carpetas <code>backend/</code> y <code>frontend/</code>; <b>Irene</b> y <b>Juan Carlos</b> han completado la infraestructura base del backend (.NET 10 + EF Core/SQLite), el módulo de Avisos y Eventos (US2), la integración completa según los acuerdos <code>G4.md</code> v1.1 (JWT RS256, <code>g4-service</code>, clientes REST de G1/G2/G3, PKCE <code>g4-web</code>) y las <b>32/32 pruebas xUnit en verde</b>, además de la Parte I y Sec. 7 de la memoria DCU. Quedan pendientes las tablas/endpoints/pantallas de Noticias y Contacto (Carlota), Equipaciones e Incidencias (Giorgia) y el cascarón/temas completos del frontend (Nicolás).</p>
 
 <div class="kpis">
   <div class="kpi"><b>100 %</b><span>Especificación y diseño</span></div>
-  <div class="kpi"><b>0 / 69</b><span>Tareas del backlog completadas</span></div>
-  <div class="kpi"><b>0</b><span>Líneas de código de la app</span></div>
+  <div class="kpi"><b>~26 / 69</b><span>Tareas del backlog hechas (Irene y JC)</span></div>
+  <div class="kpi"><b>32 / 32</b><span>Pruebas xUnit pasando</span></div>
+  <div class="kpi"><b>4 / 4</b><span>Contratos G1–G4 en Documentacion/</span></div>
   <div class="kpi"><b>5</b><span>Historias de usuario (2×P1, 2×P2, 1×P3)</span></div>
   <div class="kpi"><b>27</b><span>Requisitos funcionales (FR-001…FR-027)</span></div>
-  <div class="kpi"><b>12</b><span>Criterios de éxito medibles (SC-001…SC-012)</span></div>
   <div class="kpi"><b>12</b><span>Endpoints REST definidos</span></div>
   <div class="kpi"><b>6</b><span>Entidades de datos propias</span></div>
 </div>
 
-<div class="box warn"><b>Lo más importante para el nuevo Scrum Master:</b>
+<div class="box warn"><b>Lo más importante para cualquier Scrum Master:</b>
 <ul>
-  <li>El siguiente trabajo es la <b>Fase 1 (Setup)</b>: crear los esqueletos de backend y frontend (T001–T003) y cerrar 6 decisiones de proyecto (T004–T009) que bloquean la integración real.</li>
-  <li>La carpeta <b>no está bajo control de versiones Git</b>. Conviene crear el repositorio antes de empezar a programar (ver apartado 12).</li>
-  <li>Hay <b>9 decisiones pendientes</b> que dependen de otros grupos o del responsable del proyecto (ver apartado 11).</li>
+  <li><b>Ya resuelto:</b> el repositorio Git existe, los acuerdos intergrupales están cerrados en <code>G1.md</code>–<code>G4.md</code> (v1.1, 2 dic) y los contratos de G1, G2, G3 y G4 están disponibles en <code>Documentacion/</code>.</li>
+  <li><b>Foco inmediato (hasta 15 dic):</b> coordinar en paralelo a <b>Nicolás</b> (frontend completo + 4 temas), <b>Carlota</b> (Noticias, SolicitudContacto, Admin) y <b>Giorgia</b> (Equipaciones e Incidencias), y cerrar <code>Trabajo academico 2_actualizado.docx</code> con capturas reales y pruebas de usuario.</li>
+  <li><b>Integración real (14–22 dic):</b> sustituir URLs/issuer de entorno cuando G1, G2 y G3 desplieguen sus servicios reales y ejecutar pruebas E2E conjuntas.</li>
 </ul></div>
 
 <!-- ======================= 2 ======================= -->
@@ -212,11 +211,12 @@
   <tr><td><code>specs/001-.../contracts/integration-events.md</code></td><td>Contrato de eventos <code>evento.cambiado</code> (G2) y <code>cuota.vence</code> (G3) e idempotencia</td><td><span class="tag t-cond">Borrador v1.0</span></td></tr>
   <tr><td><code>specs/001-.../quickstart.md</code></td><td>Guía de validación: prerrequisitos, comandos de prueba objetivo, fixtures, 12 escenarios, criterios de aprobación</td><td><span class="tag t-ok">Completo</span></td></tr>
   <tr><td><code>specs/001-.../checklists/requirements.md</code></td><td>Checklist de calidad de la especificación (todos los puntos marcados)</td><td><span class="tag t-ok">Superado</span></td></tr>
-  <tr><td><code>specs/001-.../tasks.md</code></td><td>Backlog de 69 tareas en 8 fases</td><td><span class="tag t-pend">0/69 hechas</span></td></tr>
+  <tr><td><code>specs/001-.../tasks.md</code></td><td>Backlog de 69 tareas en 8 fases</td><td><span class="tag t-pend">~26/69 hechas</span></td></tr>
   <tr><td><code>.specify/</code> (resto)</td><td>Configuración de Spec Kit: plantillas, scripts PowerShell, workflow, <code>feature.json</code> apuntando a la feature activa</td><td><span class="tag t-ok">Configurado</span></td></tr>
   <tr><td><code>.github/skills/speckit-*</code></td><td>9 skills de Copilot para ejecutar cada paso de Spec Kit (analyze, checklist, clarify, constitution, converge, implement, plan, specify, tasks)</td><td><span class="tag t-ok">Instalado</span></td></tr>
-  <tr><td><code>backend/</code>, <code>frontend/</code></td><td>Código de la aplicación</td><td><span class="tag t-no">No existe</span></td></tr>
-  <tr><td><code>.git/</code></td><td>Repositorio de control de versiones</td><td><span class="tag t-no">No existe</span></td></tr>
+  <tr><td><code>backend/</code>, <code>frontend/</code></td><td>Código de la aplicación (API .NET 10, BD SQLite, 32 tests xUnit, <code>NoticeCenter.tsx</code>, <code>oidcConfig.ts</code>)</td><td><span class="tag t-ok">En curso (Irene y JC)</span></td></tr>
+  <tr><td><code>.git/</code></td><td>Repositorio de control de versiones</td><td><span class="tag t-ok">Creado</span></td></tr>
+  <tr><td><code>Documentacion/Contratos_G1..G4/</code></td><td>Contratos OpenAPI, NuGet y mocks de los 4 grupos</td><td><span class="tag t-ok">Completado</span></td></tr>
 </table>
 
 <!-- ======================= 4 ======================= -->
@@ -230,7 +230,7 @@
   <tr><td>5. Plan</td><td>Diseño técnico y artefactos</td><td><span class="tag t-ok">Hecho</span></td><td><code>plan.md</code>, <code>research.md</code>, <code>data-model.md</code>, <code>contracts/</code>, <code>quickstart.md</code></td></tr>
   <tr><td>6. Tasks</td><td>Backlog ejecutable</td><td><span class="tag t-ok">Hecho</span></td><td><code>tasks.md</code> (69 tareas)</td></tr>
   <tr><td>7. Analyze</td><td>Revisión de coherencia spec–plan–tasks</td><td><span class="tag t-ok">Hecho (25/11)</span></td><td>Cobertura 39/39 (100 %); detectados 2 críticos (C1 copias, C2 logs), 5 medios (C3, I1, U1–U3) y 2 bajos (I2, D1)</td></tr>
-  <tr><td>8. Implement</td><td>Código y pruebas</td><td><span class="tag t-no">No iniciado</span></td><td>No existen <code>backend/</code> ni <code>frontend/</code></td></tr>
+  <tr><td>8. Implement</td><td>Código y pruebas</td><td><span class="tag t-pend">En curso</span></td><td>Base .NET 10 + BD + US2 + acuerdos G4 + 32/32 tests xUnit pasando (faltan US1, US3, US4, US5 y frontend completo)</td></tr>
 </table>
 
 <!-- ======================= 5 ======================= -->
@@ -683,7 +683,7 @@ frontend/
 <p>Revisando todos los documentos he encontrado estos puntos, que conviene tratar en la próxima reunión del equipo:</p>
 <table>
   <tr><th>#</th><th>Observación</th><th>Impacto</th><th>Recomendación</th></tr>
-  <tr><td>1</td><td>La carpeta <b>no tiene repositorio Git</b></td><td><span class="tag t-no">Alto</span> – riesgo de perder trabajo, sin historial ni ramas (Spec Kit asume la rama <code>001-comunicacion-equipaciones</code>)</td><td>Crear el repositorio y subir la documentación antes de empezar a programar</td></tr>
+  <tr><td>1</td><td><s>La carpeta no tiene repositorio Git</s></td><td><span class="tag t-ok">RESUELTO (Irene)</span></td><td>Repositorio <code>.git</code> creado y operativo en <code>RUGBY-APP</code></td></tr>
   <tr><td>2</td><td><b>Posible contradicción sobre el entrenador y los avisos:</b> la spec permite al entrenador emitir avisos urgentes con ámbito, pero la sección G2 de la Constitución dice que en la v1 el entrenador «no podrá crear o enviar avisos generales»</td><td><span class="tag t-no">Alto</span> – la Constitución prevalece</td><td>Aclarar con el responsable si «aviso urgente con ámbito» está permitido o hay que retirar ese permiso de la spec</td></tr>
   <tr><td>3</td><td>La Constitución v1.4.0 <b>no está ratificada</b> (fecha de ratificación «TODO»)</td><td><span class="tag t-pend">Medio</span></td><td>Pedir la aprobación formal del equipo/profesor</td></tr>
   <tr><td>4</td><td>Transporte de eventos: la Constitución nombra Azure Service Bus; la spec de G4 decide no presuponerlo</td><td><span class="tag t-pend">Medio</span></td><td>Cerrar en T007 y actualizar ambos documentos</td></tr>
@@ -724,17 +724,12 @@ frontend/
 <!-- ======================= 13 ======================= -->
 <h2 class="pb" id="sec-42">13. Próximos pasos recomendados para el siguiente sprint</h2>
 <ol>
-  <li><b>Higiene del proyecto:</b> crear el repositorio Git, primera subida con toda la documentación y rama <code>001-comunicacion-equipaciones</code>.</li>
-  <li><b>Revisión de coherencia:</b> ejecutar <code>/speckit-analyze</code> y resolver la duda del entrenador y los avisos (riesgo 2).</li>
-  <li><b>Reuniones con otros grupos:</b>
-    <ul>
-      <li>Con G1: contrato de identidad, mock de usuarios, contrato de alertas de Conselleria, propietario de la web pública.</li>
-      <li>Con G2 y G3: aprobar el borrador de eventos v1.0 (sobre todo <code>eventId</code> en <code>cuota.vence</code>) y el transporte.</li>
-      <li>Con el responsable del proyecto: versionado REST, base de datos, herramienta de frontend, privacidad y antiabuso.</li>
-    </ul></li>
-  <li><b>Sprint de arranque (Fase 1 + Fase 2):</b> T001–T003 y T010–T017. Se pueden empezar aunque T004–T009 sigan abiertas, dejando configurables los puntos no decididos.</li>
-  <li><b>Primer incremento entregable (MVP):</b> US1 (T018–T028) con mocks. No recoger datos reales de contacto hasta cerrar T008 y T009.</li>
-  <li>Después, en paralelo según capacidad: US2 y US3; luego US4 y US5; por último Polish.</li>
+  <li><span class="tag t-ok">HECHO (Irene y JC)</span> Repositorio Git, acuerdos G1–G4 (v1.1), contratos G1–G4 en <code>Documentacion/</code>, base .NET 10 + BD SQLite, módulo Avisos/Eventos (US2), validación JWT RS256/JWKS, clientes REST <code>g4-service</code> (G1/G2/G3), config PKCE <code>g4-web</code>, 32/32 tests en verde y Parte I + Sec. 7 de DCU.</li>
+  <li><b>Nicolás (Frontend completo):</b> montar <code>frontend/</code> (React+TS+Vite+Playwright), los 4 temas del sistema de diseño, <code>apiClient.ts</code>, pantallas públicas (Noticias y «Quiero unirme»), bloque de inicio para G1 y conectar <code>NoticeCenter.tsx</code> + <code>oidcConfig.ts</code>.</li>
+  <li><b>Carlota (Noticias, Contacto y Admin):</b> añadir entidades <code>Noticia</code> y <code>SolicitudContacto</code> al <code>DbContext</code> + migraciones EF Core, endpoints REST, pantallas Admin y Sec. 6 del Word DCU.</li>
+  <li><b>Giorgia (Equipaciones e Incidencias):</b> añadir entidades <code>Equipacion</code>, <code>HistorialEquipacion</code> e <code>IncidenciaMaterial</code>, endpoints REST, pantallas y Sec. 8 del Word DCU.</li>
+  <li><b>Entrega 15 de diciembre:</b> completar Sec. 6, 8–13 y Anexos de <code>Trabajo academico 2_actualizado.docx</code> con capturas reales, pruebas con 3–5 usuarios y test WCAG 2.1 AA.</li>
+  <li><b>Integración 14–22 de diciembre:</b> configurar issuer/hosts reales por entorno y ejecutar pruebas E2E con G1, G2 y G3.</li>
 </ol>
 <div class="box info">La planificación detallada por fechas (hitos del 27 nov, 30 nov, 9 dic, <b>15 dic</b> y 22 dic), el reparto entre las cinco personas y la ficha de entrega del 15 de diciembre están en el documento <b>02 – Planificación y reparto del trabajo</b>, en la misma carpeta <code>Documentacion</code>.</div>
 

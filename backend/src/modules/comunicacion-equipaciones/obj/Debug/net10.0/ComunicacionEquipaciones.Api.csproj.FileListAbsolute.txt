@@ -204,3 +204,4 @@ C:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\src\modules\comunicacion-equip
 C:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\src\modules\comunicacion-equipaciones\obj\Debug\net10.0\ComunicacionEquipaciones.Api.pdb
 C:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\src\modules\comunicacion-equipaciones\obj\Debug\net10.0\ComunicacionEquipaciones.Api.genruntimeconfig.cache
 C:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\src\modules\comunicacion-equipaciones\obj\Debug\net10.0\ref\ComunicacionEquipaciones.Api.dll
+c:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\src\modules\comunicacion-equipaciones\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json

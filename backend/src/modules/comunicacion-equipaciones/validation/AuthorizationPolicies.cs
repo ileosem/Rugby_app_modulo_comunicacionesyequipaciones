@@ -3,8 +3,8 @@ using ComunicacionEquipaciones.Api.Api.Avisos;
 namespace ComunicacionEquipaciones.Api.Validation;
 
 /// <summary>
-/// Políticas de autorización en servidor basadas únicamente en el contexto validado por G1 (T013).
-/// Nunca acepta userId ni roles enviados libremente por el cliente (FR-008).
+/// Políticas de autorización en servidor basadas únicamente en el contexto validado por G1
+/// y ámbitos de G2. Nunca acepta userId ni roles enviados libremente por el cliente.
 /// </summary>
 public static class AuthorizationPolicies
 {
@@ -17,12 +17,17 @@ public static class AuthorizationPolicies
     public static bool HasRole(AvisoCallerContext context, string role) =>
         context.Roles.Any(r => string.Equals(r, role, StringComparison.Ordinal));
 
+    /// <summary>
+    /// Permite gestionar noticias, contactos operativos y avisos globales del club
+    /// al rol propio de G4 (communications_staff) o a club_admin.
+    /// Los roles comunes (player, tutor, member, sponsor, supporter) nunca conceden acceso.
+    /// </summary>
     public static bool CanManageNewsOrContacts(AvisoCallerContext context) =>
-        HasRole(context, "club_admin");
+        HasRole(context, "communications_staff") || HasRole(context, "club_admin");
 
     public static bool CanEmitManualNotice(AvisoCallerContext context, IReadOnlyCollection<string> targetScopes)
     {
-        if (HasRole(context, "club_admin"))
+        if (HasRole(context, "communications_staff") || HasRole(context, "club_admin"))
         {
             return true;
         }

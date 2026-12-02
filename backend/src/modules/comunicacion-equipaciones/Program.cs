@@ -1,9 +1,14 @@
 using ComunicacionEquipaciones.Api.Api.Avisos;
 using ComunicacionEquipaciones.Api.Api.Errors;
+using ComunicacionEquipaciones.Api.Integrations.Auth;
 using ComunicacionEquipaciones.Api.Integrations.Events;
+using ComunicacionEquipaciones.Api.Integrations.G1;
+using ComunicacionEquipaciones.Api.Integrations.G2;
+using ComunicacionEquipaciones.Api.Integrations.G3;
 using ComunicacionEquipaciones.Api.Integrations.Infraestructura;
 using ComunicacionEquipaciones.Api.Mocks;
 using ComunicacionEquipaciones.Api.Persistence;
+using ComunicacionEquipaciones.Api.Validation;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,19 +19,62 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ComunicacionEquipacionesDbContext>(options =>
     options.UseSqlite(connectionString));
 
+var identityOptions = builder.Configuration.GetSection("Identity").Get<IdentityValidationOptions>()
+    ?? new IdentityValidationOptions();
+builder.Services.AddSingleton(identityOptions);
+
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+    ?? ["https://localhost:5173"];
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("G4ExactOrigins", policy =>
+    {
+        policy.WithOrigins(allowedOrigins)
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 builder.Services.AddScoped<IAvisoRepository, EfAvisoRepository>();
 builder.Services.AddScoped<EventNoticeHandler>();
+builder.Services.AddScoped<IntegrationSyncService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton(EventNoticeMappingOptions.DefaultDevelopment);
 
+builder.Services.AddHttpClient<IJwksProvider, HttpJwksProvider>();
+builder.Services.AddSingleton<JwtTokenValidator>();
+
+builder.Services.AddHttpClient<IServiceTokenProvider, OAuthClientCredentialsTokenProvider>();
+
+var g1BaseUrl = builder.Configuration["Integrations:G1BaseUrl"] ?? identityOptions.Authority;
+var g2BaseUrl = builder.Configuration["Integrations:G2BaseUrl"] ?? "https://localhost:7280";
+var g3BaseUrl = builder.Configuration["Integrations:G3BaseUrl"] ?? "http://localhost:5083";
+
+builder.Services.AddHttpClient<IG1ContactsClient, HttpG1ContactsClient>(c => c.BaseAddress = new Uri(g1BaseUrl));
+builder.Services.AddHttpClient<IG2DeportivaClient, HttpG2DeportivaClient>(c => c.BaseAddress = new Uri(g2BaseUrl));
+builder.Services.AddHttpClient<IG3SociosClient, HttpG3SociosClient>(c => c.BaseAddress = new Uri(g3BaseUrl));
+
 if (builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing"))
 {
-    builder.Services.AddSingleton<IInfraestructuraClient, MockInfraestructuraClient>();
+    builder.Services.AddSingleton<MockInfraestructuraClient>();
+    builder.Services.AddScoped<IInfraestructuraClient>(sp =>
+        new JwtInfraestructuraClient(
+            sp.GetRequiredService<JwtTokenValidator>(),
+            sp.GetRequiredService<IdentityValidationOptions>(),
+            sp.GetRequiredService<IHostEnvironment>(),
+            sp.GetRequiredService<IG2DeportivaClient>(),
+            sp.GetRequiredService<MockInfraestructuraClient>()));
 }
 else
 {
-    builder.Services.AddSingleton<IInfraestructuraClient>(_ =>
-        throw new InvalidOperationException("G1 real REST client must be configured in non-development environments."));
+    builder.Services.AddScoped<IInfraestructuraClient>(sp =>
+        new JwtInfraestructuraClient(
+            sp.GetRequiredService<JwtTokenValidator>(),
+            sp.GetRequiredService<IdentityValidationOptions>(),
+            sp.GetRequiredService<IHostEnvironment>(),
+            sp.GetRequiredService<IG2DeportivaClient>(),
+            mockFallback: null));
 }
 
 builder.Services.AddScoped<IAvisoIdentityContextResolver, AvisoIdentityContextResolver>();
@@ -56,6 +104,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.UseMiddleware<ApiErrorMiddleware>();
+app.UseCors("G4ExactOrigins");
 
 if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Testing"))
 {

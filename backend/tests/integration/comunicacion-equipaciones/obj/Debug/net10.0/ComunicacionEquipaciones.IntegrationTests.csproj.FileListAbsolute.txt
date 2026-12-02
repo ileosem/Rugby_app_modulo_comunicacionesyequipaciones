@@ -186,3 +186,4 @@ C:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\tests\integration\comunicacion
 C:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\tests\integration\comunicacion-equipaciones\obj\Debug\net10.0\ComunicacionEquipaciones.IntegrationTests.pdb
 C:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\tests\integration\comunicacion-equipaciones\obj\Debug\net10.0\ComunicacionEquipaciones.IntegrationTests.genruntimeconfig.cache
 C:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\tests\integration\comunicacion-equipaciones\obj\Debug\net10.0\ref\ComunicacionEquipaciones.IntegrationTests.dll
+c:\Users\irene\Documents\UNI3.4\RUGBY-APP\backend\tests\integration\comunicacion-equipaciones\bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json

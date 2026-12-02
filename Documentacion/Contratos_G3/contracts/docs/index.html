@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G3 · Referencia de API</title>
+<style>
+:root{font:16px/1.5 Inter,system-ui,sans-serif;color:#142a24;background:#f3f6f5;--brand:#086448;--line:#cbd9d3}*{box-sizing:border-box}body{margin:0}header{background:#074c38;color:#fff;padding:2rem max(1.2rem,calc((100vw - 1100px)/2))}h1{font-size:2rem;margin:.2rem 0}header p{max-width:70ch;margin:.5rem 0}main{max-width:1100px;margin:1.5rem auto;padding:0 1.2rem 3rem}label{display:block;font-weight:600;margin-bottom:.3rem}input[type=search]{width:100%;padding:.85rem;border:1px solid #6f8e80;border-radius:.5rem;font:inherit;background:white}input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ea8b32;outline-offset:3px}.toolbar{background:white;border:1px solid var(--line);padding:1rem;border-radius:.75rem;margin-bottom:1.25rem}.toolbar p{margin:.5rem 0 0}.notice{border-left:4px solid #c2630c;background:#fff2df;padding:.85rem 1rem;margin:1rem 0}.stats{color:#405c50}.operation{background:white;border:1px solid var(--line);border-radius:.7rem;margin:.7rem 0;overflow:hidden}summary{cursor:pointer;min-height:60px;padding:.9rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;font-weight:600}summary::-webkit-details-marker{display:none}.method{min-width:4rem;padding:.2rem .4rem;border-radius:.25rem;color:white;background:#086448;text-align:center;font-size:.85rem}.post{background:#955000}.patch{background:#5b4290}.path{font-family:ui-monospace,Consolas,monospace;font-size:.95rem;overflow-wrap:anywhere}.description{padding:0 1rem 1rem;border-top:1px solid var(--line)}.description p{white-space:pre-line}.small{font-size:.875rem;color:#405c50}h2{font-size:1.25rem;margin:1.8rem 0 .5rem}h3{font-size:1rem}pre{overflow:auto;max-height:24rem;padding:1rem;background:#102e24;color:#edf7f1;border-radius:.5rem;font: .85rem/1.5 ui-monospace,Consolas,monospace}code{overflow-wrap:anywhere}a{color:#075b42}footer{margin-top:2rem}input[type=file]{font:inherit;max-width:100%}.error{color:#9e231d}#empty{padding:2rem;text-align:center}@media(max-width:600px){h1{font-size:1.6rem}summary{gap:.4rem}summary .summary{width:100%}}@media(prefers-color-scheme:dark){:root{color:#e4efe8;background:#10231b;--line:#3c5a4a}.toolbar,.operation{background:#1b3528}input[type=search]{background:#10231b;color:#e4efe8}.small,.stats{color:#b4cdbd}.notice{background:#47351e;color:#ffe4b9}a{color:#9de8bf}.description{color:#e4efe8}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><p>GRUPO 3 · CONTRATOS</p><h1>Socios y Cuotas</h1><p>Referencia de API local · OpenAPI 3.1 · <span id="version">1.0.0</span></p></header>
+<main>
+<div class="notice"><strong>Propuesta para revisión.</strong> Esta referencia documenta la entrega técnica local. OAuth de G1, transporte de G4 y reglas pendientes requieren acuerdo antes de declarar integración real.</div>
+<section class="toolbar" aria-label="Buscar operaciones">
+<label for="search">Buscar ruta u operación</label><input id="search" type="search" placeholder="Por ejemplo: pagos, /mi o cuotas" disabled>
+<p class="small">API local: <code>http://localhost:5083</code> · Access token Bearer, audiencia <code>socios-api</code>, scope <code>socios.api</code>.</p>
+<p><a id="download" href="/openapi.json" download="openapi-g3.json">Descargar contrato JSON</a></p>
+<p><label for="file">O cargar el contrato desde un archivo</label><input id="file" type="file" accept="application/json,.json"></p>
+</section>
+<p id="status" role="status">Cargando contrato local…</p><p id="count" class="stats"></p>
+<div id="operations"></div><p id="empty" hidden>No hay operaciones que coincidan con la búsqueda.</p>
+<details class="operation"><summary>Esquemas de datos</summary><div class="description" id="schemas"></div></details>
+<footer class="small">Datos de prueba ficticios. El mock no sustituye los servicios reales. Importes exactos en céntimos EUR; registrar pago no ejecuta un cargo bancario.</footer>
+</main>
+<script>
+let operations=[];
+const $=id=>document.getElementById(id);
+function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
+function codeBlock(value){return node('pre',JSON.stringify(value,null,2));}
+function resolve(value,doc){if(value&&value.$ref){const parts=value.$ref.replace(/^#\//,'').split('/');return parts.reduce((v,k)=>v?.[k],doc)||value;}return value;}
+function render(doc){
+ if(!doc.openapi||!doc.paths)throw new Error('El archivo no contiene un contrato OpenAPI válido.');
+ $('version').textContent=doc.info?.version||'';$('operations').replaceChildren();$('schemas').replaceChildren();operations=[];
+ for(const [path,methods] of Object.entries(doc.paths))for(const [method,operation] of Object.entries(methods)){
+  if(!['get','post','patch','put','delete'].includes(method))continue;
+  const details=node('details',undefined,'operation');const summary=node('summary');summary.append(node('span',method.toUpperCase(),'method '+method),node('span',path,'path'),node('span',operation.summary||'','summary'));details.append(summary);
+  const content=node('div',undefined,'description');content.append(node('p',operation.description||''));
+  content.append(node('p',operation.security?.length===0?'Sin autenticación (servicio o demo local).':'Autorización: '+(operation['x-authorization']||'access token válido')+'; scope socios.api.','small'));
+  if(operation.parameters){content.append(node('h3','Parámetros'));content.append(codeBlock(operation.parameters.map(x=>resolve(x,doc))));}
+  if(operation.requestBody){content.append(node('h3','Solicitud JSON'));content.append(codeBlock(operation.requestBody.content));}
+  for(const [status,responseOrRef] of Object.entries(operation.responses||{})){const response=resolve(responseOrRef,doc);content.append(node('h3',status+' · '+response.description));if(response.content)content.append(codeBlock(response.content));}
+  details.append(content);$('operations').append(details);operations.push({el:details,text:(method+' '+path+' '+operation.summary+' '+(operation.tags||[]).join(' ')).toLocaleLowerCase('es')});
+ }
+ for(const [name,schema] of Object.entries(doc.components?.schemas||{})){const details=node('details');details.append(node('summary',name));details.append(codeBlock(schema));$('schemas').append(details);}
+ $('status').textContent='Contrato cargado. Selecciona una operación para ver parámetros, esquemas y ejemplos.';$('status').className='';$('search').disabled=false;filter();
+}
+function filter(){const term=$('search').value.toLocaleLowerCase('es');let count=0;for(const operation of operations){operation.el.hidden=!operation.text.includes(term);if(!operation.el.hidden)count++;}$('count').textContent=count+' de '+operations.length+' operaciones';$('empty').hidden=count>0;}
+$('search').addEventListener('input',filter);
+$('file').addEventListener('change',async event=>{try{const file=event.target.files?.[0];if(file){const doc=JSON.parse(await file.text());render(doc);const blob=new Blob([JSON.stringify(doc,null,2)],{type:'application/json'});$('download').href=URL.createObjectURL(blob);}}catch(error){$('status').textContent=error.message;$('status').className='error';}});
+(async()=>{try{const response=await fetch('/openapi.json');if(!response.ok)throw new Error('HTTP '+response.status);render(await response.json());}catch(error){$('status').textContent='Para ver el contrato, arranca el mock/API y abre /docs, o selecciona contracts/openapi.json con el control de archivo.';$('status').className='error';}})();
+</script>
+</body>
+</html>

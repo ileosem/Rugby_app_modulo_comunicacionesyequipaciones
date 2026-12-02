@@ -40,6 +40,8 @@ public sealed class ComunicacionEquipacionesDbContext(
             entity.Property(a => a.Estado).HasConversion<string>().HasMaxLength(32).IsRequired();
 
             entity.Property(a => a.FuenteExternaId).HasMaxLength(128);
+            entity.Property(a => a.UrlFuenteOficial).HasMaxLength(512);
+            entity.Property(a => a.ComprobadoEn);
             entity.Property(a => a.ClaveIdempotencia).HasMaxLength(128);
             entity.Property(a => a.PayloadHash).HasMaxLength(128);
             entity.Property(a => a.EmisorUserId).HasMaxLength(128);

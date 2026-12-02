@@ -15,7 +15,7 @@
   </div>
   <table class="meta">
     <tr><td><b>Equipo:</b></td><td>Irene (SM), Carlota, Juan Carlos, Giorgia y Nicolás</td></tr>
-    <tr><td><b>Fecha:</b></td><td>1 de diciembre de 2026 — <b>¡Base del servidor, BD, Avisos (US2) y 22/22 tests YA HECHOS!</b></td></tr>
+    <tr><td><b>Fecha:</b></td><td>2 de diciembre de 2026 — <b>¡Base, BD, US2, Contratos G1–G4, JWT/REST G4 y 32/32 tests YA HECHOS!</b></td></tr>
     <tr><td><b>Cómo leer este documento:</b></td><td><b>1º)</b> Mira el apartado 1 para ver qué está <span class="tag t-ok">HECHO</span> y el orden exacto de lo que falta.<br><b>2º)</b> Busca tu nombre y sigue tus pasos pendientes.</td></tr>
   </table>
 </div>
@@ -56,13 +56,15 @@
 <p>Esta es la regla más importante para no pisarnos ni quedarnos parados:</p>
 
 <pre style="font-size:9pt; line-height:1.5;">
-[✅ YA HECHO A 1 DE DICIEMBRE]
-   ├── ✅ Git + .NET 10.0.404 + acuerdos G1/G2/G3 + specs actualizadas
-   ├── ✅ Contratos y NuGet: openapi-g4.json + examples-g4.zip + ValenciaRugby.G4.Contracts.1.0.0.nupkg
-   ├── ✅ Irene (Base + BD): solución .sln, EF Core + SQLite (Avisos), Program.cs + Swagger,
-   │       ApiErrorMiddleware, MockInfraestructuraClient (6 usuarios), AuthorizationPolicies y FoundationContractTests
+[✅ YA HECHO A 2 DE DICIEMBRE]
+   ├── ✅ Irene: Git + .NET 10.0.404 + acuerdos G1–G4 cerrados + contratos G1/G2/G3/G4 en Documentacion/
+   ├── ✅ Irene (Base + BD): solución .sln, EF Core + SQLite (Avisos), Program.cs + Swagger + CORS,
+   │       ApiErrorMiddleware, MockInfraestructuraClient, AuthorizationPolicies y FoundationContractTests
+   ├── ✅ Irene (Acuerdos G4.md v1.1): JWT RS256/JWKS (JwtTokenValidator), g4-service (ServiceTokenProvider),
+   │       clientes REST G2/G3/G1 + IntegrationSyncService, Conselleria oficial, oidcConfig.ts (g4-web)
+   │       y Parte I + Introducción de Trabajo academico 2_actualizado.docx
    └── ✅ Juan Carlos (US2): Aviso.cs, eventos+idempotencia, AvisosEndpoints.cs, tests xUnit,
-           NoticeCenter.tsx y texto Sec. 7 DCU  ──▶  ✅ 22/22 PRUEBAS EN VERDE
+           NoticeCenter.tsx y texto Sec. 7 DCU  ──▶  ✅ 32/32 PRUEBAS EN VERDE
         │
         ▼ (LO QUE FALTA POR HACER EN ORDEN DESDE HOY)
 [PASO 1 · 1-4 dic]  ⚡ EN PARALELO AHORA MISMO:
@@ -87,11 +89,11 @@
 <h3 id="sec-2">Tabla de bloqueos: ¿Qué NO puede empezar hasta que termine otra cosa?</h3>
 <table>
   <tr><th>Lo que quieres hacer</th><th>🔒 No puedes empezar hasta que…</th><th>¿Por qué?</th></tr>
-  <tr><td>Clonar y trabajar en equipo</td><td><b>Irene</b> cree el repositorio Git</td><td>Sin repo compartido cada uno tendría los archivos por separado</td></tr>
-  <tr><td>Escribir permisos, rutas <code>/api/v1/</code>, errores <code>problem+json</code>, OpenAPI y mock de G1</td><td><b>Irene</b> cierre los acuerdos con G1/G2/G3 y actualice los nombres de roles (25–27 nov)</td><td>Si empezáis antes con los nombres viejos (<code>administrador</code>, <code>/api</code>…), luego tendréis que borrarlo y rehacerlo</td></tr>
-  <tr><td>Publicar el paquete NuGet de eventos (Juan Carlos)</td><td><b>G2 y G3</b> confirmen los campos (sobre todo <code>eventId</code> en <code>cuota.vence</code>)</td><td>Si G3 no confirma <code>eventId</code>, publicaríamos un NuGet que luego no usarían</td></tr>
-  <tr><td>Crear tus tablas y pruebas (JC, Giorgia)</td><td><b>Carlota</b> cree la solución .NET y la Base de Datos base (T001, T014)</td><td>Todos los módulos guardan sus tablas dentro de la misma BD de G4</td></tr>
-  <tr><td>Probar si un rol tiene permiso o no</td><td><b>Irene</b> cree el usuario falso de G1 y los permisos (T012, T013)</td><td>Sin eso el servidor no sabe si quien entra es jugador o administrador</td></tr>
+  <tr><td>Clonar y trabajar en equipo</td><td><span class="tag t-ok">HECHO (Irene)</span> El repositorio Git ya está creado</td><td>Podéis clonar y trabajar directamente sobre la rama activa</td></tr>
+  <tr><td>Escribir permisos, rutas <code>/api/v1/</code>, errores <code>problem+json</code>, OpenAPI y mock de G1</td><td><span class="tag t-ok">HECHO (Irene y JC)</span> Contratos, middleware, JWT RS256 y mock ya implementados</td><td>Ya podéis usar directamente <code>ApiErrorMiddleware</code>, <code>AuthorizationPolicies</code> y <code>JwtInfraestructuraClient</code></td></tr>
+  <tr><td>Publicar el paquete NuGet de eventos</td><td><span class="tag t-ok">HECHO (Irene y JC)</span> <code>ValenciaRugby.G4.Contracts.1.0.0.nupkg</code> publicado</td><td>Contratos de G1, G2, G3 y G4 ya disponibles en <code>Documentacion/Contratos_G*</code></td></tr>
+  <tr><td>Crear tus tablas y pruebas (Carlota, Giorgia)</td><td><span class="tag t-ok">HECHO (Irene)</span> Solución .NET y <code>ComunicacionEquipacionesDbContext</code> listos</td><td>Carlota y Giorgia ya pueden añadir sus <code>DbSet</code> y migraciones sobre la BD existente</td></tr>
+  <tr><td>Probar si un rol tiene permiso o no</td><td><span class="tag t-ok">HECHO (Irene)</span> <code>MockInfraestructuraClient</code> + <code>JwtTokenValidator</code> listos</td><td>Probado con 24 tests de contrato en verde</td></tr>
   <tr><td>Conectar una pantalla con el servidor</td><td><b>Nicolás</b> haga el conector (<code>apiClient</code>) y el compañero termine ese endpoint</td><td>La pantalla necesita saber a qué dirección llamar y qué datos esperar</td></tr>
   <tr><td>Hacer las capturas reales para el Word DCU</td><td>Las pantallas estén terminadas (aprox. 12–13 dic)</td><td>No puedes hacer capturas de una pantalla que aún no existe</td></tr>
   <tr><td>Probar el login real (sin usuarios falsos)</td><td><b>G1</b> entregue su servidor real el 9 de diciembre</td><td>Si G1 se retrasa, seguimos con nuestros usuarios falsos (está permitido)</td></tr>

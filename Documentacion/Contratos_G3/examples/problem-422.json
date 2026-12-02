@@ -1,0 +1,8 @@
+{
+  "type": "about:blank",
+  "title": "Operación no soportada",
+  "status": 422,
+  "detail": "Solo se admite el pago íntegro exacto de la obligación.",
+  "instance": "/api/v1/socios/pagos",
+  "code": "IMPORTE_NO_SOPORTADO"
+}

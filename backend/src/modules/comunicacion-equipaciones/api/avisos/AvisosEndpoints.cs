@@ -44,7 +44,9 @@ public sealed record AvisoResponse(
     [property: JsonPropertyName("origen")] string Origen,
     [property: JsonPropertyName("estado")] string Estado,
     [property: JsonPropertyName("creadoEn")] DateTimeOffset CreadoEn,
-    [property: JsonPropertyName("expiraEn")] DateTimeOffset? ExpiraEn)
+    [property: JsonPropertyName("expiraEn")] DateTimeOffset? ExpiraEn,
+    [property: JsonPropertyName("urlFuenteOficial")] string? UrlFuenteOficial = null,
+    [property: JsonPropertyName("comprobadoEn")] DateTimeOffset? ComprobadoEn = null)
 {
     /// <summary>
     /// Proyecta un Aviso a su DTO público de lectura sin exponer nunca
@@ -59,7 +61,9 @@ public sealed record AvisoResponse(
         Origen: aviso.Origen.ToApiString(),
         Estado: aviso.Estado.ToApiString(),
         CreadoEn: aviso.CreadoEn,
-        ExpiraEn: aviso.ExpiraEn);
+        ExpiraEn: aviso.ExpiraEn,
+        UrlFuenteOficial: aviso.UrlFuenteOficial,
+        ComprobadoEn: aviso.ComprobadoEn);
 }
 
 public sealed record PaginatedAvisosResponse(
@@ -76,7 +80,10 @@ public sealed record CrearAvisoRequest(
     [property: JsonPropertyName("rolesDestino")] IReadOnlyList<string>? RolesDestino,
     [property: JsonPropertyName("userIdsDestino")] IReadOnlyList<string>? UserIdsDestino,
     [property: JsonPropertyName("ambitosDestino")] IReadOnlyList<string>? AmbitosDestino,
-    [property: JsonPropertyName("expiraEn")] DateTimeOffset? ExpiraEn);
+    [property: JsonPropertyName("expiraEn")] DateTimeOffset? ExpiraEn,
+    [property: JsonPropertyName("esFuenteConselleria")] bool EsFuenteConselleria = false,
+    [property: JsonPropertyName("urlFuenteOficial")] string? UrlFuenteOficial = null,
+    [property: JsonPropertyName("comprobadoEn")] DateTimeOffset? ComprobadoEn = null);
 
 public sealed record ProblemDetailsResponse(
     [property: JsonPropertyName("type")] string Type,
@@ -228,17 +235,18 @@ public static class AvisosEndpoints
                 caller.ErrorDetail ?? "Es necesario iniciar sesión con un token válido de G1.");
         }
 
-        var isAdmin = caller.Context.Roles.Contains("club_admin", StringComparer.OrdinalIgnoreCase);
+        var isStaffOrAdmin = caller.Context.Roles.Contains("communications_staff", StringComparer.OrdinalIgnoreCase) ||
+                             caller.Context.Roles.Contains("club_admin", StringComparer.OrdinalIgnoreCase);
         var isCoach = caller.Context.Roles.Contains("coach", StringComparer.OrdinalIgnoreCase);
 
-        if (!isAdmin && !isCoach)
+        if (!isStaffOrAdmin && !isCoach)
         {
             return Problem(
                 httpContext,
                 StatusCodes.Status403Forbidden,
                 "g4.permission.denied",
                 "Permiso insuficiente",
-                "Solo club_admin o coach pueden emitir avisos manuales.");
+                "Solo communications_staff, club_admin o coach pueden emitir avisos manuales.");
         }
 
         if (request is null)
@@ -282,7 +290,10 @@ public static class AvisosEndpoints
             request.UserIdsDestino,
             request.AmbitosDestino,
             request.ExpiraEn,
-            ahora);
+            ahora,
+            request.EsFuenteConselleria,
+            request.UrlFuenteOficial,
+            request.ComprobadoEn);
 
         foreach (var campo in erroresDominio)
         {
@@ -304,7 +315,7 @@ public static class AvisosEndpoints
         }
 
         // Validación de ámbito para coach (G2): solo puede emitir sobre ámbitos que le pertenecen
-        if (!isAdmin && isCoach)
+        if (!isStaffOrAdmin && isCoach)
         {
             var ambitosSolicitados = request.AmbitosDestino ?? [];
             var fueraDeAmbito = ambitosSolicitados.Any(a =>
@@ -343,7 +354,10 @@ public static class AvisosEndpoints
             userIdsDestino: request.UserIdsDestino,
             ambitosDestino: request.AmbitosDestino,
             creadoEn: ahora,
-            expiraEn: request.ExpiraEn);
+            expiraEn: request.ExpiraEn,
+            esFuenteConselleria: request.EsFuenteConselleria,
+            urlFuenteOficial: request.UrlFuenteOficial,
+            comprobadoEn: request.ComprobadoEn);
 
         await repository.AddAsync(nuevoAviso, cancellationToken);
 
