@@ -117,7 +117,7 @@ public static class AvisosEndpoints
 
         group.MapPost(string.Empty, CrearAvisoManualAsync)
             .WithName("crearAvisoManual")
-            .WithSummary("Emite un aviso manual (club_admin o coach en su ámbito de G2)");
+            .WithSummary("Emite un aviso manual (solo club_admin o communications_staff)");
 
         return endpoints;
     }
@@ -237,16 +237,15 @@ public static class AvisosEndpoints
 
         var isStaffOrAdmin = caller.Context.Roles.Contains("communications_staff", StringComparer.OrdinalIgnoreCase) ||
                              caller.Context.Roles.Contains("club_admin", StringComparer.OrdinalIgnoreCase);
-        var isCoach = caller.Context.Roles.Contains("coach", StringComparer.OrdinalIgnoreCase);
 
-        if (!isStaffOrAdmin && !isCoach)
+        if (!isStaffOrAdmin)
         {
             return Problem(
                 httpContext,
                 StatusCodes.Status403Forbidden,
                 "g4.permission.denied",
                 "Permiso insuficiente",
-                "Solo communications_staff, club_admin o coach pueden emitir avisos manuales.");
+                "Solo communications_staff o club_admin pueden emitir avisos manuales en v1.");
         }
 
         if (request is null)
@@ -312,35 +311,6 @@ public static class AvisosEndpoints
                 "Validación inválida",
                 "Revisa los campos obligatorios, el catálogo permitido y la fecha de caducidad en avisos urgentes.",
                 camposInvalidos);
-        }
-
-        // Validación de ámbito para coach (G2): solo puede emitir sobre ámbitos que le pertenecen
-        if (!isStaffOrAdmin && isCoach)
-        {
-            var ambitosSolicitados = request.AmbitosDestino ?? [];
-            var fueraDeAmbito = ambitosSolicitados.Any(a =>
-                !caller.Context.Ambitos.Contains(a, StringComparer.Ordinal));
-
-            if (ambitosSolicitados.Count == 0 && (request.UserIdsDestino?.Count ?? 0) == 0)
-            {
-                return Problem(
-                    httpContext,
-                    StatusCodes.Status403Forbidden,
-                    "g4.permission.denied",
-                    "Permiso insuficiente",
-                    "Un entrenador solo puede emitir avisos dentro de sus ámbitos autorizados.");
-            }
-
-            if (fueraDeAmbito)
-            {
-                return Problem(
-                    httpContext,
-                    StatusCodes.Status403Forbidden,
-                    "g4.permission.denied",
-                    "Permiso insuficiente",
-                    "No tienes ámbito autorizado sobre uno o más equipos/categorías indicados.",
-                    ["ambitosDestino"]);
-            }
         }
 
         var nuevoAviso = Aviso.CrearManual(

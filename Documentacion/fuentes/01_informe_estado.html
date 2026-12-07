@@ -59,7 +59,7 @@
     <div style="margin-top:10px;">Documento de traspaso para Scrum Master</div>
   </div>
   <table class="meta">
-    <tr><td><b>Fecha del informe:</b></td><td>2 de diciembre de 2026 (actualizado con acuerdos G1–G4, JWT/clientes REST, 32/32 tests y Parte I DCU)</td></tr>
+    <tr><td><b>Fecha del informe:</b></td><td>7 de diciembre de 2026 (actualizado: 37/73 tareas hechas · frontend base T002 creado · 76/76 tests en verde)</td></tr>
     <tr><td><b>Carpeta del proyecto:</b></td><td><code>Documents\UNI3.4\RUGBY-APP</code></td></tr>
     <tr><td><b>Rama/feature activa:</b></td><td><code>001-comunicacion-equipaciones</code></td></tr>
     <tr><td><b>Metodología:</b></td><td>Scrum + Spec Kit (desarrollo guiado por especificaciones)</td></tr>
@@ -141,7 +141,9 @@
   <li><span class="tag t-ok">HECHO (Juan Carlos · 1 dic · US2)</span> Implementados <code>Aviso.cs</code>, contratos/fixtures/adaptador/manejador idempotente de eventos G2/G3, <code>AvisosEndpoints.cs</code>, tests xUnit (<code>AvisosReadTests</code>, <code>AvisosCreateTests</code>, <code>AvisoSourceAndIdempotencyTests</code>), pantalla <code>NoticeCenter.tsx</code> y redacción de Sec. 7 (7.1–7.3 y 7.5) en <code>Trabajo academico 2.docx</code>.</li>
   <li><span class="tag t-ok">HECHO (Irene · 2 dic · Acuerdos G4.md v1.1 + DCU)</span> Validación JWT RS256/JWKS (<code>JwtTokenValidator.cs</code>, <code>JwtInfraestructuraClient.cs</code>), CORS exacto (<code>https://localhost:5173</code>), políticas de <code>communications_staff</code> y <code>kit_staff</code>, verificación oficial Conselleria (<code>urlFuenteOficial</code> + <code>comprobadoEn</code>), proveedor <code>g4-service</code> (<code>ServiceTokenProvider.cs</code>), clientes REST G2/G3/G1 (<code>G2DeportivaClient.cs</code>, <code>G3SociosClient.cs</code>, <code>G1ContactsClient.cs</code>), <code>IntegrationSyncService.cs</code>, config PKCE <code>g4-web</code> (<code>oidcConfig.ts</code>), <b>76/76 pruebas en verde</b> (65 contrato + 11 integración) y <b>Introducción + Parte I (Sec. 1–5)</b> de <code>Trabajo academico 2_actualizado.docx</code>.</li>
   <li><span class="tag t-ok">HECHO (Carlota · 2 dic · US1 backend + US5 completo)</span> Implementadas entidades y repositorios <code>Noticia.cs</code> y <code>SolicitudContacto.cs</code> (<code>EfNoticiaRepository</code>, <code>EfSolicitudContactoRepository</code>), endpoints REST de Noticias (<code>GET</code> listado/detalle, <code>POST</code>) y Solicitudes de Contacto (<code>POST</code> público con antiabuso <code>SlidingWindowContactAbuseGuard</code>, <code>GET</code> y <code>PATCH .../estado</code>), <code>PiiSanitizer</code> en <code>ApiErrorMiddleware</code>, pantallas <code>AdminNewsForm.tsx</code> y <code>ContactRequestQueue.tsx</code> (tokens CSS alineados a <code>SKILL.md</code>), y pruebas xUnit (<b>76/76 en verde</b>).</li>
-  <li><span class="tag t-pend">FALTA POR HACER</span> (1) <b>Nicolás:</b> completar <code>frontend/</code> (app React+TS+Vite+Playwright, 4 temas, <code>apiClient.ts</code>, pantallas públicas y conexión con <code>NoticeCenter.tsx</code> + <code>oidcConfig.ts</code>); (2) <b>Carlota:</b> <span class="tag t-ok">CÓDIGO HECHO</span> (solo queda su Sec. 6 en el Word DCU); (3) <b>Giorgia:</b> tablas, endpoints y pantallas de Equipaciones e Incidencias + Sec. 8 DCU; (4) <b>Todos (hasta 15 dic):</b> completar Sec. 6, 8–13 y Anexos del Word DCU con capturas y pruebas de usuario; (5) <b>14–22 dic:</b> conectar G1/G2/G3 reales por entorno y pruebas finales.</li>
+  <li><span class="tag t-ok">HECHO (Nicolás · 7 dic · T002)</span> Creado el proyecto <code>frontend/</code> con React 19, TypeScript, Vite 8, <code>vite-plugin-pwa</code>, <code>react-router-dom</code>, Playwright y <code>@axe-core/playwright</code>.</li>
+  <li><span class="tag t-ok">HECHO (Irene · 2 dic · Ajuste G2)</span> Eliminado permiso de <code>coach</code> para emitir avisos en v1 (solo lectura en avisos; 76/76 tests en verde).</li>
+  <li><span class="tag t-pend">FALTA POR HACER</span> (1) <b>Nicolás:</b> <code>apiClient.ts</code>, <code>ModuleLayout.tsx</code> (4 temas + <code>es.json</code>), cambiar <code>index.html</code> a español + pegar Clarity (<code>zmuz775mj4</code>), pantallas públicas (Noticias, «Quiero unirme»), bloque de inicio G4 y conectar <code>NoticeCenter.tsx</code> / Admin; (2) <b>Giorgia:</b> tablas, endpoints, tests y pantallas de Equipaciones e Incidencias (US3 y US4, <code>T039–T055</code>) + Sec. 8 DCU; (3) <b>Todos (hasta 15 dic):</b> completar Sec. 8–13 y Anexos de <code>Trabajo academico 2_actualizado.docx</code> con capturas reales y pruebas con usuarios; (4) <b>14–22 dic:</b> integración real con G1/G2/G3 y pruebas finales (<code>T063–T073</code>).</li>
 </ul></div>
 
 <h2 id="sec-1">1. Resumen ejecutivo</h2>
@@ -150,7 +152,7 @@
 
 <div class="kpis">
   <div class="kpi"><b>100 %</b><span>Especificación y diseño</span></div>
-  <div class="kpi"><b>36 / 73</b><span>Tareas hechas (Irene, JC y Carlota)</span></div>
+  <div class="kpi"><b>37 / 73</b><span>Tareas hechas (Irene, JC, Carlota, Nicolás)</span></div>
   <div class="kpi"><b>76 / 76</b><span>Pruebas xUnit pasando</span></div>
   <div class="kpi"><b>4 / 4</b><span>Contratos G1–G4 en Documentacion/</span></div>
   <div class="kpi"><b>5</b><span>Historias de usuario (2×P1, 2×P2, 1×P3)</span></div>

@@ -15,7 +15,7 @@
     <div style="font-size:15pt;">Comunicaciones y Equipaciones · del 25 de noviembre al 22 de diciembre de 2026</div>
   </div>
   <table class="meta">
-    <tr><td><b>Fecha:</b></td><td>2 de diciembre de 2026 (actualizado con acuerdos G1–G4, JWT/clientes REST, 32/32 tests y Parte I DCU)</td></tr>
+    <tr><td><b>Fecha:</b></td><td>7 de diciembre de 2026 (37/73 tareas hechas · T002 frontend creado · 76/76 pruebas xUnit en verde)</td></tr>
     <tr><td><b>Integrantes (5):</b></td><td><b>Irene</b> (Scrum Master), <b>Carlota</b>, <b>Juan Carlos</b>, <b>Giorgia</b> y <b>Nicolás</b></td></tr>
     <tr><td><b>Arquitectura:</b></td><td>Base de datos propia + API REST propia por módulo + paquetes <b>NuGet</b> para compartir contratos y clientes entre módulos</td></tr>
     <tr><td><b>Entrega 15 de diciembre:</b></td><td><b>Documento de DCU</b> («Prototipo del Club de Rugby…» en <b>Word o PDF</b>) + hito técnico de las 3 capas de G4 listas</td></tr>
@@ -49,19 +49,19 @@
   <li><span class="tag t-ok">HECHO (Juan Carlos · 1 dic)</span> Módulo de Avisos y Eventos (US2): <code>Aviso.cs</code>, eventos G2/G3 idempotentes (<code>EventContracts.cs</code>, <code>EventNoticeHandler.cs</code>, <code>EventTransportAdapter.cs</code>), <code>AvisosEndpoints.cs</code>, tests xUnit, <code>NoticeCenter.tsx</code> y texto de Sec. 7 (7.1–7.3, 7.5) en <code>Trabajo academico 2.docx</code>.</li>
   <li><span class="tag t-ok">HECHO (Irene · 2 dic)</span> Implementación completa de los acuerdos de <code>G4.md</code> (v1.1): validación JWT RS256/JWKS (<code>JwtTokenValidator.cs</code>, <code>JwtInfraestructuraClient.cs</code>), CORS exacto, políticas para <code>communications_staff</code>/<code>kit_staff</code>, verificación oficial Conselleria (<code>urlFuenteOficial</code> + <code>comprobadoEn</code>), proveedor <code>g4-service</code> (<code>ServiceTokenProvider.cs</code>), clientes REST G2/G3/G1 (<code>G2DeportivaClient.cs</code>, <code>G3SociosClient.cs</code>, <code>G1ContactsClient.cs</code>), <code>IntegrationSyncService.cs</code>, config PKCE <code>g4-web</code> (<code>oidcConfig.ts</code>), <b>76/76 tests en verde</b> (65 contrato + 11 integración) y <b>Introducción + Parte I (Sec. 1–5)</b> de <code>Trabajo academico 2_actualizado.docx</code>.</li>
   <li><span class="tag t-ok">HECHO (Carlota · 2 dic)</span> US1 backend + US5 completo: <code>Noticia.cs</code>, <code>SolicitudContacto.cs</code>, repositorios EF Core en <code>ComunicacionEquipacionesDbContext</code>, endpoints Noticias y Solicitudes de Contacto, <code>PiiSanitizer</code>, <code>AdminNewsForm.tsx</code>, <code>ContactRequestQueue.tsx</code> y tests xUnit (<b>76/76 en verde</b>).</li>
+  <li><span class="tag t-ok">HECHO (Nicolás · 7 dic)</span> Proyecto raíz <code>frontend/</code> creado (<code>T002</code>): React 19 + TypeScript + Vite 8 + PWA + Playwright + <code>@axe-core/playwright</code>.</li>
   <li><span class="tag t-pend">FALTA POR HACER (en orden)</span>
-    <b>1º)</b> <b>Nicolás:</b> completar <code>frontend/</code> (React+TS+Vite+Playwright), diseño (4 temas), <code>apiClient.ts</code>, pantallas públicas (Noticias, «Quiero unirme») y conectar <code>NoticeCenter.tsx</code> + <code>oidcConfig.ts</code>.<br>
-    <b>2º)</b> <b>Carlota:</b> <span class="tag t-ok">CÓDIGO HECHO</span> (solo queda completar su Sec. 6 del Word DCU).<br>
-    <b>3º)</b> <b>Giorgia:</b> añadir tablas, endpoints y pantallas de Equipaciones e Incidencias + Sec. 8 DCU.<br>
-    <b>4º)</b> <b>Todos (hasta 15 dic):</b> completar Sec. 6, 8–13 y Anexos de <code>Trabajo academico 2_actualizado.docx</code> con capturas reales, pruebas con 3–5 usuarios y test WCAG.<br>
-    <b>5º)</b> <b>14–22 dic:</b> conectar G1/G2/G3 reales mediante variables de entorno, pruebas E2E y entrega final.
+    <b>1º)</b> <b>Giorgia (US3 + US4):</b> tablas, repositorios EF Core, endpoints, tests y pantallas de Equipaciones e Incidencias (<code>T039–T055</code>).<br>
+    <b>2º)</b> <b>Nicolás (Frontend G4):</b> 4 temas CSS + <code>ModuleLayout.tsx</code> + <code>es.json</code>, <code>apiClient.ts</code>, poner <code>lang="es"</code> y Clarity (<code>zmuz775mj4</code>) en <code>index.html</code>, pantallas públicas (Noticias, «Quiero unirme»), bloque de inicio para G1 y conectar vistas ya creadas.<br>
+    <b>3º)</b> <b>Todos (hasta 15 dic):</b> terminar <code>Trabajo academico 2_actualizado.docx</code> (Sec. 8–13 + Anexos) con capturas reales y pruebas con 3–5 usuarios.<br>
+    <b>4º)</b> <b>14–22 dic:</b> conectar G1/G2/G3 reales mediante variables de entorno, pruebas E2E/WCAG (<code>T063–T073</code>) y entrega final.
   </li>
 </ul></div>
 
 <h2 id="sec-1">1. Punto de partida y arquitectura</h2>
 <div class="kpis">
   <div class="kpi"><b>100 %</b><span>Análisis y diseño hechos</span></div>
-  <div class="kpi"><b>36 / 73</b><span>Tareas hechas (Irene, JC, Carlota)</span></div>
+  <div class="kpi"><b>37 / 73</b><span>Tareas hechas (los 4 + Giorgia en curso)</span></div>
   <div class="kpi"><b>76 / 76</b><span>Tests xUnit en verde</span></div>
   <div class="kpi"><b>15 dic</b><span>Entrega 3 capas + Doc DCU</span></div>
 </div>
@@ -149,8 +149,14 @@
   <tr class="p2"><td><b>Carlota</b></td><td>Backend base, BD, Noticias, Contacto, Admin (API + UI)</td><td>Solución .NET 10, BD + EF Core + migraciones + seeding, <code>problem+json</code>, Swagger, API de Noticias (US1), Contacto (US1), Admin (US5) y <b>pantallas de Admin</b> (<code>T061</code>)</td><td><b>Sec. 3.3–3.4</b> (herramientas y unión), <b>Sec. 6 completa</b> (Presentación G4) y <b>Sec. 7.4</b> (Noticias)</td><td><b>47 h</b></td></tr>
   <tr class="p3"><td><b>Juan Carlos</b></td><td>Avisos y Eventos (Backend + Frontend)</td><td><span class="tag t-ok">HECHO</span> Entidad <code>Aviso</code> + idempotencia, NuGet de eventos (<code>evento.cambiado</code>, <code>cuota.vence</code>), adaptador de eventos, API de avisos, tests xUnit y pantalla Centro de Avisos + pop-up urgente (US2) <i>(pendiente de integración con BD/frontend común)</i></td><td><span class="tag t-ok">TEXTO HECHO</span> Sec. 7 (Comunicaciones: 7.1, 7.2, 7.3 y 7.5 + ejemplo cambio horario; <i>capturas 12 dic</i>)</td><td><b>46 h</b></td></tr>
   <tr class="p4"><td><b>Giorgia</b></td><td>Equipaciones e Incidencias (Backend + Frontend)</td><td>Entidades <code>Equipacion</code>, <code>HistorialEquipacion</code>, <code>IncidenciaMaterial</code>, ciclo de lavado/devolución, API de equipaciones e incidencias, pantallas de Equipación, «Pasar nota» y revisión (US3 y US4)</td><td>Sec. 8 (Equipaciones completa: 8.1 a 8.4 + ejemplo lavado tras partido)</td><td><b>47 h</b></td></tr>
-  <tr class="p5"><td><b>Nicolás</b></td><td>Frontend base, Sistema de diseño, Vistas públicas y Accesibilidad</td><td>Proyecto React/TS + Playwright, sistema de diseño común (4 temas), cliente API, pantallas de Noticias y «Quiero unirme», bloque de inicio para G1, pruebas E2E y WCAG</td><td>Sec. 3.1–3.2–3.5, Sec. 5 (Diseño visual), Sec. 9 (Usabilidad), Sec. 10 (Accesibilidad), Sec. 11 (Evaluación) y Anexos A y B</td><td><b>45 h</b></td></tr>
+  <tr class="p5"><td><b>Nicolás</b></td><td>Frontend base, Sistema de diseño, Vistas públicas y Accesibilidad <i>(solo parte de G4)</i></td><td>Proyecto React/TS + Playwright, sistema de diseño común de la Constitución (4 temas), <code>apiClient</code>, Clarity (<code>zmuz775mj4</code>), pantallas de Noticias y «Quiero unirme», bloque de inicio G4 para G1, conectar <code>NoticeCenter</code>/Admin/Equipación, pruebas E2E y WCAG. <b>NO hace pantallas de G1, G2 ni G3.</b></td><td>Sec. 3.1–3.2–3.5, Sec. 5 (Diseño visual), Sec. 9 (Usabilidad), Sec. 10 (Accesibilidad), Sec. 11 (Evaluación) y Anexos A y B</td><td><b>45 h</b></td></tr>
 </table>
+
+<div class="box info"><b>Aclaración importante para Nicolás (Frontend):</b>
+<ul>
+  <li><b>Sigue la guía de la aplicación (Constitución v1.4.0, sección «Sistema de diseño y pautas de interfaz»):</b> verde <code>#0F5B47</code>, naranja <code>#F28C1B</code>, Inter, tarjetas redondeadas, 4 temas (claro, oscuro, alto contraste, automático), navegación móvil inferior y menú PC.</li>
+  <li><b>NO tienes que programar toda la aplicación del club:</b> solo haces la <b>parte de G4</b> (campana <code>🔔</code> y panel de avisos, aviso importante en Inicio, Noticias, «Quiero unirme», Equipación/Incidencias con Giorgia, y Admin Comunicación/Equipación). No programes Login/Perfil (G1), ni Calendario/Equipos (G2), ni Cuotas/Tienda (G3); para navegar en pruebas pon solo botones/huecos de relleno.</li>
+</ul></div>
 
 <div class="box warn"><b>Ajustes añadidos tras ejecutar <code>/speckit-analyze</code> (25/11):</b>
 <ul>

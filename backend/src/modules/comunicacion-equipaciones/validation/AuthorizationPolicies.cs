@@ -25,20 +25,8 @@ public static class AuthorizationPolicies
     public static bool CanManageNewsOrContacts(AvisoCallerContext context) =>
         HasRole(context, "communications_staff") || HasRole(context, "club_admin");
 
-    public static bool CanEmitManualNotice(AvisoCallerContext context, IReadOnlyCollection<string> targetScopes)
-    {
-        if (HasRole(context, "communications_staff") || HasRole(context, "club_admin"))
-        {
-            return true;
-        }
-
-        if (!HasRole(context, "coach") || targetScopes.Count == 0)
-        {
-            return false;
-        }
-
-        return targetScopes.All(s => context.Ambitos.Contains(s, StringComparer.Ordinal));
-    }
+    public static bool CanEmitManualNotice(AvisoCallerContext context, IReadOnlyCollection<string> targetScopes) =>
+        HasRole(context, "communications_staff") || HasRole(context, "club_admin");
 
     public static bool CanManageEquipmentOrIncidents(AvisoCallerContext context) =>
         HasRole(context, "kit_staff");

@@ -57,12 +57,12 @@ public sealed class AvisosCreateTests
     }
 
     [Fact]
-    public async Task CrearAviso_CoachEnSuAmbito_Devuelve201()
+    public async Task CrearAviso_CommunicationsStaff_Devuelve201()
     {
         var repo = new InMemoryAvisoRepository();
         var resolver = new StubIdentityResolver(new CallerResolutionResult(
             CallerResolutionStatus.Authenticated,
-            new AvisoCallerContext("usr_coach_01", ["coach"], ["team_sub16"])));
+            new AvisoCallerContext("usr_comms_01", ["communications_staff"], [])));
         var clock = new FixedTimeProvider(EventFixtures.BaseTime);
         var http = new DefaultHttpContext();
         http.Request.Path = AvisosEndpoints.BaseRoute;
@@ -83,7 +83,7 @@ public sealed class AvisosCreateTests
     }
 
     [Fact]
-    public async Task CrearAviso_CoachFueraDeSuAmbito_Devuelve403()
+    public async Task CrearAviso_CoachEnV1_Devuelve403()
     {
         var repo = new InMemoryAvisoRepository();
         var resolver = new StubIdentityResolver(new CallerResolutionResult(
@@ -93,14 +93,14 @@ public sealed class AvisosCreateTests
         http.Request.Path = AvisosEndpoints.BaseRoute;
 
         var request = new CrearAvisoRequest(
-            Titulo: "Aviso indebido",
-            Mensaje: "Intento enviar a otro equipo.",
-            Prioridad: "informativa",
-            Tipo: "general",
+            Titulo: "Aviso de entrenador",
+            Mensaje: "Entrenamos en campo 2.",
+            Prioridad: "urgente",
+            Tipo: "cambio_campo",
             RolesDestino: null,
-            UserIdsDestino: null,
-            AmbitosDestino: ["team_senior_a"],
-            ExpiraEn: null);
+            UserIdsDestino: ["usr_player_01"],
+            AmbitosDestino: ["team_sub16"],
+            ExpiraEn: EventFixtures.BaseTime.AddHours(4));
 
         var result = await AvisosEndpoints.CrearAvisoManualAsync(http, request, resolver, repo);
 

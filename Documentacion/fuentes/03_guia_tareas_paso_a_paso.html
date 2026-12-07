@@ -15,7 +15,7 @@
   </div>
   <table class="meta">
     <tr><td><b>Equipo:</b></td><td>Irene (SM), Carlota, Juan Carlos, Giorgia y Nicolás</td></tr>
-    <tr><td><b>Fecha:</b></td><td>2 de diciembre de 2026 — <b>¡Base, BD, US2, Contratos G1–G4, JWT/REST G4 y 76/76 tests YA HECHOS (Irene, Juan Carlos y Carlota)!</b></td></tr>
+    <tr><td><b>Fecha:</b></td><td>7 de diciembre de 2026 — <b>¡37/73 tareas hechas! Backend Noticias/Avisos/Admin + Proyecto Frontend (T002) ¡LISTOS!</b></td></tr>
     <tr><td><b>Cómo leer este documento:</b></td><td><b>1º)</b> Mira el apartado 1 para ver qué está <span class="tag t-ok">HECHO</span> y el orden exacto de lo que falta.<br><b>2º)</b> Busca tu nombre y sigue tus pasos pendientes.</td></tr>
   </table>
 </div>
@@ -56,36 +56,29 @@
 <p>Esta es la regla más importante para no pisarnos ni quedarnos parados:</p>
 
 <pre style="font-size:9pt; line-height:1.5;">
-[✅ YA HECHO A 2 DE DICIEMBRE]
-   ├── ✅ Irene: Git + .NET 10.0.404 + acuerdos G1–G4 cerrados + contratos G1/G2/G3/G4 en Documentacion/
-   ├── ✅ Irene (Base + BD): solución .sln, EF Core + SQLite (Avisos), Program.cs + Swagger + CORS,
-   │       ApiErrorMiddleware, MockInfraestructuraClient, AuthorizationPolicies y FoundationContractTests
-   ├── ✅ Irene (Acuerdos G4.md v1.1): JWT RS256/JWKS (JwtTokenValidator), g4-service (ServiceTokenProvider),
-   │       clientes REST G2/G3/G1 + IntegrationSyncService, Conselleria oficial, oidcConfig.ts (g4-web)
-   │       y Parte I + Introducción de Trabajo academico 2_actualizado.docx
-   └── ✅ Juan Carlos (US2): Aviso.cs, eventos+idempotencia, AvisosEndpoints.cs, tests xUnit,
-           NoticeCenter.tsx y texto Sec. 7 DCU
-   └── ✅ Carlota (US1 backend + US5): Noticia.cs, SolicitudContacto.cs, EF Core, endpoints Noticias/Contacto,
-           PiiSanitizer, AdminNewsForm.tsx, ContactRequestQueue.tsx  ──▶  ✅ 76/76 PRUEBAS EN VERDE
+[✅ YA HECHO A 7 DE DICIEMBRE · 37/73 TAREAS · 76/76 PRUEBAS EN VERDE]
+   ├── ✅ Irene:       Git + .NET 10 + Base/BD EF Core + JWT RS256/clientes G1-G3 + coach solo lectura + Parte I DCU
+   ├── ✅ Juan Carlos: Aviso.cs, eventos G2/G3 idempotentes, AvisosEndpoints.cs, tests xUnit, NoticeCenter.tsx, Sec. 7 DCU
+   ├── ✅ Carlota:     Noticia.cs, SolicitudContacto.cs, repos EF Core, 5 endpoints Noticias/Contacto/Admin,
+   │                   AdminNewsForm.tsx, ContactRequestQueue.tsx, PiiSanitizer, tests xUnit y parte de DCU
+   └── ✅ Nicolás:     Proyecto base frontend/ creado (T002: React 19 + TS + Vite 8 + PWA + Playwright + axe-core)
         │
-        ▼ (LO QUE FALTA POR HACER EN ORDEN DESDE HOY)
-[PASO 1 · 1-4 dic]  ⚡ EN PARALELO AHORA MISMO:
-   ├── Nicolás: crear proyecto frontend/ (React+TS+Playwright), colores (4 temas), apiClient.ts y pegar Clarity (zmuz775mj4, ver Clarity_Configuracion.md)
-   ├── ✅ Carlota: tablas Noticia/SolicitudContacto, endpoints y pantallas Admin YA HECHOS
-   └── Giorgia: añadir tablas Equipacion, HistorialEquipacion e IncidenciaMaterial al DbContext + tests
+        ▼ (LO ÚNICO QUE FALTA POR HACER EN ORDEN DESDE HOY 7 DIC · mañana 8 dic festivo)
+[PASO 1 · 7-10 dic]  ⚡ EN PARALELO AHORA MISMO:
+   ├── Giorgia (US3 + US4): añadir tablas Equipacion, HistorialEquipacion e IncidenciaMaterial al DbContext + tests + endpoints
+   └── Nicolás (Frontend):  colores (4 temas) + ModuleLayout + es.json, apiClient.ts, lang="es" + Clarity (zmuz775mj4) en index.html
         │
-        ▼ (🔒 Cuando estén las tablas de Carlota y Giorgia y el frontend de Nicolás)
-[PASO 2 · 5-12 dic]  ⚡ EN PARALELO (8 dic festivo):
-   ├── ✅ Carlota: completado (pendiente solo su Sec. 6 DCU)
-   ├── Giorgia: endpoints y pantallas de Equipaciones e Incidencias
-   ├── Nicolás: pantallas públicas (Noticias, «Quiero unirme»), bloque de inicio para G1 y conectar NoticeCenter.tsx
-   └── Todos:   completar su parte del Word DCU (Trabajo academico 2.docx)
+        ▼ (🔒 Cuando Nicolás tenga apiClient/temas y Giorgia sus endpoints)
+[PASO 2 · 10-12 dic]  ⚡ EN PARALELO:
+   ├── Giorgia: pantallas de Equipaciones, «Pasar nota» y Panel de Material + Sec. 8 del Word DCU
+   ├── Nicolás: pantallas públicas (Noticias, «Quiero unirme»), bloque de inicio para G1 y conectar NoticeCenter/Admin
+   └── Todos:   completar Sec. 8–13 de Trabajo academico 2_actualizado.docx
         │
         ▼ (🔒 Cuando estén todas las pantallas)
-[PASO 3 · 12-15 dic]  Capturas reales + pruebas con 3-5 usuarios + test WCAG ──▶ ENTREGA 15 DIC (Word/PDF DCU)
+[PASO 3 · 12-15 dic]  Capturas reales + pruebas con 3-5 usuarios + Clarity + WCAG ──▶ ENTREGA 15 DIC (Word/PDF DCU)
         │
         ▼
-[PASO 4 · 14-22 dic]  Conectar G1/G2/G3 reales (JWT Bearer aud=g4-api) + pruebas finales ──▶ ENTREGA 22 DIC
+[PASO 4 · 14-22 dic]  Integración real con G1/G2/G3 + pruebas finales (T063–T073) ──▶ ENTREGA FINAL 22 DIC
 </pre>
 
 <h3 id="sec-2">Tabla de bloqueos: ¿Qué NO puede empezar hasta que termine otra cosa?</h3>
@@ -286,12 +279,12 @@ npx playwright install</pre>
 
 <table>
   <tr><th>Quién</th><th>Pasos a seguir</th><th>Cómo comprobar que funciona</th></tr>
-  <tr><td><b>Carlota</b></td><td>
+  <tr><td><b>Carlota</b><br><span class="tag t-ok">HECHO</span></td><td>
     1. Programa el listado y detalle de noticias públicas (<code>GET /noticias</code>, <code>GET /noticias/{id}</code>).<br>
     2. Programa el envío del formulario «Quiero unirme» (<code>POST /solicitudes-contacto</code>) comprobando que hay nombre de adulto, email o teléfono y casilla de privacidad marcada.<br>
     3. Programa las rutas de Administrador (<code>POST /noticias</code>, <code>GET /solicitudes-contacto</code>, <code>PATCH .../estado</code>).<br>
-    4. Construye las <b>pantallas de Admin</b>: <code>AdminNewsForm.tsx</code> (crear noticia) y <code>ContactRequestQueue.tsx</code> (lista y seguimiento de contactos) (<code>T061</code>).
-  </td><td>Los tests de Carlota pasan en verde. En Swagger y en la pantalla de Admin, solo <code>club_admin</code> puede crear noticias y ver contactos.</td></tr>
+    4. Construye las <b>pantallas de Admin</b>: <code>AdminNewsForm.tsx</code> y <code>ContactRequestQueue.tsx</code> (<code>T061</code>).
+  </td><td><span class="tag t-ok">HECHO</span> Todos los tests de US1 y US5 pasan en verde (76/76). Solo queda su Sec. 6 del Word DCU.</td></tr>
 
   <tr><td><b>Juan Carlos</b><br><span class="tag t-ok">HECHO</span></td><td>
     1. Programa el lector de avisos (<code>GET /avisos</code>) filtrando para que cada usuario solo vea los suyos y nunca los caducados (<code>AvisosEndpoints.cs</code>).<br>
@@ -308,10 +301,12 @@ npx playwright install</pre>
   </td><td>Al reportar una rotura se crea la incidencia «abierta» pero la camiseta sigue «asignada». Solo material ve el botón de «En lavado».</td></tr>
 
   <tr><td><b>Nicolás</b></td><td>
-    1. Crea las pantallas públicas: <b>Noticias</b> (con filtros General/Base/Senior) y el formulario <b>«Quiero unirme»</b> (<code>T027</code>).<br>
-    2. Crea el «bloque de inicio» de equipación para G1 (<code>N08</code>).<br>
-    3. Pasa las pruebas automáticas de <b>accesibilidad</b> (teclado, contraste, móvil y los 4 temas, <code>T065</code>) y junta las capturas de todos en el Word de DCU.
-  </td><td>Puedes entrar en Noticias, filtrar, abrir una jornada, pulsar «Quiero unirme» y enviar la solicitud hasta que se guarda en la BD.</td></tr>
+    <b>⚠️ IMPORTANTE:</b> sigue la guía visual de la Constitución (colores <code>#0F5B47</code> / <code>#F28C1B</code>, Inter, 4 temas, barra inferior móvil y menú PC), pero <b>NO programes toda la app</b> (ni Login/Perfil de G1, ni Calendario/Equipos de G2, ni Cuotas/Tienda de G3). <b>Solo nuestra parte de G4:</b><br>
+    1. Crea <code>frontend/</code> (React+TS+Playwright), el sistema de diseño (4 temas), <code>apiClient.ts</code> y pega el script de Clarity (<code>zmuz775mj4</code>) en <code>index.html</code>.<br>
+    2. Crea las pantallas públicas de G4: <b>Noticias</b> (filtros General/Base/Senior) y formulario <b>«Quiero unirme»</b> (<code>T027</code>).<br>
+    3. Crea el «bloque de inicio» de G4 (banner de aviso + resumen de equipación) para pasárselo a G1, y conecta las pantallas ya hechas (<code>NoticeCenter.tsx</code>, <code>AdminNewsForm.tsx</code>, <code>ContactRequestQueue.tsx</code>) + las de Giorgia.<br>
+    4. Pasa las pruebas de <b>accesibilidad</b> (teclado, contraste, móvil y 4 temas, <code>T065</code>) y maqueta las capturas en el Word de DCU.
+  </td><td>Puedes navegar por las pantallas de <b>G4</b> con los 4 temas, filtrar noticias, enviar «Quiero unirme» hasta la BD y ver los avisos/equipaciones sin errores.</td></tr>
 
   <tr><td><b>Irene</b></td><td>
     1. Desde el 9 dic, prueba a conectar nuestro servidor con el de G1 real.<br>

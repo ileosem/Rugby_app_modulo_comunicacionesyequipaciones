@@ -302,7 +302,7 @@ contra cada operación de escritura.
 | Enviar solicitud de contacto | Sí | Sí | Sí | Sí | Sí |
 | Consultar solicitudes de contacto | No | No | No | No | Sí |
 | Leer avisos propios | No | Sí | Sí | Sí | Sí |
-| Emitir aviso urgente | No | No | Sí, con ámbito | No | Sí |
+| Emitir aviso urgente | No | No | No (v1 solo lectura) | No | Sí (`club_admin` / `communications_staff`) |
 | Consultar equipación propia | No | Sí, vinculado | Sí, vinculado | Sí | Sí |
 | Consultar equipación de deportista vinculado | No | Sí, con relación validada | No aplica | No aplica | No aplica |
 | Consultar equipación de terceros | No | No | Sí, con ámbito | Sí, con ámbito | Sí, con ámbito |

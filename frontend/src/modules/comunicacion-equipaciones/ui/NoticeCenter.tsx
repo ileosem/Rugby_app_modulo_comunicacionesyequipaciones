@@ -133,9 +133,9 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
   const [readIds, setReadIds] = useState<Set<string>>(() => new Set());
   const [dismissedUrgentIds, setDismissedUrgentIds] = useState<Set<string>>(() => new Set());
 
-  // Estado del formulario manual (solo visible para club_admin / coach)
+  // Estado del formulario manual (solo visible para club_admin / communications_staff en v1)
   const canCreate = useMemo(
-    () => userRoles.some((r) => r === "club_admin" || r === "coach"),
+    () => userRoles.some((r) => r === "club_admin" || r === "communications_staff"),
     [userRoles]
   );
   const [showCreateForm, setShowCreateForm] = useState<boolean>(false);
@@ -467,7 +467,7 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
         </div>
       )}
 
-      {/* Formulario de envío manual (club_admin / coach) */}
+      {/* Formulario de envío manual (club_admin / communications_staff) */}
       {canCreate && showCreateForm && (
         <form
           onSubmit={handleCreateSubmit}

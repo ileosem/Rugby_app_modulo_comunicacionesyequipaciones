@@ -37,7 +37,7 @@
 | GET | `/api/v1/comunicacion/solicitudes-contacto` | `club_admin` | List contact requests |
 | PATCH | `/api/v1/comunicacion/solicitudes-contacto/{id}/estado` | `club_admin` | Update contact follow-up state |
 | GET | `/api/v1/comunicacion/avisos` | Authenticated | Read notices for current context |
-| POST | `/api/v1/comunicacion/avisos` | `coach`, `club_admin` | Create manual notices |
+| POST | `/api/v1/comunicacion/avisos` | `club_admin`, `communications_staff` | Create manual notices |
 | GET | `/api/v1/equipaciones/{userId}` | Linked or scoped role | Read authorized equipment |
 | PATCH | `/api/v1/equipaciones/{id}/estado` | `kit_staff` | Update equipment state |
 | POST | `/api/v1/equipaciones/incidencia` | `player`, `tutor`, `coach` | Report an incident |
