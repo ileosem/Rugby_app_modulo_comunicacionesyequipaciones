@@ -58,10 +58,10 @@ const MOCK_SOLICITUDES: SolicitudContactoItem[] = [
   },
 ];
 
-const ESTADO_META: Record<SolicitudEstado, { label: string; icon: string; tokenVar: string }> = {
-  recibida: { label: "Recibida", icon: "N", tokenVar: "var(--info)" },
-  en_seguimiento: { label: "En seguimiento", icon: "~", tokenVar: "var(--accent)" },
-  cerrada: { label: "Cerrada", icon: "v", tokenVar: "var(--ok)" },
+const ESTADO_META: Record<SolicitudEstado, { label: string; icon: string; tokenVar: string; textVar: string }> = {
+  recibida: { label: "Recibida", icon: "N", tokenVar: "var(--info)", textVar: "var(--info)" },
+  en_seguimiento: { label: "En seguimiento", icon: "~", tokenVar: "var(--accent)", textVar: "var(--warn-ink)" },
+  cerrada: { label: "Cerrada", icon: "v", tokenVar: "var(--ok)", textVar: "var(--ok-ink)" },
 };
 
 const INTERES_LABEL: Record<SolicitudInteres, string> = {
@@ -106,38 +106,52 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
   const [actionFeedback, setActionFeedback] = useState<string>("");
   const [actionError, setActionError] = useState<string>("");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [reloadNonce, setReloadNonce] = useState<number>(0);
 
   const headingId = useId();
 
-  const loadSolicitudes = useCallback(async () => {
-    if (!canManage) return;
+  const triggerReload = useCallback(() => {
     setStatus("loading");
     setErrorMessage("");
-    try {
-      const estadoParam = filtroEstado === "todas" ? undefined : filtroEstado;
-      if (fetchSolicitudes) {
-        const data = await fetchSolicitudes(estadoParam);
-        setSolicitudes(data);
-      } else {
-        const filtered = estadoParam
-          ? MOCK_SOLICITUDES.filter((s) => s.estado === estadoParam)
-          : MOCK_SOLICITUDES;
-        setSolicitudes(filtered);
-      }
-      setStatus("ready");
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : "No se pudieron cargar las solicitudes de contacto. Inténtalo de nuevo."
-      );
-    }
-  }, [canManage, fetchSolicitudes, filtroEstado]);
+    setReloadNonce((n) => n + 1);
+  }, []);
 
   useEffect(() => {
-    void loadSolicitudes();
-  }, [loadSolicitudes]);
+    if (!canManage) return;
+    let cancelled = false;
+
+    async function fetchItems() {
+      try {
+        const estadoParam = filtroEstado === "todas" ? undefined : filtroEstado;
+        if (fetchSolicitudes) {
+          const data = await fetchSolicitudes(estadoParam);
+          if (cancelled) return;
+          setSolicitudes(data);
+        } else {
+          const filtered = estadoParam
+            ? MOCK_SOLICITUDES.filter((s) => s.estado === estadoParam)
+            : MOCK_SOLICITUDES;
+          if (cancelled) return;
+          setSolicitudes(filtered);
+        }
+        setErrorMessage("");
+        setStatus("ready");
+      } catch (err) {
+        if (cancelled) return;
+        setStatus("error");
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : "No se pudieron cargar las solicitudes de contacto. Inténtalo de nuevo."
+        );
+      }
+    }
+
+    void fetchItems();
+    return () => {
+      cancelled = true;
+    };
+  }, [canManage, fetchSolicitudes, filtroEstado, reloadNonce]);
 
   if (!canManage) {
     return (
@@ -154,7 +168,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
           margin: "0 auto",
         }}
       >
-        <h1 id={headingId} style={{ margin: "0 0 0.5rem", fontSize: "1.25rem", color: "var(--danger)" }}>
+        <h1 id={headingId} style={{ margin: "0 0 0.5rem", fontSize: "1.25rem", color: "var(--danger-ink)" }}>
           Acceso restringido a administración
         </h1>
         <p style={{ margin: 0 }}>
@@ -237,14 +251,17 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                 key={option}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setFiltroEstado(option)}
+                onClick={() => {
+                  setStatus("loading");
+                  setFiltroEstado(option);
+                }}
                 style={{
                   minHeight: "44px",
                   padding: "0.45rem 0.85rem",
                   borderRadius: "10px",
                   border: active ? "2px solid var(--brand)" : "1px solid var(--line)",
                   backgroundColor: active ? "var(--brand)" : "var(--app)",
-                  color: active ? "var(--surface)" : "var(--ink)",
+                  color: active ? "var(--on-brand)" : "var(--ink)",
                   cursor: "pointer",
                   fontWeight: 600,
                 }}
@@ -261,7 +278,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
           role="status"
           aria-live="polite"
           style={{
-            color: "var(--ok)",
+            color: "var(--ok-ink)",
             fontWeight: 600,
             margin: "0 0 0.75rem",
             padding: "0.6rem 0.85rem",
@@ -278,7 +295,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
         <p
           role="alert"
           style={{
-            color: "var(--danger)",
+            color: "var(--danger-ink)",
             fontWeight: 600,
             margin: "0 0 0.75rem",
             padding: "0.6rem 0.85rem",
@@ -307,12 +324,12 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
             backgroundColor: "var(--app)",
           }}
         >
-          <p style={{ margin: "0 0 0.75rem", color: "var(--danger)", fontWeight: 600 }}>
+          <p style={{ margin: "0 0 0.75rem", color: "var(--danger-ink)", fontWeight: 600 }}>
             {errorMessage}
           </p>
           <button
             type="button"
-            onClick={() => void loadSolicitudes()}
+            onClick={triggerReload}
             style={{
               minHeight: "44px",
               padding: "0.5rem 1rem",
@@ -371,8 +388,8 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                         display: "inline-block",
                         padding: "0.15rem 0.6rem",
                         borderRadius: "999px",
-                        border: `1px solid ${meta.tokenVar}`,
-                        color: meta.tokenVar,
+                        border: `1px solid ${meta.textVar}`,
+                        color: meta.textVar,
                         fontSize: "0.8rem",
                         fontWeight: 700,
                       }}
@@ -417,7 +434,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                         borderRadius: "10px",
                         border: "none",
                         backgroundColor: "var(--brand)",
-                        color: "var(--surface)",
+                        color: "var(--on-brand)",
                         cursor: isUpdating ? "wait" : "pointer",
                         fontWeight: 700,
                       }}
@@ -437,7 +454,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                         borderRadius: "10px",
                         border: "none",
                         backgroundColor: "var(--brand)",
-                        color: "var(--surface)",
+                        color: "var(--on-brand)",
                         cursor: isUpdating ? "wait" : "pointer",
                         fontWeight: 700,
                       }}
@@ -447,7 +464,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                   )}
 
                   {item.estado === "cerrada" && (
-                    <span style={{ fontSize: "0.82rem", color: "var(--ok)", fontWeight: 700 }}>
+                    <span style={{ fontSize: "0.82rem", color: "var(--ok-ink)", fontWeight: 700 }}>
                       Seguimiento finalizado
                     </span>
                   )}

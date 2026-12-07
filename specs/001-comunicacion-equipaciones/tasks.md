@@ -65,7 +65,7 @@ identify correctable fields and unpublished/unknown news returns `404`.
 - [x] T018 [P] [US1] Add xUnit contract tests for public news listing, categories `general`, `base`, `senior`, pagination and invalid filters in `backend/tests/contract/comunicacion-equipaciones/NoticiasListTests.cs`
 - [x] T019 [P] [US1] Add xUnit contract tests for published, unpublished and unknown news details in `backend/tests/contract/comunicacion-equipaciones/NoticiasDetailTests.cs`
 - [x] T020 [P] [US1] Add xUnit contract tests for contact submission requiring adult contact name, at least one valid email/phone and `aceptaAvisoPrivacidad=true` in `backend/tests/contract/comunicacion-equipaciones/SolicitudContactoCreateTests.cs`
-- [ ] T021 [P] [US1] Add Playwright coverage for public news filters, agenda CTA, valid form confirmation and invalid form errors in `frontend/tests/e2e/comunicacion-equipaciones/PublicNewsContact.spec.ts`
+- [x] T021 [P] [US1] Add Playwright coverage for public news filters, agenda CTA, valid form confirmation and invalid form errors in `frontend/tests/e2e/comunicacion-equipaciones/PublicNewsContact.spec.ts`
 
 ### Implementation for User Story 1
 
@@ -74,8 +74,8 @@ identify correctable fields and unpublished/unknown news returns `404`.
 - [x] T024 [P] [US1] Add Spanish mock news for each category, a public event CTA, and synthetic valid/invalid contact payloads that contain no minor identifiers in `backend/src/modules/comunicacion-equipaciones/mocks/NoticiasAndContactFixtures.cs`
 - [x] T025 [US1] Implement public `GET /api/v1/comunicacion/noticias` filtering/pagination and `GET /api/v1/comunicacion/noticias/{id}` visibility rules in `backend/src/modules/comunicacion-equipaciones/api/noticias/NoticiasEndpoints.cs`
 - [x] T026 [US1] Implement `POST /api/v1/comunicacion/solicitudes-contacto` with explicit validation, confirmation and the approved anti-abuse controls; do not collect minor identifiers or enable real collection before T008-T009 gates in `backend/src/modules/comunicacion-equipaciones/api/solicitudes-contacto/SolicitudContactoEndpoints.cs`
-- [ ] T027 [US1] Build mobile-first news list/detail cards, category filters, the «Quiero unirme» form and the route integration approved by the public-channel owner using shared design-system components in `frontend/src/modules/comunicacion-equipaciones/ui/NewsList.tsx`, `frontend/src/modules/comunicacion-equipaciones/ui/NewsDetail.tsx`, `frontend/src/modules/comunicacion-equipaciones/ui/ContactForm.tsx` and `frontend/src/modules/comunicacion-equipaciones/ui/PublicRoutes.tsx`
-- [ ] T028 [US1] Verify the independent public news and contact journey against `specs/001-comunicacion-equipaciones/quickstart.md` using `frontend/tests/e2e/comunicacion-equipaciones/PublicNewsContact.spec.ts`
+- [x] T027 [US1] Build mobile-first news list/detail cards, category filters, the «Quiero unirme» form and the route integration approved by the public-channel owner using shared design-system components in `frontend/src/modules/comunicacion-equipaciones/ui/NewsList.tsx`, `frontend/src/modules/comunicacion-equipaciones/ui/NewsDetail.tsx`, `frontend/src/modules/comunicacion-equipaciones/ui/ContactForm.tsx` and `frontend/src/modules/comunicacion-equipaciones/ui/PublicRoutes.tsx`
+- [x] T028 [US1] Verify the independent public news and contact journey against `specs/001-comunicacion-equipaciones/quickstart.md` using `frontend/tests/e2e/comunicacion-equipaciones/PublicNewsContact.spec.ts`
 
 **Checkpoint**: Public news, agenda and mock-mode contact submission work
 without authentication and expose no minor identifiers.
@@ -134,7 +134,7 @@ return/washing states.
 - [ ] T044 [P] [US3] Add mock units for reusable and non-reusable items across assigned, return, wash and clean/list states without storing G2 IDs or names in `backend/src/modules/comunicacion-equipaciones/mocks/EquipacionFixtures.cs`
 - [ ] T045 [US3] Implement `GET /api/v1/equipaciones/{userId}` using G1 family/scope validation and returning only G4 fields plus the opaque G1 `userId` in `backend/src/modules/comunicacion-equipaciones/api/v1/equipaciones/EquipacionesReadEndpoint.cs`
 - [ ] T046 [US3] Implement `PATCH /api/v1/equipaciones/{id}/estado` for `kit_staff`, enforce reusable/non-reusable transitions, derive actor from session and persist `HistorialEquipacion` atomically in `backend/src/modules/comunicacion-equipaciones/api/v1/equipaciones/EquipacionesStateEndpoint.cs`
-- [ ] T047 [US3] Build the role-segmented equipment view and material state controls with shared design-system components and Spanish status labels in `frontend/src/modules/comunicacion-equipaciones/ui/EquipmentView.tsx`
+- [x] T047 [US3] Build the role-segmented equipment view and material state controls with shared design-system components and Spanish status labels in `frontend/src/modules/comunicacion-equipaciones/ui/EquipmentView.tsx`
 - [ ] T048 [US3] Verify equipment access and full reusable lifecycle against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/EquipacionLifecycleTests.cs`
 
 **Checkpoint**: G4 stores only the player `userId` for equipment and preserves
@@ -161,7 +161,7 @@ does not change equipment state.
 - [ ] T051 [P] [US4] Create `IncidenciaMaterial` with `equipacionId`, authenticated `userIdReportante`, G1 `userIdDeportista`, the exact incident type catalog, `prioridad` in `normal`/`urgente` and initial `estado=abierta` in `backend/src/modules/comunicacion-equipaciones/domain/IncidenciaMaterial.cs`
 - [ ] T052 [US4] Implement `POST /api/v1/equipaciones/incidencia`, deriving the reporter from the validated session, checking equipment/family scope and leaving `Equipacion.estado` unchanged in `backend/src/modules/comunicacion-equipaciones/api/incidencias/IncidenciasCreateEndpoint.cs`
 - [ ] T053 [US4] Implement incident state changes for `kit_staff` only, with actor/time audit and `409 CONFLICTO_ESTADO` for invalid transitions in `backend/src/modules/comunicacion-equipaciones/api/incidencias/IncidenciasStateEndpoint.cs`
-- [ ] T054 [US4] Build the mobile «Pasar nota» form and material incident review state using shared components and accessible validation in `frontend/src/modules/comunicacion-equipaciones/ui/IncidentForm.tsx` and `frontend/src/modules/comunicacion-equipaciones/ui/IncidentReview.tsx`
+- [x] T054 [US4] Build the mobile «Pasar nota» form and material incident review state using shared components and accessible validation in `frontend/src/modules/comunicacion-equipaciones/ui/IncidentForm.tsx` and `frontend/src/modules/comunicacion-equipaciones/ui/IncidentReview.tsx`
 - [ ] T055 [US4] Verify report, resolution and non-mutating equipment behavior against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/IncidentEquipmentInvariantTests.cs`
 
 **Checkpoint**: Reports are traceable, do not automatically alter inventory,
@@ -202,7 +202,7 @@ restricted to `club_admin`.
 
 - [ ] T063 [P] Verify every REST operation and event schema against `specs/001-comunicacion-equipaciones/contracts/rest-api.md` and `specs/001-comunicacion-equipaciones/contracts/integration-events.md` in `backend/tests/contract/comunicacion-equipaciones/ContractDriftTests.cs`
 - [ ] T064 [P] Add cross-story authorization regression tests for all five authenticated profiles, public access, G1 scopes and family links in `backend/tests/contract/comunicacion-equipaciones/AuthorizationRegressionTests.cs`
-- [ ] T065 [P] Add Playwright accessibility coverage for WCAG 2.1 AA (keyboard navigation, assistive-technology `aria-*` labels, form label/error association, touch targets, focus, contrast, mobile/desktop viewports, and all four shared themes) in `frontend/tests/e2e/comunicacion-equipaciones/Accessibility.spec.ts`
+- [x] T065 [P] Add Playwright accessibility coverage for WCAG 2.1 AA (keyboard navigation, assistive-technology `aria-*` labels, form label/error association, touch targets, focus, contrast, mobile/desktop viewports, and all four shared themes) in `frontend/tests/e2e/comunicacion-equipaciones/Accessibility.spec.ts`
 - [ ] T066 Agree and record the reproducible data set, network profile, operations and request count for SC-003 in `specs/001-comunicacion-equipaciones/quickstart.md`, then record measured performance in `frontend/tests/e2e/comunicacion-equipaciones/Performance.spec.ts`
 - [ ] T067 Agree and record the SC-007 sample, role composition, devices and task protocol in `specs/001-comunicacion-equipaciones/quickstart.md`, then record per-task completion in `frontend/tests/e2e/comunicacion-equipaciones/Usability.spec.ts`
 - [ ] T068 Run every runnable scenario in `specs/001-comunicacion-equipaciones/quickstart.md`, verify mocks cannot authorize real requests and record final evidence in `specs/001-comunicacion-equipaciones/quickstart.md`

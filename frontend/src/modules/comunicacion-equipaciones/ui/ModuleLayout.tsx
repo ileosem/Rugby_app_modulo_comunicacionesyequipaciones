@@ -18,7 +18,15 @@ export interface ModuleLayoutProps {
 }
 
 const THEME_MODES: ThemeMode[] = ['claro', 'oscuro', 'contraste', 'auto'];
-const PROFILES: DemoProfile[] = ['public', 'player', 'tutor', 'coach', 'kit_staff', 'club_admin'];
+const PROFILES: DemoProfile[] = [
+  'public',
+  'player',
+  'tutor',
+  'coach',
+  'kit_staff',
+  'communications_staff',
+  'club_admin'
+];
 
 const NAV_ITEMS = [
   { to: '/noticias', label: es.nav.noticias, short: 'N' },
@@ -119,11 +127,11 @@ export function ModuleLayout({
               </div>
             </header>
 
-            <main className="m-main" tabIndex={-1}>
+            <main id="g4-main-content" className="m-main" tabIndex={-1}>
               {children}
             </main>
 
-            <nav className="m-nav" aria-label="Navegación principal">
+            <nav className="m-nav" aria-label={es.nav.mainLabel}>
               {NAV_ITEMS.map((item) => (
                 <NavLink key={item.to} to={item.to} className="m-nav-link">
                   <span className="ico" aria-hidden="true">{item.short}</span>
@@ -135,7 +143,7 @@ export function ModuleLayout({
         </div>
       ) : (
         <div className="pc">
-          <aside className="side" aria-label="Menú de gestión">
+          <aside className="side" aria-label={es.nav.desktopMenuLabel}>
             <div className="brandrow">
               <span className="logo" aria-hidden="true">VR</span>
               <div>
@@ -164,7 +172,7 @@ export function ModuleLayout({
               <span className="badge badge--info">{es.demo.profiles[profile]}</span>
             </div>
 
-            <main className="pc-content" tabIndex={-1}>
+            <main id="g4-main-content" className="pc-content" tabIndex={-1}>
               <div className="ptitle">
                 <h1>{title}</h1>
                 {subtitle && <p>{subtitle}</p>}

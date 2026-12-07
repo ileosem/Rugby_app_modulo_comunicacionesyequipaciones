@@ -106,7 +106,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
           margin: "0 auto",
         }}
       >
-        <h1 id={headingId} style={{ margin: "0 0 0.5rem", fontSize: "1.25rem", color: "var(--danger)" }}>
+        <h1 id={headingId} style={{ margin: "0 0 0.5rem", fontSize: "1.25rem", color: "var(--danger-ink)" }}>
           Acceso restringido a administración
         </h1>
         <p style={{ margin: 0 }}>
@@ -281,7 +281,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
             }}
           />
           {errors.titulo && (
-            <p id="err-noticia-titulo" role="alert" style={{ color: "var(--danger)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
+            <p id="err-noticia-titulo" role="alert" style={{ color: "var(--danger-ink)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
               {errors.titulo}
             </p>
           )}
@@ -311,7 +311,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
             }}
           />
           {errors.resumen && (
-            <p id="err-noticia-resumen" role="alert" style={{ color: "var(--danger)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
+            <p id="err-noticia-resumen" role="alert" style={{ color: "var(--danger-ink)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
               {errors.resumen}
             </p>
           )}
@@ -338,7 +338,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
             }}
           />
           {errors.contenido && (
-            <p id="err-noticia-contenido" role="alert" style={{ color: "var(--danger)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
+            <p id="err-noticia-contenido" role="alert" style={{ color: "var(--danger-ink)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
               {errors.contenido}
             </p>
           )}
@@ -420,7 +420,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
             Solo se admiten direcciones seguras (https://) o rutas relativas del portal.
           </p>
           {errors.imagenUrl && (
-            <p id="err-noticia-imagen" role="alert" style={{ color: "var(--danger)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
+            <p id="err-noticia-imagen" role="alert" style={{ color: "var(--danger-ink)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
               {errors.imagenUrl}
             </p>
           )}
@@ -470,7 +470,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
                   }}
                 />
                 {errors.ctaTexto && (
-                  <p id="err-cta-texto" role="alert" style={{ color: "var(--danger)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
+                  <p id="err-cta-texto" role="alert" style={{ color: "var(--danger-ink)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
                     {errors.ctaTexto}
                   </p>
                 )}
@@ -498,7 +498,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
                   }}
                 />
                 {errors.ctaUrl && (
-                  <p id="err-cta-url" role="alert" style={{ color: "var(--danger)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
+                  <p id="err-cta-url" role="alert" style={{ color: "var(--danger-ink)", margin: "0.25rem 0 0", fontSize: "0.85rem" }}>
                     {errors.ctaUrl}
                   </p>
                 )}
@@ -528,13 +528,13 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
         </label>
 
         {errors.general && (
-          <p role="alert" style={{ color: "var(--danger)", margin: 0, fontWeight: 600 }}>
+          <p role="alert" style={{ color: "var(--danger-ink)", margin: 0, fontWeight: 600 }}>
             {errors.general}
           </p>
         )}
 
         {feedback && (
-          <p role="status" aria-live="polite" style={{ color: "var(--ok)", margin: 0, fontWeight: 600 }}>
+          <p role="status" aria-live="polite" style={{ color: "var(--ok-ink)", margin: 0, fontWeight: 600 }}>
             {feedback}
           </p>
         )}
@@ -548,7 +548,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
             borderRadius: "10px",
             border: "none",
             backgroundColor: "var(--brand)",
-            color: "var(--surface)",
+            color: "var(--on-brand)",
             cursor: submitting ? "wait" : "pointer",
             fontWeight: 700,
           }}
@@ -588,8 +588,8 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
                     fontWeight: 700,
                     padding: "0.2rem 0.6rem",
                     borderRadius: "999px",
-                    border: `1px solid ${item.publicada ? "var(--ok)" : "var(--accent)"}`,
-                    color: item.publicada ? "var(--ok)" : "var(--accent)",
+                    border: `1px solid ${item.publicada ? "var(--ok-ink)" : "var(--warn-ink)"}`,
+                    color: item.publicada ? "var(--ok-ink)" : "var(--warn-ink)",
                   }}
                 >
                   {item.publicada ? "[v] Publicada" : "[~] Borrador"}
