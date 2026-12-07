@@ -20,7 +20,7 @@ implemented and validated independently after the foundational phase.
 decisions that must not be silently selected by G4.
 
 - [x] T001 Create the backend solution, .NET 10 API project, xUnit contract-test project and xUnit integration-test project in `backend/ValenciaRugby.G4.sln`, `backend/src/modules/comunicacion-equipaciones/ComunicacionEquipaciones.Api.csproj`, `backend/tests/contract/comunicacion-equipaciones/ComunicacionEquipaciones.ContractTests.csproj` and `backend/tests/integration/comunicacion-equipaciones/ComunicacionEquipaciones.IntegrationTests.csproj`
-- [ ] T002 [P] Create the React/TypeScript PWA root, npm test scripts and Playwright configuration in `frontend/package.json`, `frontend/tsconfig.json` and `frontend/playwright.config.ts`
+- [x] T002 [P] Create the React/TypeScript PWA root, npm test scripts and Playwright configuration in `frontend/package.json`, `frontend/tsconfig.json` and `frontend/playwright.config.ts`
 - [x] T003 [P] Create the G4 API, application, domain, integration, mock, persistence and validation folders under `backend/src/modules/comunicacion-equipaciones/` and contract/integration test folders under `backend/tests/`
 - [ ] T004 Research approved React/TypeScript build and PWA tooling candidates, coordinate the project decision and record alternatives/rationale in `specs/001-comunicacion-equipaciones/research.md` and `specs/001-comunicacion-equipaciones/plan.md` without adding a parallel design system
 - [x] T005 Document deprecation behavior, migration plan and compatibility period for the agreed `/api/v1/` route-based REST versioning (with `application/problem+json` `g4.*` and `X-Correlation-ID`) in `specs/001-comunicacion-equipaciones/contracts/rest-api.md`, `specs/001-comunicacion-equipaciones/spec.md` and `specs/001-comunicacion-equipaciones/plan.md`
@@ -41,8 +41,8 @@ before implementing user stories.
 - [x] T012 Define the G1 OpenAPI/REST identity client boundary (sin NuGet de DTOs de G1, validando `aud` propia tras D-016), G2 scope client boundary and development/test-only mock guard in `backend/src/modules/comunicacion-equipaciones/integrations/infraestructura/IInfraestructuraClient.cs` and `backend/src/modules/comunicacion-equipaciones/mocks/MockInfraestructuraClient.cs`
 - [x] T013 Implement server-side authorization policies using only the validated G1 context, never client-supplied role or `userId`, in `backend/src/modules/comunicacion-equipaciones/validation/AuthorizationPolicies.cs`
 - [x] T014 Configure the EF Core `DbContext`, transaction boundary and migrations for the project-selected provider in `backend/src/modules/comunicacion-equipaciones/persistence/ComunicacionEquipacionesDbContext.cs`
-- [ ] T015 [P] Implement the shared frontend API client and stable error-state mapping in `frontend/src/modules/comunicacion-equipaciones/api/apiClient.ts`
-- [ ] T016 Integrate the project-shared design-system provider and Spanish localization without local palette/theme duplication in `frontend/src/modules/comunicacion-equipaciones/ui/ModuleLayout.tsx` and `frontend/src/modules/comunicacion-equipaciones/i18n/es.json`
+- [x] T015 [P] Implement the shared frontend API client and stable error-state mapping in `frontend/src/modules/comunicacion-equipaciones/api/apiClient.ts`
+- [x] T016 Integrate the project-shared design-system provider and Spanish localization without local palette/theme duplication in `frontend/src/modules/comunicacion-equipaciones/ui/ModuleLayout.tsx` and `frontend/src/modules/comunicacion-equipaciones/i18n/es.json`
 - [x] T017 Add foundational xUnit coverage for error shapes, unauthorized client identity claims and production mock exclusion in `backend/tests/contract/comunicacion-equipaciones/FoundationContractTests.cs`
 
 **Checkpoint**: Application roots, versioned API boundary, identity policies,

@@ -1,0 +1,65 @@
+{
+  "club": {
+    "name": "València Rugby Club",
+    "moduleTitle": "Comunicaciones y Equipaciones"
+  },
+  "demo": {
+    "tag": "Prototipo G4",
+    "hint": "Barra solo de demostración: los permisos reales los valida el servidor.",
+    "viewLabel": "Vista",
+    "viewMobile": "App móvil (PWA)",
+    "viewDesktop": "Gestión PC",
+    "profileLabel": "Perfil de prueba",
+    "themeLabel": "Tema",
+    "resetTheme": "Restablecer tema",
+    "profiles": {
+      "public": "Visitante público",
+      "player": "Jugador adulto",
+      "tutor": "Familiar / Tutor",
+      "coach": "Entrenador",
+      "kit_staff": "Personal de material",
+      "club_admin": "Administrador del club"
+    }
+  },
+  "themes": {
+    "claro": "Claro",
+    "oscuro": "Oscuro",
+    "contraste": "Alto contraste",
+    "auto": "Automático"
+  },
+  "nav": {
+    "inicio": "Inicio",
+    "noticias": "Noticias",
+    "unirme": "Quiero unirme",
+    "avisos": "Avisos",
+    "equipaciones": "Equipación",
+    "admin": "Gestión"
+  },
+  "states": {
+    "loading": "Cargando información…",
+    "emptyTitle": "No hay elementos para mostrar",
+    "emptyDescription": "Cuando existan registros disponibles aparecerán aquí.",
+    "errorTitle": "No se pudo completar la operación",
+    "retry": "Reintentar"
+  },
+  "categories": {
+    "all": "Todas",
+    "general": "General",
+    "base": "Base",
+    "senior": "Senior"
+  },
+  "newsTypes": {
+    "noticia": "Noticia",
+    "jornada_puertas_abiertas": "Puertas abiertas",
+    "acto_institucional": "Acto institucional"
+  },
+  "errors": {
+    "g4.validation.invalid": "Algunos campos no son válidos. Revisa los datos marcados y vuelve a intentarlo.",
+    "g4.auth.required": "Necesitas iniciar sesión para acceder a esta sección.",
+    "g4.permission.denied": "Tu perfil no tiene permiso para realizar esta acción.",
+    "g4.resource.not_found": "No encontramos el recurso solicitado o no está disponible.",
+    "g4.state.conflict": "El cambio solicitado no es válido para el estado actual.",
+    "g4.business.invalid": "La operación incumple una regla del club. Revisa los datos.",
+    "g4.dependency.unavailable": "El servicio necesario no está disponible ahora mismo. Inténtalo de nuevo en unos minutos."
+  }
+}
