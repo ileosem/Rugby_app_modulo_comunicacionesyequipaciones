@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace ComunicacionEquipaciones.Api.Domain;
 
 /// <summary>
@@ -250,4 +252,84 @@ public enum EstadoEquipacion
     LimpiaLista,
     Incidencia,
     Baja
+}
+
+public static partial class EquipacionCatalogo
+{
+    [GeneratedRegex(@"^usr_[A-Za-z0-9_-]+$", RegexOptions.Compiled)]
+    private static partial Regex G1UserIdRegex();
+
+    public static bool IsValidG1UserId(string? value) =>
+        !string.IsNullOrWhiteSpace(value) && G1UserIdRegex().IsMatch(value.Trim());
+
+    public static bool TryParseEstado(string? valor, out EstadoEquipacion resultado)
+    {
+        switch (valor?.Trim().ToLowerInvariant())
+        {
+            case "pendiente":
+                resultado = EstadoEquipacion.Pendiente;
+                return true;
+            case "asignada":
+                resultado = EstadoEquipacion.Asignada;
+                return true;
+            case "pendiente_devolucion":
+                resultado = EstadoEquipacion.PendienteDevolucion;
+                return true;
+            case "pendiente_lavar":
+                resultado = EstadoEquipacion.PendienteLavar;
+                return true;
+            case "en_lavado":
+                resultado = EstadoEquipacion.EnLavado;
+                return true;
+            case "limpia_lista":
+                resultado = EstadoEquipacion.LimpiaLista;
+                return true;
+            case "incidencia":
+                resultado = EstadoEquipacion.Incidencia;
+                return true;
+            case "baja":
+                resultado = EstadoEquipacion.Baja;
+                return true;
+            default:
+                resultado = default;
+                return false;
+        }
+    }
+
+    public static string ToApiString(this TipoPrenda prenda) => prenda switch
+    {
+        TipoPrenda.Camiseta => "camiseta",
+        TipoPrenda.Pantalon => "pantalon",
+        TipoPrenda.Chandal => "chandal",
+        TipoPrenda.Sudadera => "sudadera",
+        TipoPrenda.Otra => "otra",
+        _ => throw new ArgumentOutOfRangeException(nameof(prenda))
+    };
+
+    public static string ToApiString(this EstadoEquipacion estado) => estado switch
+    {
+        EstadoEquipacion.Pendiente => "pendiente",
+        EstadoEquipacion.Asignada => "asignada",
+        EstadoEquipacion.PendienteDevolucion => "pendiente_devolucion",
+        EstadoEquipacion.PendienteLavar => "pendiente_lavar",
+        EstadoEquipacion.EnLavado => "en_lavado",
+        EstadoEquipacion.LimpiaLista => "limpia_lista",
+        EstadoEquipacion.Incidencia => "incidencia",
+        EstadoEquipacion.Baja => "baja",
+        _ => throw new ArgumentOutOfRangeException(nameof(estado))
+    };
+
+    public static string ToApiString(this AccionHistorialEquipacion accion) => accion switch
+    {
+        AccionHistorialEquipacion.Creada => "creada",
+        AccionHistorialEquipacion.Asignada => "asignada",
+        AccionHistorialEquipacion.DevolucionPendiente => "devolucion_pendiente",
+        AccionHistorialEquipacion.Devuelta => "devuelta",
+        AccionHistorialEquipacion.LavadoPendiente => "lavado_pendiente",
+        AccionHistorialEquipacion.LavadoIniciado => "lavado_iniciado",
+        AccionHistorialEquipacion.LimpiaLista => "limpia_lista",
+        AccionHistorialEquipacion.Incidencia => "incidencia",
+        AccionHistorialEquipacion.Baja => "baja",
+        _ => throw new ArgumentOutOfRangeException(nameof(accion))
+    };
 }

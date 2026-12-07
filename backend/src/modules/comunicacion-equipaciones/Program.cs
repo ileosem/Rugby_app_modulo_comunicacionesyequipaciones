@@ -1,7 +1,9 @@
 using ComunicacionEquipaciones.Api.Api.Avisos;
 using ComunicacionEquipaciones.Api.Api.Errors;
+using ComunicacionEquipaciones.Api.Api.Incidencias;
 using ComunicacionEquipaciones.Api.Api.Noticias;
 using ComunicacionEquipaciones.Api.Api.SolicitudesContacto;
+using ComunicacionEquipaciones.Api.Api.V1.Equipaciones;
 using ComunicacionEquipaciones.Api.Integrations.Auth;
 using ComunicacionEquipaciones.Api.Integrations.Events;
 using ComunicacionEquipaciones.Api.Integrations.G1;
@@ -41,6 +43,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddScoped<IAvisoRepository, EfAvisoRepository>();
 builder.Services.AddScoped<INoticiaRepository, EfNoticiaRepository>();
 builder.Services.AddScoped<ISolicitudContactoRepository, EfSolicitudContactoRepository>();
+builder.Services.AddScoped<IEquipacionRepository, EfEquipacionRepository>();
 builder.Services.AddSingleton<IContactAbuseGuard>(_ => new SlidingWindowContactAbuseGuard());
 builder.Services.AddScoped<EventNoticeHandler>();
 builder.Services.AddScoped<IntegrationSyncService>();
@@ -118,6 +121,21 @@ using (var scope = app.Services.CreateScope())
             db.SolicitudesContacto.AddRange(NoticiasAndContactFixtures.SolicitudesIniciales());
         }
 
+        if (!db.Equipaciones.Any())
+        {
+            db.Equipaciones.AddRange(EquipacionFixtures.CrearEquipaciones());
+        }
+
+        if (!db.HistorialEquipaciones.Any())
+        {
+            db.HistorialEquipaciones.AddRange(EquipacionFixtures.CrearHistorialInicial());
+        }
+
+        if (!db.IncidenciasMaterial.Any())
+        {
+            db.IncidenciasMaterial.AddRange(EquipacionFixtures.CrearIncidencias());
+        }
+
         db.SaveChanges();
     }
 }
@@ -137,6 +155,8 @@ app.MapGet("/api/v1/health", () => Results.Ok(new { status = "ok", module = "G4"
 app.MapAvisosEndpoints();
 app.MapNoticiasEndpoints();
 app.MapSolicitudesContactoEndpoints();
+app.MapEquipacionesEndpoints();
+app.MapIncidenciasEndpoints();
 
 app.Run();
 

@@ -82,4 +82,58 @@ public sealed class JwtInfraestructuraClient(
 
         return new CallerResolutionResult(CallerResolutionStatus.Authenticated, context);
     }
+
+    public async Task<FamilyLinkValidationResult> ValidateFamilyLinkAsync(
+        string tutorUserId,
+        string athleteUserId,
+        CancellationToken cancellationToken = default)
+    {
+        if (options.AllowDevelopmentMock &&
+            (environment.IsDevelopment() || environment.IsEnvironment("Testing")) &&
+            mockFallback is not null)
+        {
+            return await mockFallback.ValidateFamilyLinkAsync(tutorUserId, athleteUserId, cancellationToken);
+        }
+
+        // G1 no expone /dependents en Fase A; en entornos reales se deniega por defecto (fail-closed)
+        // hasta habilitar el endpoint oficial de vínculos familiares de G1.
+        return new FamilyLinkValidationResult(
+            FamilyLinkValidationStatus.NotLinked,
+            "No hay vínculo familiar verificado por G1.");
+    }
+
+    public async Task<ScopeValidationResult> ValidateCoachScopeAsync(
+        AvisoCallerContext caller,
+        string athleteUserId,
+        CancellationToken cancellationToken = default)
+    {
+        if (options.AllowDevelopmentMock &&
+            (environment.IsDevelopment() || environment.IsEnvironment("Testing")) &&
+            mockFallback is not null &&
+            MockInfraestructuraClient.IsMockUserId(caller.UserId))
+        {
+            return await mockFallback.ValidateCoachScopeAsync(caller, athleteUserId, cancellationToken);
+        }
+
+        if (g2Client is null)
+        {
+            return new ScopeValidationResult(
+                ScopeValidationStatus.Denied,
+                "Cliente de ámbitos deportivos de G2 no configurado.");
+        }
+
+        try
+        {
+            var scope = await g2Client.GetUserScopeAsync(caller.UserId, cancellationToken);
+            var inScope = scope.AthleteIds.Contains(athleteUserId, StringComparer.Ordinal);
+            return new ScopeValidationResult(
+                inScope ? ScopeValidationStatus.Authorized : ScopeValidationStatus.Denied);
+        }
+        catch
+        {
+            return new ScopeValidationResult(
+                ScopeValidationStatus.DependencyUnavailable,
+                "No se pudo validar el ámbito deportivo del entrenador en G2.");
+        }
+    }
 }
