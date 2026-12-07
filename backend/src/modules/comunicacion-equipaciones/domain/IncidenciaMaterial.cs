@@ -164,3 +164,95 @@ public enum EstadoIncidenciaMaterial
     Resuelta,
     Rechazada
 }
+
+public static class IncidenciaCatalogo
+{
+    public static bool TryParseTipo(string? valor, out TipoIncidenciaMaterial resultado)
+    {
+        switch (valor?.Trim().ToLowerInvariant())
+        {
+            case "rotura":
+                resultado = TipoIncidenciaMaterial.Rotura;
+                return true;
+            case "desperfecto":
+                resultado = TipoIncidenciaMaterial.Desperfecto;
+                return true;
+            case "perdida":
+                resultado = TipoIncidenciaMaterial.Perdida;
+                return true;
+            case "talla_incorrecta":
+                resultado = TipoIncidenciaMaterial.TallaIncorrecta;
+                return true;
+            case "otro":
+                resultado = TipoIncidenciaMaterial.Otro;
+                return true;
+            default:
+                resultado = default;
+                return false;
+        }
+    }
+
+    public static bool TryParsePrioridad(string? valor, out PrioridadIncidencia resultado)
+    {
+        switch (valor?.Trim().ToLowerInvariant())
+        {
+            case "normal":
+                resultado = PrioridadIncidencia.Normal;
+                return true;
+            case "urgente":
+                resultado = PrioridadIncidencia.Urgente;
+                return true;
+            default:
+                resultado = default;
+                return false;
+        }
+    }
+
+    public static bool TryParseEstado(string? valor, out EstadoIncidenciaMaterial resultado)
+    {
+        switch (valor?.Trim().ToLowerInvariant())
+        {
+            case "abierta":
+                resultado = EstadoIncidenciaMaterial.Abierta;
+                return true;
+            case "en_revision":
+                resultado = EstadoIncidenciaMaterial.EnRevision;
+                return true;
+            case "resuelta":
+                resultado = EstadoIncidenciaMaterial.Resuelta;
+                return true;
+            case "rechazada":
+                resultado = EstadoIncidenciaMaterial.Rechazada;
+                return true;
+            default:
+                resultado = default;
+                return false;
+        }
+    }
+
+    public static string ToApiString(this TipoIncidenciaMaterial tipo) => tipo switch
+    {
+        TipoIncidenciaMaterial.Rotura => "rotura",
+        TipoIncidenciaMaterial.Desperfecto => "desperfecto",
+        TipoIncidenciaMaterial.Perdida => "perdida",
+        TipoIncidenciaMaterial.TallaIncorrecta => "talla_incorrecta",
+        TipoIncidenciaMaterial.Otro => "otro",
+        _ => throw new ArgumentOutOfRangeException(nameof(tipo))
+    };
+
+    public static string ToApiString(this PrioridadIncidencia prioridad) => prioridad switch
+    {
+        PrioridadIncidencia.Normal => "normal",
+        PrioridadIncidencia.Urgente => "urgente",
+        _ => throw new ArgumentOutOfRangeException(nameof(prioridad))
+    };
+
+    public static string ToApiString(this EstadoIncidenciaMaterial estado) => estado switch
+    {
+        EstadoIncidenciaMaterial.Abierta => "abierta",
+        EstadoIncidenciaMaterial.EnRevision => "en_revision",
+        EstadoIncidenciaMaterial.Resuelta => "resuelta",
+        EstadoIncidenciaMaterial.Rechazada => "rechazada",
+        _ => throw new ArgumentOutOfRangeException(nameof(estado))
+    };
+}

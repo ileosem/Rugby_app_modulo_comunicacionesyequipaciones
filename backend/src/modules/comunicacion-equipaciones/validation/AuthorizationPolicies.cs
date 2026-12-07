@@ -30,4 +30,32 @@ public static class AuthorizationPolicies
 
     public static bool CanManageEquipmentOrIncidents(AvisoCallerContext context) =>
         HasRole(context, "kit_staff");
+
+    /// <summary>
+    /// Permite consultar equipaciones de cualquier deportista del club (ámbito global de material/gestión).
+    /// </summary>
+    public static bool CanReadAllEquipment(AvisoCallerContext context) =>
+        HasRole(context, "kit_staff") || HasRole(context, "club_admin");
+
+    /// <summary>
+    /// Permite consultar la equipación propia a los perfiles operativos de G4.
+    /// </summary>
+    public static bool CanReadOwnEquipment(AvisoCallerContext context) =>
+        HasRole(context, "player") ||
+        HasRole(context, "tutor") ||
+        HasRole(context, "coach") ||
+        HasRole(context, "kit_staff") ||
+        HasRole(context, "club_admin");
+
+    public static bool IsTutor(AvisoCallerContext context) =>
+        HasRole(context, "tutor");
+
+    public static bool IsCoach(AvisoCallerContext context) =>
+        HasRole(context, "coach");
+
+    /// <summary>
+    /// Permite registrar incidencias de material únicamente a player, tutor y coach (FR-012).
+    /// </summary>
+    public static bool CanReportIncident(AvisoCallerContext context) =>
+        HasRole(context, "player") || HasRole(context, "tutor") || HasRole(context, "coach");
 }

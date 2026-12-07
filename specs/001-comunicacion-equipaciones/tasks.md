@@ -123,7 +123,7 @@ return/washing states.
 
 ### Tests for User Story 3
 
-- [ ] T039 [P] [US3] Add xUnit contract tests for own-user, G1-validated family, scoped-role and hidden-resource behavior of `GET /api/v1/equipaciones/{userId}` in `backend/tests/contract/comunicacion-equipaciones/EquipacionesReadTests.cs`
+- [x] T039 [P] [US3] Add xUnit contract tests for own-user, G1-validated family, scoped-role and hidden-resource behavior of `GET /api/v1/equipaciones/{userId}` in `backend/tests/contract/comunicacion-equipaciones/EquipacionesReadTests.cs`
 - [ ] T040 [P] [US3] Add xUnit transition tests for `pendiente`, `asignada`, `pendiente_devolucion`, `pendiente_lavar`, `en_lavado`, `limpia_lista`, `incidencia`, `baja`, append-only history/atomic writes, and rejection of wash states when `reutilizable=false` in `backend/tests/integration/comunicacion-equipaciones/EquipacionLifecycleTests.cs`
 
 ### Implementation for User Story 3
@@ -132,8 +132,8 @@ return/washing states.
 - [ ] T042 [P] [US3] Create append-only `HistorialEquipacion` with `accion` in `creada`, `asignada`, `devolucion_pendiente`, `devuelta`, `lavado_pendiente`, `lavado_iniciado`, `limpia_lista`, `incidencia`, `baja`, actor, previous/new state and timestamp in `backend/src/modules/comunicacion-equipaciones/domain/HistorialEquipacion.cs`
 - [ ] T043 [US3] Configure the `Equipacion`/`HistorialEquipacion` relationship, state constraints and atomic history writes in `backend/src/modules/comunicacion-equipaciones/persistence/EquipacionConfiguration.cs`
 - [ ] T044 [P] [US3] Add mock units for reusable and non-reusable items across assigned, return, wash and clean/list states without storing G2 IDs or names in `backend/src/modules/comunicacion-equipaciones/mocks/EquipacionFixtures.cs`
-- [ ] T045 [US3] Implement `GET /api/v1/equipaciones/{userId}` using G1 family/scope validation and returning only G4 fields plus the opaque G1 `userId` in `backend/src/modules/comunicacion-equipaciones/api/v1/equipaciones/EquipacionesReadEndpoint.cs`
-- [ ] T046 [US3] Implement `PATCH /api/v1/equipaciones/{id}/estado` for `kit_staff`, enforce reusable/non-reusable transitions, derive actor from session and persist `HistorialEquipacion` atomically in `backend/src/modules/comunicacion-equipaciones/api/v1/equipaciones/EquipacionesStateEndpoint.cs`
+- [x] T045 [US3] Implement `GET /api/v1/equipaciones/{userId}` using G1 family/scope validation and returning only G4 fields plus the opaque G1 `userId` in `backend/src/modules/comunicacion-equipaciones/api/v1/equipaciones/EquipacionesReadEndpoint.cs`
+- [x] T046 [US3] Implement `PATCH /api/v1/equipaciones/{id}/estado` for `kit_staff`, enforce reusable/non-reusable transitions, derive actor from session and persist `HistorialEquipacion` atomically in `backend/src/modules/comunicacion-equipaciones/api/v1/equipaciones/EquipacionesStateEndpoint.cs`
 - [x] T047 [US3] Build the role-segmented equipment view and material state controls with shared design-system components and Spanish status labels in `frontend/src/modules/comunicacion-equipaciones/ui/EquipmentView.tsx`
 - [ ] T048 [US3] Verify equipment access and full reusable lifecycle against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/EquipacionLifecycleTests.cs`
 
@@ -153,14 +153,14 @@ does not change equipment state.
 
 ### Tests for User Story 4
 
-- [ ] T049 [P] [US4] Add xUnit tests for `POST /api/v1/equipaciones/incidencia` covering `rotura`, `desperfecto`, `perdida`, `talla_incorrecta`, `otro`, reporter roles, invalid description and unauthorized scope in `backend/tests/contract/comunicacion-equipaciones/IncidenciasCreateTests.cs`
+- [x] T049 [P] [US4] Add xUnit tests for `POST /api/v1/equipaciones/incidencia` covering `rotura`, `desperfecto`, `perdida`, `talla_incorrecta`, `otro`, reporter roles, invalid description and unauthorized scope in `backend/tests/contract/comunicacion-equipaciones/IncidenciasCreateTests.cs`
 - [ ] T050 [P] [US4] Add xUnit tests for incident transitions `abierta`, `en_revision`, `resuelta`, `rechazada`, `resueltaEn` and `409` conflicts in `backend/tests/contract/comunicacion-equipaciones/IncidenciasStateTests.cs`
 
 ### Implementation for User Story 4
 
 - [ ] T051 [P] [US4] Create `IncidenciaMaterial` with `equipacionId`, authenticated `userIdReportante`, G1 `userIdDeportista`, the exact incident type catalog, `prioridad` in `normal`/`urgente` and initial `estado=abierta` in `backend/src/modules/comunicacion-equipaciones/domain/IncidenciaMaterial.cs`
-- [ ] T052 [US4] Implement `POST /api/v1/equipaciones/incidencia`, deriving the reporter from the validated session, checking equipment/family scope and leaving `Equipacion.estado` unchanged in `backend/src/modules/comunicacion-equipaciones/api/incidencias/IncidenciasCreateEndpoint.cs`
-- [ ] T053 [US4] Implement incident state changes for `kit_staff` only, with actor/time audit and `409 CONFLICTO_ESTADO` for invalid transitions in `backend/src/modules/comunicacion-equipaciones/api/incidencias/IncidenciasStateEndpoint.cs`
+- [x] T052 [US4] Implement `POST /api/v1/equipaciones/incidencia`, deriving the reporter from the validated session, checking equipment/family scope and leaving `Equipacion.estado` unchanged in `backend/src/modules/comunicacion-equipaciones/api/incidencias/IncidenciasCreateEndpoint.cs`
+- [x] T053 [US4] Implement incident state changes for `kit_staff` only, with actor/time audit and `409 CONFLICTO_ESTADO` for invalid transitions in `backend/src/modules/comunicacion-equipaciones/api/incidencias/IncidenciasStateEndpoint.cs`
 - [x] T054 [US4] Build the mobile «Pasar nota» form and material incident review state using shared components and accessible validation in `frontend/src/modules/comunicacion-equipaciones/ui/IncidentForm.tsx` and `frontend/src/modules/comunicacion-equipaciones/ui/IncidentReview.tsx`
 - [ ] T055 [US4] Verify report, resolution and non-mutating equipment behavior against `specs/001-comunicacion-equipaciones/quickstart.md` in `backend/tests/integration/comunicacion-equipaciones/IncidentEquipmentInvariantTests.cs`
 
