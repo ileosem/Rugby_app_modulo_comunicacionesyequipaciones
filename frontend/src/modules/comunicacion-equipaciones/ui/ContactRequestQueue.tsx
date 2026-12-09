@@ -9,6 +9,7 @@ export interface SolicitudContactoItem {
   email: string | null;
   telefono: string | null;
   interes: SolicitudInteres | null;
+  mensaje?: string | null;
   aceptaAvisoPrivacidad: boolean;
   estado: SolicitudEstado;
   creadaEn: string;
@@ -164,8 +165,7 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
           border: "1px solid var(--danger)",
           borderRadius: "16px",
           padding: "1.25rem",
-          maxWidth: "48rem",
-          margin: "0 auto",
+          width: "100%",
         }}
       >
         <h1 id={headingId} style={{ margin: "0 0 0.5rem", fontSize: "1.25rem", color: "var(--danger-ink)" }}>
@@ -217,8 +217,9 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
         backgroundColor: "var(--surface)",
         color: "var(--ink)",
         padding: "1rem",
-        maxWidth: "56rem",
-        margin: "0 auto",
+        borderRadius: "16px",
+        border: "var(--line-w) solid var(--line)",
+        width: "100%",
       }}
     >
       <header
@@ -414,6 +415,25 @@ export const ContactRequestQueue: React.FC<ContactRequestQueueProps> = ({
                     {item.email && item.telefono && <span> · </span>}
                     {item.telefono && <span>Teléfono: {item.telefono}</span>}
                   </p>
+                </div>
+
+                <div
+                  style={{
+                    padding: "0.65rem 0.85rem",
+                    borderRadius: "10px",
+                    backgroundColor: "var(--surface)",
+                    border: "1px solid var(--line)",
+                    fontSize: "0.9rem",
+                  }}
+                >
+                  <strong style={{ display: "block", fontSize: "0.78rem", color: "var(--muted)", marginBottom: "0.2rem" }}>
+                    Mensaje enviado
+                  </strong>
+                  <span>
+                    {item.mensaje?.trim()
+                      ? item.mensaje
+                      : `Solicitud de contacto${item.interes ? ` sobre ${INTERES_LABEL[item.interes]}` : ""}.`}
+                  </span>
                 </div>
 
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>

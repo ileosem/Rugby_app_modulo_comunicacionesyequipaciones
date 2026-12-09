@@ -12,6 +12,7 @@
     "test:e2e": "playwright test tests/e2e --pass-with-no-tests"
   },
   "dependencies": {
+    "@g1/auth-react": "file:./packages/g1-auth-react-2.0.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"

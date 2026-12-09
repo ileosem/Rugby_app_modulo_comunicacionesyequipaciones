@@ -102,8 +102,7 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
           border: "1px solid var(--danger)",
           borderRadius: "16px",
           padding: "1.25rem",
-          maxWidth: "48rem",
-          margin: "0 auto",
+          width: "100%",
         }}
       >
         <h1 id={headingId} style={{ margin: "0 0 0.5rem", fontSize: "1.25rem", color: "var(--danger-ink)" }}>
@@ -225,8 +224,9 @@ export const AdminNewsForm: React.FC<AdminNewsFormProps> = ({
         backgroundColor: "var(--surface)",
         color: "var(--ink)",
         padding: "1rem",
-        maxWidth: "48rem",
-        margin: "0 auto",
+        borderRadius: "16px",
+        border: "var(--line-w) solid var(--line)",
+        width: "100%",
       }}
     >
       <header

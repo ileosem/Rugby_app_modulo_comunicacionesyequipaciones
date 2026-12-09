@@ -18,6 +18,10 @@ public interface IEquipacionRepository
 
     Task SaveStateTransitionAsync(Equipacion equipacion, HistorialEquipacion historial, CancellationToken cancellationToken = default);
 
+    Task AddAsync(Equipacion equipacion, HistorialEquipacion? historialInicial = null, CancellationToken cancellationToken = default);
+
+    Task DeleteAsync(Equipacion equipacion, CancellationToken cancellationToken = default);
+
     Task<IncidenciaMaterial?> GetIncidenciaByIdAsync(string id, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<IncidenciaMaterial>> GetIncidenciasByEquipacionIdAsync(string equipacionId, CancellationToken cancellationToken = default);
@@ -68,6 +72,45 @@ public sealed class EfEquipacionRepository(ComunicacionEquipacionesDbContext db)
         }
 
         db.HistorialEquipaciones.Add(historial);
+        await db.SaveChangesAsync(cancellationToken);
+        await tx.CommitAsync(cancellationToken);
+    }
+
+    public async Task AddAsync(
+        Equipacion equipacion,
+        HistorialEquipacion? historialInicial = null,
+        CancellationToken cancellationToken = default)
+    {
+        await using var tx = await db.Database.BeginTransactionAsync(cancellationToken);
+        db.Equipaciones.Add(equipacion);
+        if (historialInicial is not null)
+        {
+            db.HistorialEquipaciones.Add(historialInicial);
+        }
+        await db.SaveChangesAsync(cancellationToken);
+        await tx.CommitAsync(cancellationToken);
+    }
+
+    public async Task DeleteAsync(Equipacion equipacion, CancellationToken cancellationToken = default)
+    {
+        await using var tx = await db.Database.BeginTransactionAsync(cancellationToken);
+        var historiales = await db.HistorialEquipaciones
+            .Where(h => h.EquipacionId == equipacion.Id)
+            .ToListAsync(cancellationToken);
+        if (historiales.Count > 0)
+        {
+            db.HistorialEquipaciones.RemoveRange(historiales);
+        }
+
+        var incidencias = await db.IncidenciasMaterial
+            .Where(i => i.EquipacionId == equipacion.Id)
+            .ToListAsync(cancellationToken);
+        if (incidencias.Count > 0)
+        {
+            db.IncidenciasMaterial.RemoveRange(incidencias);
+        }
+
+        db.Equipaciones.Remove(equipacion);
         await db.SaveChangesAsync(cancellationToken);
         await tx.CommitAsync(cancellationToken);
     }
@@ -158,6 +201,31 @@ public sealed class InMemoryEquipacionRepository : IEquipacionRepository
         lock (_gate)
         {
             return Task.FromResult(_equipaciones.FirstOrDefault(e => string.Equals(e.Id, id, StringComparison.Ordinal)));
+        }
+    }
+
+    public Task AddAsync(
+        Equipacion equipacion,
+        HistorialEquipacion? historialInicial = null,
+        CancellationToken cancellationToken = default)
+    {
+        lock (_gate)
+        {
+            _equipaciones.Add(equipacion);
+            if (historialInicial is not null)
+            {
+                _historial.Add(historialInicial);
+            }
+            return Task.CompletedTask;
+        }
+    }
+
+    public Task DeleteAsync(Equipacion equipacion, CancellationToken cancellationToken = default)
+    {
+        lock (_gate)
+        {
+            _equipaciones.RemoveAll(e => string.Equals(e.Id, equipacion.Id, StringComparison.Ordinal));
+            return Task.CompletedTask;
         }
     }
 

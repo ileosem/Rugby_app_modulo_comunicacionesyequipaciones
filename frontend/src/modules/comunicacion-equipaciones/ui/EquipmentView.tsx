@@ -2,11 +2,12 @@ import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import {
   ALL_EQUIPACION_ESTADOS,
   ApiProblemError,
+  DEMO_CLUB_PLAYERS,
   apiClient,
   getAllowedEquipmentTransitions,
   getDemoUserId
 } from '../api/apiClient';
-import type { DemoProfile, Equipacion, EquipacionEstado } from '../api/apiClient';
+import type { DemoProfile, Equipacion, EquipacionEstado, EquipacionPrenda } from '../api/apiClient';
 import es from '../i18n/es.json';
 
 export interface EquipmentViewProps {
@@ -68,6 +69,18 @@ export function EquipmentView({
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [itemErrors, setItemErrors] = useState<Record<string, string>>({});
   const [actionFeedback, setActionFeedback] = useState<string>('');
+
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newPrenda, setNewPrenda] = useState<EquipacionPrenda>('camiseta');
+  const [newTalla, setNewTalla] = useState('M');
+  const [newNumero, setNewNumero] = useState('');
+  const [newReutilizable, setNewReutilizable] = useState(true);
+  const [newAssignUserId, setNewAssignUserId] = useState('');
+
+  const [showRequestForm, setShowRequestForm] = useState(false);
+  const [reqPrenda, setReqPrenda] = useState<EquipacionPrenda>('camiseta');
+  const [reqTalla, setReqTalla] = useState('M');
+  const [reqMotivo, setReqMotivo] = useState('');
 
   const headingId = useId();
   const baseId = useId();
@@ -194,6 +207,96 @@ export function EquipmentView({
     }
   };
 
+  const handleAddEquipacion = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const actorId = getDemoUserId(profile) ?? 'usr_kit_01';
+      const created = await apiClient.createEquipacion(
+        {
+          prenda: newPrenda,
+          talla: newTalla,
+          numero: newNumero.trim() || null,
+          reutilizable: newReutilizable,
+          userId: newAssignUserId || null
+        },
+        actorId
+      );
+      setItems((prev) => {
+        const nextList = [created, ...prev];
+        onItemsLoaded?.(nextList);
+        return nextList;
+      });
+      setShowAddForm(false);
+      setNewNumero('');
+      setNewAssignUserId('');
+      setActionFeedback(`Equipación ${created.prenda} (talla ${created.talla}) añadida al inventario.`);
+    } catch (err) {
+      setErrorMessage(getErrorMessage(err));
+    }
+  };
+
+  const handleDeleteEquipacion = async (item: Equipacion) => {
+    setUpdatingId(item.id);
+    try {
+      await apiClient.deleteEquipacion(item.id);
+      setItems((prev) => {
+        const nextList = prev.filter((x) => x.id !== item.id);
+        onItemsLoaded?.(nextList);
+        return nextList;
+      });
+      setActionFeedback(`Equipación ${item.id} eliminada del inventario.`);
+    } catch (err) {
+      setItemErrors((prev) => ({ ...prev, [item.id]: getErrorMessage(err) }));
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const handleMarkEntregada = async (item: Equipacion) => {
+    setUpdatingId(item.id);
+    try {
+      const actorId = getDemoUserId(profile) ?? 'usr_player_01';
+      const updated = await apiClient.markEquipacionEntregada(item.id, actorId);
+      setItems((prev) => {
+        const nextList = prev.map((x) => (x.id === item.id ? updated : x));
+        onItemsLoaded?.(nextList);
+        return nextList;
+      });
+      setActionFeedback(
+        `Has marcado "${item.prenda}" como entregada. Ya aparece en gestión (PC) para revisar/lavar.`
+      );
+    } catch (err) {
+      setItemErrors((prev) => ({ ...prev, [item.id]: getErrorMessage(err) }));
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const handleRequestEquipacion = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const userId = getDemoUserId(profile) ?? 'usr_player_01';
+      const created = await apiClient.requestNewEquipacion({
+        prenda: reqPrenda,
+        talla: reqTalla,
+        motivo: reqMotivo.trim(),
+        userId
+      });
+      setItems((prev) => {
+        const nextList = [created, ...prev];
+        onItemsLoaded?.(nextList);
+        return nextList;
+      });
+      setShowRequestForm(false);
+      setReqMotivo('');
+      setActionFeedback(
+        `Solicitud de ${reqPrenda} (talla ${reqTalla}) enviada. El responsable de material la verá en PC.`
+      );
+    } catch (err) {
+      setErrorMessage(getErrorMessage(err));
+    }
+  };
+
   return (
     <section className="stack" aria-labelledby={headingId}>
       <div className="card">
@@ -202,8 +305,160 @@ export function EquipmentView({
             <h2 id={headingId}>{es.equipment.heading}</h2>
             <p className="muted small">{subtitle}</p>
           </div>
-          <span className="badge badge--info">{items.length}</span>
+          <div className="row">
+            <span className="badge badge--info">{items.length}</span>
+            {canManage && (
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                onClick={() => setShowAddForm((v) => !v)}
+              >
+                {showAddForm ? 'Cerrar alta' : '+ Añadir equipación'}
+              </button>
+            )}
+            {canReport && (
+              <button
+                type="button"
+                className="btn btn--outline btn--sm"
+                onClick={() => setShowRequestForm((v) => !v)}
+              >
+                {showRequestForm ? 'Cerrar solicitud' : '+ Solicitar equipación'}
+              </button>
+            )}
+          </div>
         </div>
+
+        {canManage && showAddForm && (
+          <form onSubmit={(e) => void handleAddEquipacion(e)} className="card" style={{ background: 'var(--app)' }}>
+            <h3>Añadir nueva equipación al inventario</h3>
+            <div className="grid g2">
+              <div className="field">
+                <label htmlFor={`${baseId}-new-prenda`}>Prenda</label>
+                <select
+                  id={`${baseId}-new-prenda`}
+                  className="input"
+                  value={newPrenda}
+                  onChange={(e) => setNewPrenda(e.target.value as EquipacionPrenda)}
+                >
+                  <option value="camiseta">Camiseta de juego</option>
+                  <option value="pantalon">Pantalón</option>
+                  <option value="chandal">Chándal</option>
+                  <option value="sudadera">Sudadera</option>
+                  <option value="otra">Otra prenda</option>
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor={`${baseId}-new-talla`}>Talla</label>
+                <select
+                  id={`${baseId}-new-talla`}
+                  className="input"
+                  value={newTalla}
+                  onChange={(e) => setNewTalla(e.target.value)}
+                >
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor={`${baseId}-new-num`}>Dorsal / número (opcional)</label>
+                <input
+                  id={`${baseId}-new-num`}
+                  type="text"
+                  className="input"
+                  placeholder="Ej. 10"
+                  value={newNumero}
+                  onChange={(e) => setNewNumero(e.target.value)}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor={`${baseId}-new-player`}>Asignar a jugador y equipo (opcional)</label>
+                <select
+                  id={`${baseId}-new-player`}
+                  className="input"
+                  value={newAssignUserId}
+                  onChange={(e) => setNewAssignUserId(e.target.value)}
+                >
+                  <option value="">Sin asignar (pendiente)</option>
+                  {DEMO_CLUB_PLAYERS.map((p) => (
+                    <option key={p.userId} value={p.userId}>
+                      {p.nombre} ({p.equipo})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={newReutilizable}
+                onChange={(e) => setNewReutilizable(e.target.checked)}
+              />
+              <span>Prenda reutilizable (con ciclo de lavado y devolución)</span>
+            </label>
+            <div className="row">
+              <button type="submit" className="btn btn--primary btn--sm">
+                Guardar en inventario
+              </button>
+            </div>
+          </form>
+        )}
+
+        {canReport && showRequestForm && (
+          <form onSubmit={(e) => void handleRequestEquipacion(e)} className="card" style={{ background: 'var(--app)' }}>
+            <h3>Solicitar nueva equipación</h3>
+            <div className="grid g2">
+              <div className="field">
+                <label htmlFor={`${baseId}-req-prenda`}>Prenda</label>
+                <select
+                  id={`${baseId}-req-prenda`}
+                  className="input"
+                  value={reqPrenda}
+                  onChange={(e) => setReqPrenda(e.target.value as EquipacionPrenda)}
+                >
+                  <option value="camiseta">Camiseta de juego</option>
+                  <option value="pantalon">Pantalón</option>
+                  <option value="chandal">Chándal</option>
+                  <option value="sudadera">Sudadera</option>
+                  <option value="otra">Otra prenda</option>
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor={`${baseId}-req-talla`}>Talla</label>
+                <select
+                  id={`${baseId}-req-talla`}
+                  className="input"
+                  value={reqTalla}
+                  onChange={(e) => setReqTalla(e.target.value)}
+                >
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                </select>
+              </div>
+            </div>
+            <div className="field">
+              <label htmlFor={`${baseId}-req-motivo`}>Motivo (opcional)</label>
+              <input
+                id={`${baseId}-req-motivo`}
+                type="text"
+                className="input"
+                placeholder="Ej. Cambio de talla o primera equipación"
+                value={reqMotivo}
+                onChange={(e) => setReqMotivo(e.target.value)}
+              />
+            </div>
+            <div className="row">
+              <button type="submit" className="btn btn--primary btn--sm">
+                Enviar solicitud
+              </button>
+            </div>
+          </form>
+        )}
 
         {canManage && (
           <div
@@ -343,15 +598,27 @@ export function EquipmentView({
                     <p className="muted small">{es.equipment.nonReusableNote}</p>
                   )}
 
-                  {canReport && onReportIncident && (
+                  {canReport && (
                     <div className="row">
-                      <button
-                        type="button"
-                        className="btn btn--outline"
-                        onClick={() => onReportIncident(item)}
-                      >
-                        {es.equipment.reportIncidentAction}
-                      </button>
+                      {item.estado === 'asignada' && (
+                        <button
+                          type="button"
+                          className="btn btn--primary btn--sm"
+                          disabled={isUpdating}
+                          onClick={() => void handleMarkEntregada(item)}
+                        >
+                          Marcar equipación entregada
+                        </button>
+                      )}
+                      {onReportIncident && (
+                        <button
+                          type="button"
+                          className="btn btn--outline btn--sm"
+                          onClick={() => onReportIncident(item)}
+                        >
+                          {es.equipment.reportIncidentAction}
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -392,11 +659,9 @@ export function EquipmentView({
                           {needsUserId && (
                             <div className="field">
                               <label htmlFor={userInputId}>{es.equipment.assignUserLabel} *</label>
-                              <input
+                              <select
                                 id={userInputId}
-                                type="text"
                                 className="input"
-                                placeholder={es.equipment.assignUserPlaceholder}
                                 value={assignUserIds[item.id] ?? item.userId ?? ''}
                                 aria-invalid={Boolean(itemError)}
                                 aria-describedby={itemError ? errId : undefined}
@@ -406,7 +671,14 @@ export function EquipmentView({
                                     [item.id]: e.target.value
                                   }))
                                 }
-                              />
+                              >
+                                <option value="">Selecciona jugador y equipo...</option>
+                                {DEMO_CLUB_PLAYERS.map((p) => (
+                                  <option key={p.userId} value={p.userId}>
+                                    {p.nombre} · {p.equipo} ({p.userId})
+                                  </option>
+                                ))}
+                              </select>
                             </div>
                           )}
 
@@ -421,7 +693,7 @@ export function EquipmentView({
                             </p>
                           )}
 
-                          <div className="row">
+                          <div className="row" style={{ justifyContent: 'space-between' }}>
                             <button
                               type="button"
                               className="btn btn--primary"
@@ -429,6 +701,15 @@ export function EquipmentView({
                               onClick={() => void handleStateUpdate(item)}
                             >
                               {isUpdating ? es.equipment.updatingButton : es.equipment.updateButton}
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn--outline btn--sm"
+                              style={{ color: 'var(--danger-ink)', borderColor: 'var(--danger)' }}
+                              disabled={isUpdating}
+                              onClick={() => void handleDeleteEquipacion(item)}
+                            >
+                              Borrar del inventario
                             </button>
                           </div>
                         </div>

@@ -312,25 +312,18 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
   return (
     <section
       aria-labelledby={headingId}
-      style={{
-        backgroundColor: "var(--surface)",
-        color: "var(--ink)",
-        padding: "1rem",
-        maxWidth: "48rem",
-        margin: "0 auto",
-      }}
+      className="stack"
+      style={{ width: "100%" }}
     >
       {/* Cabecera con campana y contador de avisos sin leer */}
       <header
+        className="card"
         style={{
-          display: "flex",
+          flexDirection: "row",
           flexWrap: "wrap",
           alignItems: "center",
           justifyContent: "space-between",
           gap: "0.75rem",
-          marginBottom: "1rem",
-          borderBottom: "1px solid var(--line)",
-          paddingBottom: "0.75rem",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
@@ -434,71 +427,15 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
         </div>
       </header>
 
-      {/* Ventana emergente (pop-up) para aviso urgente vigente */}
-      {activeUrgentPopup && (
-        <div
-          role="alertdialog"
-          aria-modal="true"
-          aria-labelledby={urgentTitleId}
-          aria-describedby={urgentDescId}
-          style={{
-            border: "2px solid var(--danger)",
-            borderRadius: "16px",
-            padding: "1rem 1.25rem",
-            marginBottom: "1rem",
-            backgroundColor: "var(--app)",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
-            <strong style={{ color: "var(--danger-ink)", fontSize: "0.875rem", textTransform: "uppercase" }}>
-              [!] Aviso urgente vigente
-            </strong>
-            {activeUrgentPopup.expiraEn && (
-              <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
-                Vigente hasta: {formatDate(activeUrgentPopup.expiraEn)}
-              </span>
-            )}
-          </div>
-          <h2 id={urgentTitleId} style={{ margin: "0.4rem 0", fontSize: "1.15rem" }}>
-            {activeUrgentPopup.titulo}
-          </h2>
-          <p id={urgentDescId} style={{ margin: "0 0 0.75rem" }}>
-            {activeUrgentPopup.mensaje}
-          </p>
-          <button
-            type="button"
-            onClick={() => handleDismissUrgent(activeUrgentPopup.id)}
-            style={{
-              minHeight: "44px",
-              padding: "0.5rem 1.1rem",
-              borderRadius: "10px",
-              border: "none",
-              backgroundColor: "var(--danger)",
-              color: "var(--on-brand)",
-              cursor: "pointer",
-              fontWeight: 700,
-            }}
-          >
-            Entendido, marcar como leído
-          </button>
-        </div>
-      )}
-
+      {/* Contenido principal: 2 columnas en PC cuando el formulario está abierto */}
+      <div className={canCreate && showCreateForm ? "grid split" : "stack"}>
       {/* Formulario de envío manual (club_admin / communications_staff) */}
       {canCreate && showCreateForm && (
         <form
           onSubmit={handleCreateSubmit}
           noValidate
           aria-label="Enviar nuevo aviso manual"
-          style={{
-            border: "1px solid var(--line)",
-            borderRadius: "16px",
-            padding: "1rem",
-            marginBottom: "1.25rem",
-            backgroundColor: "var(--app)",
-            display: "grid",
-            gap: "0.75rem",
-          }}
+          className="card"
         >
           <h2 style={{ margin: 0, fontSize: "1.1rem" }}>Enviar nueva notificación</h2>
 
@@ -652,6 +589,55 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
         </form>
       )}
 
+      {/* Columna derecha / listado de avisos */}
+      <div className="stack">
+      {/* Alerta urgente vigente */}
+      {activeUrgentPopup && (
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby={urgentTitleId}
+          aria-describedby={urgentDescId}
+          className="card"
+          style={{
+            border: "2px solid var(--danger)",
+            backgroundColor: "var(--danger-bg)",
+            color: "var(--danger-ink)",
+          }}
+        >
+          <div className="card-h">
+            <strong style={{ fontSize: "0.82rem", textTransform: "uppercase" }}>
+              Aviso urgente vigente
+            </strong>
+            {activeUrgentPopup.expiraEn && (
+              <span className="small muted">
+                Hasta: {formatDate(activeUrgentPopup.expiraEn)}
+              </span>
+            )}
+          </div>
+          <h2 id={urgentTitleId} style={{ margin: 0, fontSize: "1.05rem" }}>
+            {activeUrgentPopup.titulo}
+          </h2>
+          <p id={urgentDescId} style={{ margin: 0 }}>
+            {activeUrgentPopup.mensaje}
+          </p>
+          <div>
+            <button
+              type="button"
+              onClick={() => handleDismissUrgent(activeUrgentPopup.id)}
+              className="btn btn--sm"
+              style={{
+                backgroundColor: "var(--danger)",
+                color: "var(--on-brand)",
+                borderColor: "var(--danger)",
+              }}
+            >
+              Entendido, marcar como leído
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Estado de carga */}
       {status === "loading" && (
         <div role="status" aria-live="polite" style={{ padding: "1.5rem", textAlign: "center" }}>
@@ -800,6 +786,8 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
           })}
         </ul>
       )}
+      </div>
+      </div>
     </section>
   );
 };

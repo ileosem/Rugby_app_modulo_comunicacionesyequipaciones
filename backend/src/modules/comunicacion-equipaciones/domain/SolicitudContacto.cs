@@ -20,6 +20,8 @@ public sealed partial class SolicitudContacto
 
     public SolicitudInteres? Interes { get; init; }
 
+    public string? Mensaje { get; init; }
+
     public bool AceptaAvisoPrivacidad { get; init; }
 
     public SolicitudContactoEstado Estado { get; private set; } = SolicitudContactoEstado.Recibida;
@@ -145,7 +147,8 @@ public sealed partial class SolicitudContacto
         string? telefono,
         SolicitudInteres? interes,
         bool aceptaAvisoPrivacidad,
-        DateTimeOffset creadaEn)
+        DateTimeOffset creadaEn,
+        string? mensaje = null)
     {
         var errores = ValidarCreacion(
             nombreContacto,
@@ -166,6 +169,7 @@ public sealed partial class SolicitudContacto
             Email = string.IsNullOrWhiteSpace(email) ? null : email.Trim(),
             Telefono = string.IsNullOrWhiteSpace(telefono) ? null : telefono.Trim(),
             Interes = interes,
+            Mensaje = string.IsNullOrWhiteSpace(mensaje) ? null : mensaje.Trim(),
             AceptaAvisoPrivacidad = true,
             Estado = SolicitudContactoEstado.Recibida,
             CreadaEn = creadaEn,

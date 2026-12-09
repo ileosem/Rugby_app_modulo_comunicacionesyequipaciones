@@ -25,6 +25,20 @@ builder.Services.AddDbContext<ComunicacionEquipacionesDbContext>(options =>
 
 var identityOptions = builder.Configuration.GetSection("Identity").Get<IdentityValidationOptions>()
     ?? new IdentityValidationOptions();
+var g1ServiceClientId = builder.Configuration["Identity:ServiceClient:ClientId"];
+var g1ServiceClientSecret = builder.Configuration["Identity:ServiceClient:ClientSecret"];
+if (!string.IsNullOrWhiteSpace(g1ServiceClientId) || !string.IsNullOrWhiteSpace(g1ServiceClientSecret))
+{
+    identityOptions = new IdentityValidationOptions
+    {
+        Authority = identityOptions.Authority,
+        Audience = identityOptions.Audience,
+        RequiredScope = identityOptions.RequiredScope,
+        ClientId = !string.IsNullOrWhiteSpace(g1ServiceClientId) ? g1ServiceClientId : identityOptions.ClientId,
+        ClientSecret = !string.IsNullOrWhiteSpace(g1ServiceClientSecret) ? g1ServiceClientSecret : identityOptions.ClientSecret,
+        AllowDevelopmentMock = identityOptions.AllowDevelopmentMock
+    };
+}
 builder.Services.AddSingleton(identityOptions);
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()

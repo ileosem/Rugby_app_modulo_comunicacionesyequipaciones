@@ -68,6 +68,18 @@ public static class EquipacionesReadEndpoint
             .WithName("actualizarEstadoEquipacion")
             .WithSummary("Actualiza el estado de una unidad de equipación y registra historial atómico (solo kit_staff)");
 
+        group.MapPost("", EquipacionesInventoryEndpoints.CrearEquipacionAsync)
+            .WithName("crearEquipacion")
+            .WithSummary("Añade una nueva unidad de equipación al inventario (solo kit_staff)");
+
+        group.MapDelete("/{id}", EquipacionesInventoryEndpoints.EliminarEquipacionAsync)
+            .WithName("eliminarEquipacion")
+            .WithSummary("Elimina una unidad de equipación del inventario (solo kit_staff)");
+
+        group.MapPost("/solicitudes", EquipacionesInventoryEndpoints.SolicitarEquipacionAsync)
+            .WithName("solicitarEquipacion")
+            .WithSummary("Permite al jugador o tutor autenticado solicitar una nueva equipación");
+
         return endpoints;
     }
 

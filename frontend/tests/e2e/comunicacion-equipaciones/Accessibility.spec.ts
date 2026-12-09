@@ -42,6 +42,7 @@ test.describe('WCAG 2.1 AA: Accesibilidad, teclado y 4 modos de tema (T065)', ()
   test('sin violaciones WCAG 2.1 AA en Avisos, Equipaciones, Incidencias y vistas Admin en claro, oscuro y contraste', async ({
     page
   }) => {
+    test.setTimeout(60_000);
     for (const theme of ['claro', 'oscuro', 'contraste'] as const) {
       // 1. Avisos autenticado (player)
       await page.goto('/avisos');

@@ -15,7 +15,8 @@ public sealed record CrearSolicitudContactoRequest(
     [property: JsonPropertyName("telefono")] string? Telefono,
     [property: JsonPropertyName("interes")] string? Interes,
     [property: JsonPropertyName("aceptaAvisoPrivacidad")] bool? AceptaAvisoPrivacidad,
-    [property: JsonPropertyName("campoControl")] string? CampoControl = null);
+    [property: JsonPropertyName("campoControl")] string? CampoControl = null,
+    [property: JsonPropertyName("mensaje")] string? Mensaje = null);
 
 public sealed record SolicitudContactoCreatedResponse(
     [property: JsonPropertyName("id")] string Id,
@@ -29,6 +30,7 @@ public sealed record SolicitudContactoResponse(
     [property: JsonPropertyName("email")] string? Email,
     [property: JsonPropertyName("telefono")] string? Telefono,
     [property: JsonPropertyName("interes")] string? Interes,
+    [property: JsonPropertyName("mensaje")] string? Mensaje,
     [property: JsonPropertyName("aceptaAvisoPrivacidad")] bool AceptaAvisoPrivacidad,
     [property: JsonPropertyName("estado")] string Estado,
     [property: JsonPropertyName("creadaEn")] DateTimeOffset CreadaEn,
@@ -41,6 +43,7 @@ public sealed record SolicitudContactoResponse(
         Email: solicitud.Email,
         Telefono: solicitud.Telefono,
         Interes: solicitud.Interes?.ToApiString(),
+        Mensaje: solicitud.Mensaje,
         AceptaAvisoPrivacidad: solicitud.AceptaAvisoPrivacidad,
         Estado: solicitud.Estado.ToApiString(),
         CreadaEn: solicitud.CreadaEn,
@@ -200,7 +203,8 @@ public static class SolicitudContactoEndpoints
             telefono: request.Telefono,
             interes: interes,
             aceptaAvisoPrivacidad: request.AceptaAvisoPrivacidad!.Value,
-            creadaEn: ahora);
+            creadaEn: ahora,
+            mensaje: request.Mensaje);
 
         await repository.AddAsync(solicitud, cancellationToken);
 

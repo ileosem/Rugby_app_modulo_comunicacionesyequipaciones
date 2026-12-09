@@ -50,6 +50,7 @@ export interface SolicitudContacto {
   email: string | null;
   telefono: string | null;
   interes: SolicitudInteres | null;
+  mensaje?: string | null;
   aceptaAvisoPrivacidad: boolean;
   estado: SolicitudEstado;
   creadaEn: string;
@@ -130,6 +131,28 @@ export interface ActualizarEstadoEquipacionRequest {
   estado: EquipacionEstado;
   userId?: string | null;
 }
+
+export interface CrearEquipacionRequest {
+  prenda: EquipacionPrenda;
+  talla: string;
+  numero?: string | null;
+  reutilizable: boolean;
+  userId?: string | null;
+}
+
+export interface SolicitarEquipacionRequest {
+  prenda: EquipacionPrenda;
+  talla: string;
+  motivo?: string;
+  userId: string;
+}
+
+export const DEMO_CLUB_PLAYERS: Array<{ userId: string; nombre: string; equipo: string }> = [
+  { userId: 'usr_player_01', nombre: 'Marcos Ibáñez', equipo: 'Rugby 7 · Senior · Equipo A' },
+  { userId: 'usr_player_02', nombre: 'Hugo Pons', equipo: 'Rugby 7 · Juvenil · Equipo A' },
+  { userId: 'usr_player_03', nombre: 'Iván Soler', equipo: 'Rugby 15 · Senior · Equipo A' },
+  { userId: 'usr_player_04', nombre: 'Irene Sala', equipo: 'Rugby 7 · Senior · Equipo A' }
+];
 
 export type HistorialEquipacionAccion =
   | 'creada'
@@ -347,12 +370,13 @@ const mockNoticias: Noticia[] = [
   {
     id: 'not-001',
     titulo: 'Jornada de puertas abiertas',
-    resumen: 'Ven a conocer el club.',
+    resumen:
+      'Ven a conocer el club en Quatre Carreres: entrenamientos abiertos, juegos por edades y charla informativa para nuevas familias.',
     contenido:
       'Actividad abierta para nuevas familias y personas interesadas en probar el rugby en el campo de Quatre Carreres. Contaremos con entrenadores titulados y juegos adaptados por edades.',
     categoria: 'general',
     tipo: 'jornada_puertas_abiertas',
-    imagenUrl: null,
+    imagenUrl: '/images/noticias/puertas-abiertas.jpg',
     cta: { texto: 'Quiero unirme', url: '/quiero-unirme', externo: false },
     publicada: true,
     fechaPublicacion: '2026-11-23T09:00:00+01:00',
@@ -361,12 +385,13 @@ const mockNoticias: Noticia[] = [
   {
     id: 'not-002',
     titulo: 'Torneo escuela base',
-    resumen: 'Convivencia sub-12 en Quatre Carreres.',
+    resumen:
+      'Convivencia sub-12 en Quatre Carreres con escuelas invitadas de toda la Comunitat Valenciana y tercer tiempo para familias.',
     contenido:
       'Jornada de mañana para categorías base con equipos invitados de la Comunitat Valenciana y tercer tiempo para familias.',
     categoria: 'base',
     tipo: 'noticia',
-    imagenUrl: null,
+    imagenUrl: '/images/noticias/escuela-base.jpg',
     cta: null,
     publicada: true,
     fechaPublicacion: '2026-11-24T10:00:00+01:00',
@@ -375,12 +400,13 @@ const mockNoticias: Noticia[] = [
   {
     id: 'not-003',
     titulo: 'Inicio liga senior',
-    resumen: 'Primer partido en casa.',
+    resumen:
+      'El primer equipo debuta en casa este sábado a las 17:00. Ven con los colores del club a animar en el campo principal.',
     contenido:
       'El equipo senior debuta el sábado a las 17:00 en el campo principal. Animamos a toda la afición a acercarse con los colores del club.',
     categoria: 'senior',
     tipo: 'noticia',
-    imagenUrl: null,
+    imagenUrl: '/images/noticias/liga-senior.jpg',
     cta: null,
     publicada: true,
     fechaPublicacion: '2026-11-25T11:00:00+01:00',
@@ -389,12 +415,13 @@ const mockNoticias: Noticia[] = [
   {
     id: 'not-004',
     titulo: 'Acto institucional de presentación de temporada',
-    resumen: 'Presentación oficial de todos los equipos del club.',
+    resumen:
+      'Celebramos la foto oficial de temporada y la presentación de proyectos deportivos para todas las categorías del club.',
     contenido:
       'El domingo celebramos la foto oficial de temporada y la presentación de proyectos deportivos para todas las categorías.',
     categoria: 'general',
     tipo: 'acto_institucional',
-    imagenUrl: null,
+    imagenUrl: '/images/noticias/acto-club.jpg',
     cta: { texto: 'Quiero unirme', url: '/quiero-unirme', externo: false },
     publicada: true,
     fechaPublicacion: '2026-11-26T12:00:00+01:00',
@@ -422,6 +449,7 @@ const mockSolicitudes: SolicitudContacto[] = [
     email: 'ana.ficticia@example.org',
     telefono: null,
     interes: 'base',
+    mensaje: 'Hola, mi hijo tiene 11 años y nos gustaría probar un entrenamiento de escuela base este sábado.',
     aceptaAvisoPrivacidad: true,
     estado: 'recibida',
     creadaEn: '2026-11-30T10:00:00+01:00',
@@ -434,6 +462,7 @@ const mockSolicitudes: SolicitudContacto[] = [
     email: null,
     telefono: '+34 600 000 002',
     interes: 'senior',
+    mensaje: 'Buenas tardes, he jugado antes de tres cuartos y quiero informarme sobre horarios del equipo senior.',
     aceptaAvisoPrivacidad: true,
     estado: 'en_seguimiento',
     creadaEn: '2026-11-29T09:00:00+01:00',
@@ -1120,6 +1149,103 @@ export const apiClient = {
 
     return request<Equipacion>(`/equipaciones/${encodeURIComponent(id)}/estado`, {
       method: 'PATCH',
+      body: JSON.stringify(payload)
+    });
+  },
+
+  async createEquipacion(
+    payload: CrearEquipacionRequest,
+    actorUserId = 'usr_kit_01'
+  ): Promise<Equipacion> {
+    if (USE_MOCKS) {
+      const nowIso = new Date().toISOString();
+      const assignedUser = payload.userId?.trim() || null;
+      const created: Equipacion = {
+        id: `eq-${Date.now()}`,
+        userId: assignedUser,
+        prenda: payload.prenda,
+        talla: payload.talla.trim(),
+        numero: payload.numero?.trim() || null,
+        reutilizable: payload.reutilizable,
+        estado: assignedUser ? 'asignada' : 'pendiente',
+        asignadaEn: assignedUser ? nowIso : null,
+        devueltaEn: null,
+        limpiezaEn: null,
+        actualizadaPorUserId: actorUserId,
+        actualizadaEn: nowIso
+      };
+      mockEquipaciones.unshift(created);
+      return { ...created };
+    }
+
+    return request<Equipacion>('/equipaciones', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  },
+
+  async deleteEquipacion(id: string): Promise<void> {
+    if (USE_MOCKS) {
+      const idx = mockEquipaciones.findIndex((e) => e.id === id);
+      if (idx !== -1) {
+        mockEquipaciones.splice(idx, 1);
+      }
+      return;
+    }
+
+    await request<void>(`/equipaciones/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+  },
+
+  async markEquipacionEntregada(id: string, actorUserId = 'usr_player_01'): Promise<Equipacion> {
+    if (USE_MOCKS) {
+      const target = mockEquipaciones.find((e) => e.id === id);
+      if (!target) {
+        throw new ApiProblemError({
+          type: 'https://valenciarugby.example/errors/g4.resource.not_found',
+          title: 'Recurso no encontrado',
+          status: 404,
+          detail: 'La unidad de equipación solicitada no existe.',
+          code: 'g4.resource.not_found',
+          traceId: '00-g4-mock-404',
+          campos: []
+        });
+      }
+      const nowIso = new Date().toISOString();
+      target.estado = target.reutilizable ? 'pendiente_devolucion' : 'pendiente';
+      target.devueltaEn = nowIso;
+      target.actualizadaPorUserId = actorUserId;
+      target.actualizadaEn = nowIso;
+      return { ...target };
+    }
+
+    return this.updateEquipacionEstado(id, { estado: 'pendiente_devolucion' }, actorUserId);
+  },
+
+  async requestNewEquipacion(payload: SolicitarEquipacionRequest): Promise<Equipacion> {
+    if (USE_MOCKS) {
+      const nowIso = new Date().toISOString();
+      const created: Equipacion = {
+        id: `eq-sol-${Date.now()}`,
+        userId: payload.userId,
+        prenda: payload.prenda,
+        talla: payload.talla.trim(),
+        numero: null,
+        reutilizable: true,
+        estado: 'pendiente',
+        asignadaEn: null,
+        devueltaEn: null,
+        limpiezaEn: null,
+        actualizadaPorUserId: payload.userId,
+        actualizadaEn: nowIso
+      };
+      mockEquipaciones.unshift(created);
+      return { ...created };
+    }
+
+    return request<Equipacion>('/equipaciones/solicitudes', {
+      method: 'POST',
       body: JSON.stringify(payload)
     });
   },

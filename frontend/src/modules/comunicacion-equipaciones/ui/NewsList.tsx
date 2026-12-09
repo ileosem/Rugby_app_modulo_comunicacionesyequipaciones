@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ProtoIcon } from '../../../shared/design-system/Icons';
 import { ApiProblemError, apiClient } from '../api/apiClient';
 import type { Noticia, NoticiaCategoria } from '../api/apiClient';
 import es from '../i18n/es.json';
@@ -30,6 +31,39 @@ function getErrorMessage(err: unknown): string {
   }
   if (err instanceof Error && err.message) return err.message;
   return es.states.errorTitle;
+}
+
+function NewsCardMedia({
+  label,
+  imagenUrl,
+  altText
+}: {
+  label: string;
+  imagenUrl: string | null;
+  altText: string;
+}) {
+  return (
+    <div className="news-card-media">
+      {imagenUrl ? (
+        <img src={imagenUrl} alt={altText} />
+      ) : (
+        <div
+          aria-hidden="true"
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'grid',
+            placeItems: 'center',
+            color: 'var(--on-brand)',
+            background: 'linear-gradient(135deg, var(--brand) 0%, var(--brand-d) 100%)'
+          }}
+        >
+          <ProtoIcon name="news" />
+        </div>
+      )}
+      <span className="news-cover-tag">{label}</span>
+    </div>
+  );
 }
 
 export function NewsList({ refreshKey = 0 }: NewsListProps) {
@@ -80,34 +114,30 @@ export function NewsList({ refreshKey = 0 }: NewsListProps) {
 
   return (
     <section className="stack" aria-labelledby={headingId}>
-      <div className="card">
-        <div className="card-h">
-          <div>
-            <h2 id={headingId}>{es.news.heading}</h2>
-            <p className="muted small">{es.news.subtitle}</p>
-          </div>
-        </div>
+      <h2 id={headingId} className="sr">
+        {es.news.heading}
+      </h2>
 
-        <div
-          className="row"
-          role="group"
-          aria-label={es.news.filterLabel}
-        >
-          {CATEGORY_OPTIONS.map((option) => {
-            const active = categoria === option;
-            return (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={active}
-                className={active ? 'btn btn--primary' : 'btn btn--outline'}
-                onClick={() => handleSelectCategory(option)}
-              >
-                {es.categories[option]}
-              </button>
-            );
-          })}
-        </div>
+      {/* SegmentedControl idéntico al prototipo para filtrar por categoría */}
+      <div
+        className="seg seg--block"
+        role="group"
+        aria-label={es.news.filterLabel}
+      >
+        {CATEGORY_OPTIONS.map((option) => {
+          const active = categoria === option;
+          return (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={active}
+              className="seg-btn"
+              onClick={() => handleSelectCategory(option)}
+            >
+              {es.categories[option]}
+            </button>
+          );
+        })}
       </div>
 
       {status === 'loading' && (
@@ -138,61 +168,53 @@ export function NewsList({ refreshKey = 0 }: NewsListProps) {
       )}
 
       {status === 'ready' && items.length > 0 && (
-        <ul className="stack" aria-label={es.news.heading}>
-          {items.map((noticia) => {
-            const isEvent = noticia.tipo !== 'noticia';
+        <div className="news-grid news-grid--3">
+          {items.map((item, idx) => {
+            const typeLabel =
+              item.tipo === 'jornada_puertas_abiertas'
+                ? 'Puertas abiertas'
+                : item.tipo === 'acto_institucional'
+                  ? 'Acto institucional'
+                  : 'Noticia';
+
             return (
-              <li key={noticia.id}>
-                <article className={isEvent ? 'card card--key' : 'card'}>
-                  <div className="card-h">
-                    <div className="row">
-                      <span className="badge badge--info">
-                        {es.categories[noticia.categoria]}
-                      </span>
-                      <span className={isEvent ? 'badge badge--accent' : 'badge'}>
-                        {es.newsTypes[noticia.tipo]}
-                      </span>
-                    </div>
-                    <time className="muted small" dateTime={noticia.fechaPublicacion}>
-                      {formatDate(noticia.fechaPublicacion)}
-                    </time>
-                  </div>
-
-                  <h3>{noticia.titulo}</h3>
-                  <p className="muted">{noticia.resumen}</p>
-
+              <article
+                key={item.id}
+                className={`news-card ${idx === 0 ? 'news-card--featured' : ''}`.trim()}
+              >
+                <NewsCardMedia
+                  label={es.categories[item.categoria]}
+                  imagenUrl={item.imagenUrl}
+                  altText={item.titulo}
+                />
+                <div className="news-card-body">
                   <div className="row">
-                    <Link
-                      to={`/noticias/${encodeURIComponent(noticia.id)}`}
-                      className="btn btn--outline"
-                    >
+                    <span className="badge badge--info">{es.categories[item.categoria]}</span>
+                    {item.tipo !== 'noticia' && (
+                      <span className="badge badge--accent">{typeLabel}</span>
+                    )}
+                  </div>
+                  <time className="muted small" dateTime={item.fechaPublicacion}>
+                    {formatDate(item.fechaPublicacion)}
+                  </time>
+                  <h3>{item.titulo}</h3>
+                  <p className="muted">{item.resumen}</p>
+                  <div className="news-card-actions">
+                    <Link to={`/noticias/${item.id}`} className="btn btn--outline btn--sm">
                       {es.news.readMore}
                     </Link>
-
-                    {noticia.cta &&
-                      (noticia.cta.externo ? (
-                        <a
-                          href={noticia.cta.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn--accent"
-                        >
-                          {noticia.cta.texto}
-                        </a>
-                      ) : (
-                        <Link to={noticia.cta.url} className="btn btn--accent">
-                          {noticia.cta.texto}
-                        </Link>
-                      ))}
+                    {item.cta && (
+                      <Link to={item.cta.url} className="btn btn--accent btn--sm">
+                        {item.cta.texto}
+                      </Link>
+                    )}
                   </div>
-                </article>
-              </li>
+                </div>
+              </article>
             );
           })}
-        </ul>
+        </div>
       )}
     </section>
   );
 }
-
-export default NewsList;

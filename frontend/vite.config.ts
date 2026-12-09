@@ -1,6 +1,15 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+
+const certPath = resolve(__dirname, '.cert/localhost.pem');
+const keyPath = resolve(__dirname, '.cert/localhost.key');
+const httpsConfig =
+  existsSync(certPath) && existsSync(keyPath)
+    ? { cert: readFileSync(certPath), key: readFileSync(keyPath) }
+    : undefined;
 
 export default defineConfig({
   plugins: [
@@ -33,6 +42,9 @@ export default defineConfig({
     })
   ],
   server: {
+    port: 5173,
+    strictPort: true,
+    ...(httpsConfig ? { https: httpsConfig } : {}),
     proxy: {
       '/api': {
         target: 'http://localhost:5000',
