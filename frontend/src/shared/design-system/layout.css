@@ -88,6 +88,17 @@
   background: var(--brand-soft);
 }
 
+.btn--link {
+  color: var(--brand-ink);
+  text-decoration: underline;
+  padding: 0 8px;
+  border-color: transparent;
+}
+
+.btn--link:hover {
+  background: var(--brand-soft);
+}
+
 .btn--sm {
   min-height: 36px;
   padding: 0 12px;
@@ -182,6 +193,14 @@
 .alert--danger {
   background: var(--danger-bg);
   color: var(--danger-ink);
+}
+
+.alert .btn--link {
+  min-height: 36px;
+  justify-content: flex-start;
+  padding: 0;
+  align-self: flex-start;
+  text-decoration: underline;
 }
 
 .field {
@@ -321,6 +340,36 @@
   margin-left: auto;
 }
 
+.demo-toggle {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 60;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--line-w) solid var(--line);
+  box-shadow: var(--shadow-s);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.demo-toggle:hover {
+  background: var(--brand-soft);
+}
+
+@media (max-width: 600px) {
+  .demo-toggle {
+    right: 62px;
+  }
+}
+
 /* Layout PWA móvil */
 .stage-m {
   display: flex;
@@ -332,8 +381,7 @@
   position: relative;
   width: 390px;
   max-width: 100%;
-  min-height: 640px;
-  max-height: 820px;
+  height: min(760px, calc(100dvh - 48px));
   background: var(--app);
   border: var(--line-w) solid var(--line);
   border-radius: 34px;
@@ -576,8 +624,8 @@
 
   .phone {
     width: 100%;
+    height: 100dvh;
     max-height: none;
-    min-height: calc(100dvh - 96px);
     border-radius: 0;
     border-left: 0;
     border-right: 0;

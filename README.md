@@ -1,6 +1,14 @@
 # València Rugby Club — Módulo G4 (Comunicaciones y Equipaciones)
 
-Guía rápida para arrancar la aplicación en local y pasar las pruebas.
+Guía rápida para arrancar la aplicación en local, desplegar en Azure y pasar las pruebas.
+
+## URL pública en Azure (Frontend + Backend API)
+
+- **Aplicación web (Frontend + API):** https://rugby-g4-app-e8gnb2fcb7e5hkdf.italynorth-01.azurewebsites.net
+- **Comprobación de salud de la API:** https://rugby-g4-app-e8gnb2fcb7e5hkdf.italynorth-01.azurewebsites.net/api/v1/health
+- **Callbacks OIDC para registrar en G1 (`g4-web`):**
+  - `https://rugby-g4-app-e8gnb2fcb7e5hkdf.italynorth-01.azurewebsites.net/auth/callback`
+  - `https://rugby-g4-app-e8gnb2fcb7e5hkdf.italynorth-01.azurewebsites.net/auth/logout-callback`
 
 ---
 

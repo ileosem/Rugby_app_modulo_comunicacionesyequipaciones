@@ -19,6 +19,7 @@ test.describe('Usabilidad por perfil SC-007 (T067)', () => {
     page
   }) => {
     await page.goto('/inicio');
+    await page.getByTestId('demo-toggle').click();
     await page.locator('#g4-profile-select').selectOption('player');
 
     // En móvil, la campana abre el panel contextual de Notificaciones
@@ -31,6 +32,7 @@ test.describe('Usabilidad por perfil SC-007 (T067)', () => {
     await expect(page.getByRole('heading', { name: 'Centro de avisos' })).toBeVisible();
 
     await page.goto('/equipaciones');
+    await page.getByTestId('demo-toggle').click();
     await page.locator('#g4-profile-select').selectOption('player');
     await expect(page.getByRole('button', { name: '+ Solicitar equipación' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Marcar equipación entregada' }).first()).toBeVisible();
@@ -38,6 +40,7 @@ test.describe('Usabilidad por perfil SC-007 (T067)', () => {
 
   test('personal de material puede abrir el alta de equipación en inventario', async ({ page }) => {
     await page.goto('/equipaciones');
+    await page.getByTestId('demo-toggle').click();
     await page.locator('#g4-profile-select').selectOption('kit_staff');
 
     await page.getByRole('button', { name: '+ Añadir equipación' }).click();

@@ -15,6 +15,7 @@ test.describe('WCAG 2.1 AA: Accesibilidad, teclado y 4 modos de tema (T065)', ()
   for (const theme of THEMES) {
     test(`sin violaciones WCAG 2.1 AA en tema "${theme}" en rutas públicas`, async ({ page }) => {
       await page.goto('/noticias');
+      await page.getByTestId('demo-toggle').click();
       await page.locator('#g4-theme-select').selectOption(theme);
 
       if (theme === 'auto') {
@@ -46,6 +47,7 @@ test.describe('WCAG 2.1 AA: Accesibilidad, teclado y 4 modos de tema (T065)', ()
     for (const theme of ['claro', 'oscuro', 'contraste'] as const) {
       // 1. Avisos autenticado (player)
       await page.goto('/avisos');
+      await page.getByTestId('demo-toggle').click();
       await page.locator('#g4-theme-select').selectOption(theme);
       await page.locator('#g4-profile-select').selectOption('player');
       await expect(page.getByRole('heading', { name: 'Centro de avisos' })).toBeVisible();
@@ -53,6 +55,7 @@ test.describe('WCAG 2.1 AA: Accesibilidad, teclado y 4 modos de tema (T065)', ()
 
       // 2. Equipaciones (kit_staff) + Revisión de incidencias
       await page.goto('/equipaciones');
+      await page.getByTestId('demo-toggle').click();
       await page.locator('#g4-theme-select').selectOption(theme);
       await page.locator('#g4-profile-select').selectOption('kit_staff');
       await expect(page.getByRole('heading', { name: 'Equipaciones y material' })).toBeVisible();
@@ -72,6 +75,7 @@ test.describe('WCAG 2.1 AA: Accesibilidad, teclado y 4 modos de tema (T065)', ()
 
       // 4. Vistas de administración (club_admin): AdminNewsForm y ContactRequestQueue
       await page.goto('/noticias');
+      await page.getByTestId('demo-toggle').click();
       await page.locator('#g4-theme-select').selectOption(theme);
       await page.locator('#g4-profile-select').selectOption('club_admin');
       await page.getByRole('button', { name: 'Crear noticia' }).click();
@@ -81,6 +85,7 @@ test.describe('WCAG 2.1 AA: Accesibilidad, teclado y 4 modos de tema (T065)', ()
       await expectNoWcagAAViolations(page);
 
       await page.goto('/quiero-unirme');
+      await page.getByTestId('demo-toggle').click();
       await page.locator('#g4-theme-select').selectOption(theme);
       await page.locator('#g4-profile-select').selectOption('club_admin');
       await page.getByRole('button', { name: 'Bandeja de solicitudes' }).click();
@@ -112,6 +117,7 @@ test.describe('WCAG 2.1 AA: Accesibilidad, teclado y 4 modos de tema (T065)', ()
 
     // Pop-up urgente en Avisos se cierra con Escape
     await page.goto('/avisos');
+    await page.getByTestId('demo-toggle').click();
     await page.locator('#g4-profile-select').selectOption('player');
     const urgentDialog = page.getByRole('alertdialog');
     await expect(urgentDialog).toBeVisible();
@@ -123,6 +129,7 @@ test.describe('WCAG 2.1 AA: Accesibilidad, teclado y 4 modos de tema (T065)', ()
     page
   }) => {
     await page.goto('/equipaciones');
+    await page.getByTestId('demo-toggle').click();
     await page.locator('#g4-profile-select').selectOption('kit_staff');
 
     // Prenda no reutilizable (eq-002): NO debe ofrecer estados de lavado/devolución

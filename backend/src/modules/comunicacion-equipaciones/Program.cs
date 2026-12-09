@@ -157,6 +157,12 @@ using (var scope = app.Services.CreateScope())
 app.UseMiddleware<ApiErrorMiddleware>();
 app.UseCors("G4ExactOrigins");
 
+if (Directory.Exists(Path.Combine(app.Environment.ContentRootPath, "wwwroot")))
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+}
+
 if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Testing"))
 {
     app.UseSwagger();
@@ -171,6 +177,11 @@ app.MapNoticiasEndpoints();
 app.MapSolicitudesContactoEndpoints();
 app.MapEquipacionesEndpoints();
 app.MapIncidenciasEndpoints();
+
+if (File.Exists(Path.Combine(app.Environment.ContentRootPath, "wwwroot", "index.html")))
+{
+    app.MapFallbackToFile("index.html");
+}
 
 app.Run();
 

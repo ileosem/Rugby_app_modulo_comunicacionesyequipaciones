@@ -64,6 +64,7 @@ export function ModuleLayout({
   const { mode, resolvedMode, setMode, resetTheme } = useTheme();
   const navigate = useNavigate();
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
   const [avisos, setAvisos] = useState<Aviso[]>([]);
 
   useEffect(() => {
@@ -92,7 +93,21 @@ export function ModuleLayout({
 
   return (
     <>
-      <div className="demo" role="region" aria-label={es.demo.tag}>
+      {!demoOpen ? (
+        <button
+          type="button"
+          className="demo-toggle"
+          data-testid="demo-toggle"
+          aria-expanded="false"
+          aria-controls="g4-demo-bar"
+          aria-label="Abrir controles de demostración"
+          onClick={() => setDemoOpen(true)}
+        >
+          <span aria-hidden="true">⚙️</span>
+          <span>Demo</span>
+        </button>
+      ) : (
+      <div id="g4-demo-bar" className="demo" role="region" aria-label={es.demo.tag}>
         <span className="tag">{es.demo.tag}</span>
 
         <div className="seg" role="radiogroup" aria-label={es.demo.viewLabel}>
@@ -169,7 +184,17 @@ export function ModuleLayout({
           {es.demo.hint} ({es.themes[mode]}
           {mode === 'auto' ? ` → ${es.themes[resolvedMode]}` : ''})
         </span>
+
+        <button
+          type="button"
+          className="btn btn--outline btn--sm"
+          aria-label="Cerrar controles de demostración"
+          onClick={() => setDemoOpen(false)}
+        >
+          ✕ Cerrar
+        </button>
       </div>
+      )}
 
       {effectiveView === 'movil' ? (
         <div className="stage-m">

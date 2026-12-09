@@ -20,6 +20,7 @@ test.describe('Rendimiento SC-003 (T066)', () => {
     expect(noticiasMs).toBeLessThan(4000);
 
     await page.goto('/equipaciones');
+    await page.getByTestId('demo-toggle').click();
     await page.locator('#g4-profile-select').selectOption('kit_staff');
     await expect(page.getByRole('heading', { name: 'Equipaciones y material' })).toBeVisible();
 

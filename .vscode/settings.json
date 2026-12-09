@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/429d9901-c73c-4e5d-9552-314705db249b/resourceGroups/rg-rugby-g4/providers/Microsoft.Web/sites/rugby-g4-app",
+    "appService.deploySubpath": "publish-g4"
+}

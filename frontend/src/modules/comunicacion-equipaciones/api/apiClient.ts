@@ -349,8 +349,9 @@ const API_BASE_URL =
 
 // Los mocks solo existen en desarrollo/pruebas; nunca como fallback en producción.
 const USE_MOCKS =
-  !import.meta.env.PROD &&
-  (import.meta.env.VITE_USE_MOCKS as string | undefined) !== 'false';
+  (import.meta.env.VITE_USE_MOCKS as string | undefined) === 'true' ||
+  (!import.meta.env.PROD &&
+    (import.meta.env.VITE_USE_MOCKS as string | undefined) !== 'false');
 
 let activeToken: string | null = null;
 
