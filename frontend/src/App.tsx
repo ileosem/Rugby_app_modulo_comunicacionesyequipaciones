@@ -135,6 +135,7 @@ type PcComSection =
 
 function AvisosSection({ profile, view }: { profile: DemoProfile; view: ViewportMode }) {
   const [pcSection, setPcSection] = useState<PcComSection>('avisos');
+  const [selectedNewsId, setSelectedNewsId] = useState<string | null>(null);
   const [newsRefreshKey, setNewsRefreshKey] = useState<number>(0);
   const [queueRefreshKey] = useState<number>(0);
 
@@ -189,7 +190,10 @@ function AvisosSection({ profile, view }: { profile: DemoProfile; view: Viewport
           type="button"
           className="seg-btn"
           aria-pressed={effectiveSection === 'avisos'}
-          onClick={() => setPcSection('avisos')}
+          onClick={() => {
+            setSelectedNewsId(null);
+            setPcSection('avisos');
+          }}
         >
           Avisos
         </button>
@@ -197,7 +201,10 @@ function AvisosSection({ profile, view }: { profile: DemoProfile; view: Viewport
           type="button"
           className="seg-btn"
           aria-pressed={effectiveSection === 'noticias-ver'}
-          onClick={() => setPcSection('noticias-ver')}
+          onClick={() => {
+            setSelectedNewsId(null);
+            setPcSection('noticias-ver');
+          }}
         >
           Ver noticias
         </button>
@@ -206,7 +213,10 @@ function AvisosSection({ profile, view }: { profile: DemoProfile; view: Viewport
             type="button"
             className="seg-btn"
             aria-pressed={effectiveSection === 'noticias-crear'}
-            onClick={() => setPcSection('noticias-crear')}
+            onClick={() => {
+              setSelectedNewsId(null);
+              setPcSection('noticias-crear');
+            }}
           >
             Publicar noticia
           </button>
@@ -216,7 +226,10 @@ function AvisosSection({ profile, view }: { profile: DemoProfile; view: Viewport
             type="button"
             className="seg-btn"
             aria-pressed={effectiveSection === 'solicitudes-bandeja'}
-            onClick={() => setPcSection('solicitudes-bandeja')}
+            onClick={() => {
+              setSelectedNewsId(null);
+              setPcSection('solicitudes-bandeja');
+            }}
           >
             Solicitudes recibidas
           </button>
@@ -224,7 +237,12 @@ function AvisosSection({ profile, view }: { profile: DemoProfile; view: Viewport
       </div>
 
       {effectiveSection === 'avisos' && avisosContent}
-      {effectiveSection === 'noticias-ver' && <NewsList refreshKey={newsRefreshKey} />}
+      {effectiveSection === 'noticias-ver' &&
+        (selectedNewsId ? (
+          <NewsDetail noticiaId={selectedNewsId} onBack={() => setSelectedNewsId(null)} />
+        ) : (
+          <NewsList refreshKey={newsRefreshKey} onSelectNews={(id) => setSelectedNewsId(id)} />
+        ))}
       {effectiveSection === 'noticias-crear' && canManageComms && (
         <AdminNewsForm
           userRoles={[profile]}

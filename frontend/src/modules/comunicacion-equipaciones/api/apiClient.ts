@@ -348,6 +348,45 @@ const API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '/api/v1';
 
 // Los mocks solo existen en desarrollo/pruebas; nunca como fallback en producción.
+export const AVISOS_SYNC_EVENT = 'g4:avisos-sync';
+
+function getReadStorageKey(profileKey: string): string {
+  return `g4_read_avisos_${profileKey || 'default'}`;
+}
+
+export function getReadAvisoIds(profileKey = 'default'): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.sessionStorage.getItem(getReadStorageKey(profileKey));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function notifyAvisosSync(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(AVISOS_SYNC_EVENT));
+  }
+}
+
+export function markAvisoReadLocal(id: string, profileKey = 'default'): string[] {
+  const current = new Set(getReadAvisoIds(profileKey));
+  current.add(id);
+  const next = Array.from(current);
+  if (typeof window !== 'undefined') {
+    try {
+      window.sessionStorage.setItem(getReadStorageKey(profileKey), JSON.stringify(next));
+    } catch {
+      // Ignorar si sessionStorage no está disponible
+    }
+    notifyAvisosSync();
+  }
+  return next;
+}
+
 const USE_MOCKS =
   (import.meta.env.VITE_USE_MOCKS as string | undefined) === 'true' ||
   (!import.meta.env.PROD &&
@@ -1008,13 +1047,16 @@ export const apiClient = {
         expiraEn: payload.expiraEn ?? null
       };
       mockAvisos.unshift(created);
+      notifyAvisosSync();
       return { ...created };
     }
 
-    return request<Aviso>('/comunicacion/avisos', {
+    const created = await request<Aviso>('/comunicacion/avisos', {
       method: 'POST',
       body: JSON.stringify(payload)
     });
+    notifyAvisosSync();
+    return created;
   },
 
   async listEquipaciones(userId: string): Promise<{ items: Equipacion[] }> {

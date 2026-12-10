@@ -27,8 +27,16 @@ function getErrorMessage(err: unknown): { isNotFound: boolean; message: string }
   return { isNotFound: false, message: es.states.errorTitle };
 }
 
-export function NewsDetail() {
-  const { id } = useParams<{ id: string }>();
+export interface NewsDetailProps {
+  /** Identificador opcional cuando se incrusta dentro de otra vista (ej. Comunicación en PC). */
+  noticiaId?: string;
+  /** Callback opcional para volver al listado dentro del mismo contenedor. */
+  onBack?: () => void;
+}
+
+export function NewsDetail({ noticiaId, onBack }: NewsDetailProps = {}) {
+  const { id: routeId } = useParams<{ id: string }>();
+  const id = noticiaId ?? routeId;
   const [noticia, setNoticia] = useState<Noticia | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [isNotFound, setIsNotFound] = useState<boolean>(false);
@@ -80,9 +88,15 @@ export function NewsDetail() {
   return (
     <section className="stack" aria-labelledby={headingId}>
       <div className="row">
-        <Link to="/noticias" className="btn btn--outline">
-          ← {es.news.backToList}
-        </Link>
+        {onBack ? (
+          <button type="button" className="btn btn--outline" onClick={onBack}>
+            ← {es.news.backToList}
+          </button>
+        ) : (
+          <Link to="/noticias" className="btn btn--outline">
+            ← {es.news.backToList}
+          </Link>
+        )}
       </div>
 
       {status === 'loading' && (
@@ -104,9 +118,15 @@ export function NewsDetail() {
                   {es.states.retry}
                 </button>
               )}
-              <Link to="/noticias" className="btn btn--primary">
-                {es.news.backToList}
-              </Link>
+              {onBack ? (
+                <button type="button" className="btn btn--primary" onClick={onBack}>
+                  {es.news.backToList}
+                </button>
+              ) : (
+                <Link to="/noticias" className="btn btn--primary">
+                  {es.news.backToList}
+                </Link>
+              )}
             </div>
           </div>
         </div>

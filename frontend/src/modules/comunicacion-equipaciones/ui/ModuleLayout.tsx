@@ -5,7 +5,7 @@ import { useTheme } from '../../../shared/providers/ThemeProvider';
 import type { ThemeMode } from '../../../shared/providers/ThemeProvider';
 import { ProtoIcon } from '../../../shared/design-system/Icons';
 import type { ProtoIconName } from '../../../shared/design-system/Icons';
-import { apiClient } from '../api/apiClient';
+import { AVISOS_SYNC_EVENT, apiClient, getReadAvisoIds } from '../api/apiClient';
 import type { Aviso, DemoProfile } from '../api/apiClient';
 import es from '../i18n/es.json';
 
@@ -66,13 +66,20 @@ export function ModuleLayout({
   const [sheetOpen, setSheetOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
   const [avisos, setAvisos] = useState<Aviso[]>([]);
+  const [readIds, setReadIds] = useState<string[]>(() => getReadAvisoIds(profile));
 
   useEffect(() => {
     let active = true;
     async function loadAvisos() {
       if (profile === 'public') {
-        if (active) setAvisos([]);
+        if (active) {
+          setAvisos([]);
+          setReadIds([]);
+        }
         return;
+      }
+      if (active) {
+        setReadIds(getReadAvisoIds(profile));
       }
       try {
         const res = await apiClient.listAvisos(true);
@@ -82,12 +89,20 @@ export function ModuleLayout({
       }
     }
     void loadAvisos();
+
+    const onSync = () => {
+      if (!active) return;
+      setReadIds(getReadAvisoIds(profile));
+      void loadAvisos();
+    };
+    window.addEventListener(AVISOS_SYNC_EVENT, onSync);
     return () => {
       active = false;
+      window.removeEventListener(AVISOS_SYNC_EVENT, onSync);
     };
   }, [profile]);
 
-  const unreadCount = avisos.length;
+  const unreadCount = avisos.filter((a) => !readIds.includes(a.id)).length;
   const isMobileOnlyProfile = profile === 'public' || profile === 'player' || profile === 'tutor';
   const effectiveView: ViewportMode = view === 'pc' && isMobileOnlyProfile ? 'movil' : view;
 

@@ -8,6 +8,8 @@ import es from '../i18n/es.json';
 export interface NewsListProps {
   /** Incrementar para recargar el listado tras publicar una nueva noticia. */
   refreshKey?: number;
+  /** Manejador opcional para abrir el detalle dentro del mismo contenedor (ej. pestaña Ver noticias en PC). */
+  onSelectNews?: (id: string) => void;
 }
 
 type CategoryFilter = 'all' | NoticiaCategoria;
@@ -66,7 +68,7 @@ function NewsCardMedia({
   );
 }
 
-export function NewsList({ refreshKey = 0 }: NewsListProps) {
+export function NewsList({ refreshKey = 0, onSelectNews }: NewsListProps) {
   const [categoria, setCategoria] = useState<CategoryFilter>('all');
   const [items, setItems] = useState<Noticia[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -200,9 +202,19 @@ export function NewsList({ refreshKey = 0 }: NewsListProps) {
                   <h3>{item.titulo}</h3>
                   <p className="muted">{item.resumen}</p>
                   <div className="news-card-actions">
-                    <Link to={`/noticias/${item.id}`} className="btn btn--outline btn--sm">
-                      {es.news.readMore}
-                    </Link>
+                    {onSelectNews ? (
+                      <button
+                        type="button"
+                        className="btn btn--outline btn--sm"
+                        onClick={() => onSelectNews(item.id)}
+                      >
+                        {es.news.readMore}
+                      </button>
+                    ) : (
+                      <Link to={`/noticias/${item.id}`} className="btn btn--outline btn--sm">
+                        {es.news.readMore}
+                      </Link>
+                    )}
                     {item.cta && (
                       <Link to={item.cta.url} className="btn btn--accent btn--sm">
                         {item.cta.texto}

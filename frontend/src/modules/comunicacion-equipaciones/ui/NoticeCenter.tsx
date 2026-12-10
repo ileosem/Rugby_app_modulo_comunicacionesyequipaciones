@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useId, useMemo, useState } from "react";
+import { getReadAvisoIds, markAvisoReadLocal } from "../api/apiClient";
 
 export type AvisoPrioridad = "informativa" | "importante" | "urgente";
 export type AvisoTipo = "general" | "cambio_campo" | "actividad" | "material" | "cuota_vence";
@@ -130,10 +131,15 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
   const [soloActivos, setSoloActivos] = useState<boolean>(true);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [errorMessage, setErrorMessage] = useState<string>("");
-  const [readIds, setReadIds] = useState<Set<string>>(() => new Set());
+  const profileKey = userRoles[0] ?? "default";
+  const [readIds, setReadIds] = useState<Set<string>>(() => new Set(getReadAvisoIds(profileKey)));
   const [dismissedUrgentIds, setDismissedUrgentIds] = useState<Set<string>>(() => new Set());
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [reloadNonce, setReloadNonce] = useState<number>(0);
+
+  useEffect(() => {
+    setReadIds(new Set(getReadAvisoIds(profileKey)));
+  }, [profileKey]);
 
   // Estado del formulario manual (solo visible para club_admin / communications_staff en v1)
   const canCreate = useMemo(
@@ -221,15 +227,17 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setDismissedUrgentIds((prev) => new Set(prev).add(activeUrgentPopup.id));
-        setReadIds((prev) => new Set(prev).add(activeUrgentPopup.id));
+        const next = markAvisoReadLocal(activeUrgentPopup.id, profileKey);
+        setReadIds(new Set(next));
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeUrgentPopup]);
+  }, [activeUrgentPopup, profileKey]);
 
   const markAsRead = (id: string) => {
-    setReadIds((prev) => new Set(prev).add(id));
+    const next = markAvisoReadLocal(id, profileKey);
+    setReadIds(new Set(next));
   };
 
   const handleDismissUrgent = (id: string) => {
