@@ -132,14 +132,15 @@ export const NoticeCenter: React.FC<NoticeCenterProps> = ({
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const profileKey = userRoles[0] ?? "default";
+  const [prevProfileKey, setPrevProfileKey] = useState<string>(profileKey);
   const [readIds, setReadIds] = useState<Set<string>>(() => new Set(getReadAvisoIds(profileKey)));
+  if (prevProfileKey !== profileKey) {
+    setPrevProfileKey(profileKey);
+    setReadIds(new Set(getReadAvisoIds(profileKey)));
+  }
   const [dismissedUrgentIds, setDismissedUrgentIds] = useState<Set<string>>(() => new Set());
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [reloadNonce, setReloadNonce] = useState<number>(0);
-
-  useEffect(() => {
-    setReadIds(new Set(getReadAvisoIds(profileKey)));
-  }, [profileKey]);
 
   // Estado del formulario manual (solo visible para club_admin / communications_staff en v1)
   const canCreate = useMemo(

@@ -115,7 +115,7 @@ export function ModuleLayout({
           data-testid="demo-toggle"
           aria-expanded="false"
           aria-controls="g4-demo-bar"
-          aria-label="Abrir controles de demostración"
+          aria-label="Demo: abrir controles de demostración"
           onClick={() => setDemoOpen(true)}
         >
           <span aria-hidden="true">⚙️</span>
