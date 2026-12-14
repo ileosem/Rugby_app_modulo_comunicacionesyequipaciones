@@ -87,7 +87,7 @@ public sealed class HttpG2DeportivaClient(
         CancellationToken cancellationToken = default)
     {
         var token = await tokenProvider.GetAccessTokenAsync(Audience, Scope, cancellationToken);
-        var url = $"/api/v1/deportiva/actividades?fechaDesde={Uri.EscapeDataString(fechaDesde.ToString("O"))}&fechaHasta={Uri.EscapeDataString(fechaHasta.ToString("O"))}";
+        var url = $"/api/v1/deportiva/actividades?fechaDesde={Uri.EscapeDataString(fechaDesde.ToString("yyyy-MM-dd"))}&fechaHasta={Uri.EscapeDataString(fechaHasta.ToString("yyyy-MM-dd"))}";
         using var req = new HttpRequestMessage(HttpMethod.Get, url);
         req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
