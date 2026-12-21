@@ -17,7 +17,7 @@ export interface G4OidcConfig {
 }
 
 export function buildG4OidcConfig(env: Record<string, string | undefined> = {}): G4OidcConfig {
-  const origin = env.VITE_APP_ORIGIN || "https://localhost:5173";
+  const origin = env.VITE_APP_ORIGIN || (typeof window !== "undefined" ? window.location.origin : "https://localhost:5173");
   const authority = env.VITE_OIDC_AUTHORITY || "https://localhost:7180";
 
   return {

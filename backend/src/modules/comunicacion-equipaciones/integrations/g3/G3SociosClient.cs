@@ -49,7 +49,13 @@ public sealed record G3DueNotificationStatusResponse(
 public sealed record G3DueNotificationCandidate(
     [property: JsonPropertyName("dueId")] string DueId,
     [property: JsonPropertyName("userId")] string UserId,
-    [property: JsonPropertyName("dueAt")] DateTimeOffset DueAt);
+    [property: JsonPropertyName("dueAt")] DateTimeOffset DueAt,
+    [property: JsonPropertyName("status")] string? Status = null,
+    [property: JsonPropertyName("amount")] decimal? Amount = null,
+    [property: JsonPropertyName("currency")] string? Currency = null);
+
+public sealed record G3NotificationCandidatesPage(
+    [property: JsonPropertyName("items")] IReadOnlyList<G3DueNotificationCandidate> Items);
 
 /// <summary>
 /// Cliente REST de G4 hacia G3 (Socios y Cuotas) usando g4-service (audiencia socios-api).
@@ -150,6 +156,7 @@ public sealed class HttpG3SociosClient(
         using var resp = await httpClient.SendAsync(req, cancellationToken);
         resp.EnsureSuccessStatusCode();
         var body = await resp.Content.ReadAsStringAsync(cancellationToken);
-        return JsonSerializer.Deserialize<List<G3DueNotificationCandidate>>(body) ?? [];
+        var page = JsonSerializer.Deserialize<G3NotificationCandidatesPage>(body);
+        return page?.Items ?? [];
     }
 }

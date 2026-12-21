@@ -58,13 +58,13 @@ public sealed class OAuthClientCredentialsTokenProvider(
             await discoveryResp.Content.ReadAsStringAsync(cancellationToken))
             ?? throw new InvalidOperationException("Discovery OIDC inválido.");
 
+        // OpenIddict en G1 deriva el claim 'aud' a partir del 'scope' (ID2195 rechaza 'audience' en client_credentials).
         var form = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             ["grant_type"] = "client_credentials",
             ["client_id"] = options.ClientId,
             ["client_secret"] = options.ClientSecret,
-            ["scope"] = scope,
-            ["audience"] = targetAudience
+            ["scope"] = scope
         });
 
         using var tokenResp = await httpClient.PostAsync(discovery.TokenEndpoint, form, cancellationToken);
