@@ -1,11 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { G1AuthCallback, G1AuthProvider, G1LogoutCallback } from '@g1/auth-react';
+import { G1AuthCallback, G1AuthProvider, G1LogoutCallback, useG1Auth } from '@g1/auth-react';
 import { buildG4OidcConfig } from './modules/comunicacion-equipaciones/auth/oidcConfig';
 import { ThemeProvider } from './shared/providers/ThemeProvider';
 import { ModuleLayout } from './modules/comunicacion-equipaciones/ui/ModuleLayout';
 import type { ViewportMode } from './modules/comunicacion-equipaciones/ui/ModuleLayout';
-import { apiClient, getDemoUserId } from './modules/comunicacion-equipaciones/api/apiClient';
+import { apiClient, getDemoUserId, setAuthToken } from './modules/comunicacion-equipaciones/api/apiClient';
 import type { DemoProfile, Equipacion } from './modules/comunicacion-equipaciones/api/apiClient';
 import { NewsList } from './modules/comunicacion-equipaciones/ui/NewsList';
 import { NewsDetail } from './modules/comunicacion-equipaciones/ui/NewsDetail';
@@ -359,10 +359,43 @@ function EquipacionesSection({ profile }: { profile: DemoProfile }) {
   );
 }
 
+function mapRolesToProfile(roles: string[]): DemoProfile {
+  const priority: Array<Exclude<DemoProfile, 'public'>> = [
+    'club_admin',
+    'communications_staff',
+    'kit_staff',
+    'coach',
+    'tutor',
+    'player'
+  ];
+  for (const role of priority) {
+    if (roles.includes(role)) return role;
+  }
+  return 'public';
+}
+
 function AppShell() {
+  const { status, identity, getAccessToken } = useG1Auth();
   const [view, setView] = useState<ViewportMode>(getInitialViewportMode);
-  const [profile, setProfile] = useState<DemoProfile>('public');
   const navigate = useNavigate();
+
+  const profile: DemoProfile =
+    status === 'authenticated' && identity ? mapRolesToProfile(identity.roles) : 'public';
+  const setProfile = useCallback(() => {}, []);
+
+  useEffect(() => {
+    let active = true;
+    if (status === 'authenticated') {
+      void getAccessToken().then((token) => {
+        if (active) setAuthToken(token);
+      });
+    } else {
+      setAuthToken(null);
+    }
+    return () => {
+      active = false;
+    };
+  }, [status, getAccessToken]);
 
   return (
     <Routes>

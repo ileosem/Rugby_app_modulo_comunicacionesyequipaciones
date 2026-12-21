@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { useTheme } from '../../../shared/providers/ThemeProvider';
-import type { ThemeMode } from '../../../shared/providers/ThemeProvider';
+import { useG1Auth } from '@g1/auth-react';
 import { ProtoIcon } from '../../../shared/design-system/Icons';
 import type { ProtoIconName } from '../../../shared/design-system/Icons';
 import { AVISOS_SYNC_EVENT, apiClient, getReadAvisoIds } from '../api/apiClient';
@@ -20,17 +19,6 @@ export interface ModuleLayoutProps {
   onProfileChange: (profile: DemoProfile) => void;
   children: ReactNode;
 }
-
-const THEME_MODES: ThemeMode[] = ['claro', 'oscuro', 'contraste', 'auto'];
-const PROFILES: DemoProfile[] = [
-  'public',
-  'player',
-  'tutor',
-  'coach',
-  'kit_staff',
-  'communications_staff',
-  'club_admin'
-];
 
 const MOBILE_NAV_ITEMS: Array<{ to: string; label: string; icon: ProtoIconName }> = [
   { to: '/inicio', label: 'Inicio', icon: 'home' },
@@ -56,15 +44,12 @@ export function ModuleLayout({
   title,
   subtitle,
   view,
-  onViewChange,
   profile,
-  onProfileChange,
   children
 }: ModuleLayoutProps) {
-  const { mode, resolvedMode, setMode, resetTheme } = useTheme();
+  const { status, identity, login, logout } = useG1Auth();
   const navigate = useNavigate();
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [demoOpen, setDemoOpen] = useState(false);
   const [avisos, setAvisos] = useState<Aviso[]>([]);
   const [readIds, setReadIds] = useState<string[]>(() => getReadAvisoIds(profile));
 
@@ -105,112 +90,11 @@ export function ModuleLayout({
   const unreadCount = avisos.filter((a) => !readIds.includes(a.id)).length;
   const isMobileOnlyProfile = profile === 'public' || profile === 'player' || profile === 'tutor';
   const effectiveView: ViewportMode = view === 'pc' && isMobileOnlyProfile ? 'movil' : view;
+  const isAuthenticated = status === 'authenticated';
+  const displayLabel = identity?.displayName || es.demo.profiles[profile];
 
   return (
     <>
-      {!demoOpen ? (
-        <button
-          type="button"
-          className="demo-toggle"
-          data-testid="demo-toggle"
-          aria-expanded="false"
-          aria-controls="g4-demo-bar"
-          aria-label="Demo: abrir controles de demostración"
-          onClick={() => setDemoOpen(true)}
-        >
-          <span aria-hidden="true">⚙️</span>
-          <span>Demo</span>
-        </button>
-      ) : (
-      <div id="g4-demo-bar" className="demo" role="region" aria-label={es.demo.tag}>
-        <span className="tag">{es.demo.tag}</span>
-
-        <div className="seg" role="radiogroup" aria-label={es.demo.viewLabel}>
-          <label>
-            <input
-              type="radio"
-              name="g4-vista"
-              value="movil"
-              checked={effectiveView === 'movil'}
-              onChange={() => onViewChange('movil')}
-            />
-            <span>{es.demo.viewMobile}</span>
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="g4-vista"
-              value="pc"
-              checked={effectiveView === 'pc'}
-              onChange={() => {
-                onViewChange('pc');
-                if (isMobileOnlyProfile) {
-                  onProfileChange('club_admin');
-                }
-              }}
-            />
-            <span>{es.demo.viewDesktop}</span>
-          </label>
-        </div>
-
-        <div className="field">
-          <label htmlFor="g4-profile-select">{es.demo.profileLabel}</label>
-          <select
-            id="g4-profile-select"
-            className="input"
-            value={profile}
-            onChange={(e) => {
-              const nextProfile = e.target.value as DemoProfile;
-              onProfileChange(nextProfile);
-              if (nextProfile === 'public' || nextProfile === 'player' || nextProfile === 'tutor') {
-                onViewChange('movil');
-              }
-            }}
-          >
-            {PROFILES.map((p) => (
-              <option key={p} value={p}>
-                {es.demo.profiles[p]}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="field">
-          <label htmlFor="g4-theme-select">{es.demo.themeLabel}</label>
-          <select
-            id="g4-theme-select"
-            className="input"
-            value={mode}
-            onChange={(e) => setMode(e.target.value as ThemeMode)}
-          >
-            {THEME_MODES.map((m) => (
-              <option key={m} value={m}>
-                {es.themes[m]}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <button type="button" className="btn btn--outline btn--sm" onClick={resetTheme}>
-          {es.demo.resetTheme}
-        </button>
-
-        <span className="hint">
-          {es.demo.hint} ({es.themes[mode]}
-          {mode === 'auto' ? ` → ${es.themes[resolvedMode]}` : ''})
-        </span>
-
-        <button
-          type="button"
-          className="btn btn--outline btn--sm"
-          aria-label="Cerrar controles de demostración"
-          onClick={() => setDemoOpen(false)}
-        >
-          ✕ Cerrar
-        </button>
-      </div>
-      )}
-
       {effectiveView === 'movil' ? (
         <div className="stage-m">
           <div className="phone">
@@ -220,6 +104,16 @@ export function ModuleLayout({
                 <h1>{title}</h1>
                 <div className="sub">{subtitle ?? es.club.name}</div>
               </div>
+              <button
+                type="button"
+                className="btn btn--outline btn--sm"
+                onClick={() => {
+                  if (isAuthenticated) void logout();
+                  else void login();
+                }}
+              >
+                {isAuthenticated ? 'Salir' : 'Entrar'}
+              </button>
               <button
                 type="button"
                 className="icon-btn"
@@ -352,8 +246,8 @@ export function ModuleLayout({
             ))}
 
             <div className="foot">
-              {es.demo.profileLabel}:<br />
-              <b>{es.demo.profiles[profile]}</b>
+              Sesión:<br />
+              <b>{displayLabel}</b>
             </div>
           </aside>
 
@@ -362,7 +256,19 @@ export function ModuleLayout({
               <div className="crumb">
                 <span className="muted">{es.club.moduleTitle}</span> › <b>{title}</b>
               </div>
-              <span className="badge badge--info">{es.demo.profiles[profile]}</span>
+              <div className="row">
+                <span className="badge badge--info">{displayLabel}</span>
+                <button
+                  type="button"
+                  className="btn btn--outline btn--sm"
+                  onClick={() => {
+                    if (isAuthenticated) void logout();
+                    else void login();
+                  }}
+                >
+                  {isAuthenticated ? 'Cerrar sesión' : 'Iniciar sesión'}
+                </button>
+              </div>
             </div>
 
             <main id="g4-main-content" className="pc-content" tabIndex={-1}>
