@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useG1Auth } from '@g1/auth-react';
 import { useTheme } from '../../../shared/providers/ThemeProvider';
 import type { ThemeMode } from '../../../shared/providers/ThemeProvider';
-import { loginWithAccountSelection } from '../auth/g1Login';
+import { loginWithAccountSelection, logoutFromG1 } from '../auth/g1Login';
 import es from '../i18n/es.json';
 
 interface G2ActividadItem {
@@ -278,7 +278,7 @@ function getInitials(name: string): string {
 const THEME_MODES: ThemeMode[] = ['claro', 'oscuro', 'contraste', 'auto'];
 
 export function PerfilG1View({ isAdmin = false, roles = [] }: { isAdmin?: boolean; roles?: string[] }) {
-  const { status, identity, logout } = useG1Auth();
+  const { status, identity } = useG1Auth();
   const { mode, setMode } = useTheme();
   const isAuthenticated = status === 'authenticated';
   const displayName = identity?.displayName || 'Visitante público';
@@ -293,7 +293,7 @@ export function PerfilG1View({ isAdmin = false, roles = [] }: { isAdmin?: boolea
 
   const handleLogout = async () => {
     try {
-      await logout();
+      await logoutFromG1();
     } catch {
       sessionStorage.clear();
       window.location.assign('/inicio');

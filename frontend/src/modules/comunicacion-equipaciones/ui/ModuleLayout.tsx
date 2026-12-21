@@ -6,7 +6,7 @@ import { ProtoIcon } from '../../../shared/design-system/Icons';
 import type { ProtoIconName } from '../../../shared/design-system/Icons';
 import { AVISOS_SYNC_EVENT, apiClient, getReadAvisoIds } from '../api/apiClient';
 import type { Aviso, DemoProfile } from '../api/apiClient';
-import { loginWithAccountSelection } from '../auth/g1Login';
+import { loginWithAccountSelection, logoutFromG1 } from '../auth/g1Login';
 import es from '../i18n/es.json';
 
 export type ViewportMode = 'movil' | 'pc';
@@ -48,7 +48,7 @@ export function ModuleLayout({
   profile,
   children
 }: ModuleLayoutProps) {
-  const { status, identity, logout } = useG1Auth();
+  const { status, identity } = useG1Auth();
   const navigate = useNavigate();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [avisos, setAvisos] = useState<Aviso[]>([]);
@@ -96,7 +96,7 @@ export function ModuleLayout({
 
   const handleLogout = async () => {
     try {
-      await logout();
+      await logoutFromG1();
     } catch {
       sessionStorage.clear();
       window.location.assign('/inicio');
