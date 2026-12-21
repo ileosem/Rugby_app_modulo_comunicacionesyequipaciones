@@ -94,7 +94,18 @@ public sealed class HttpG2DeportivaClient(
         using var resp = await httpClient.SendAsync(req, cancellationToken);
         resp.EnsureSuccessStatusCode();
         var body = await resp.Content.ReadAsStringAsync(cancellationToken);
-        return JsonSerializer.Deserialize<List<G2ActividadSummary>>(body) ?? [];
+        var trimmed = body.TrimStart();
+        if (trimmed.StartsWith('['))
+        {
+            return JsonSerializer.Deserialize<List<G2ActividadSummary>>(body) ?? [];
+        }
+
+        using var doc = JsonDocument.Parse(body);
+        if (doc.RootElement.TryGetProperty("activities", out var arr) && arr.ValueKind == JsonValueKind.Array)
+        {
+            return JsonSerializer.Deserialize<List<G2ActividadSummary>>(arr.GetRawText()) ?? [];
+        }
+        return [];
     }
 
     public async Task<G2EventsFeedResult> GetIntegrationEventsAsync(

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ProtoIcon } from '../../../shared/design-system/Icons';
 import { apiClient } from '../api/apiClient';
-import type { Aviso, DemoProfile } from '../api/apiClient';
+import type { Aviso, DemoProfile, Noticia } from '../api/apiClient';
 import type { ViewportMode } from './ModuleLayout';
 
 interface HomeInicioProps {
@@ -11,6 +11,7 @@ interface HomeInicioProps {
 }
 
 export function HomeInicio({ profile, view }: HomeInicioProps) {
+  const [latestNoticia, setLatestNoticia] = useState<Noticia | null>(null);
   const [latestAviso, setLatestAviso] = useState<Aviso | null>(null);
   const [counts, setCounts] = useState({ noticias: 0, avisos: 0 });
 
@@ -26,6 +27,7 @@ export function HomeInicio({ profile, view }: HomeInicioProps) {
         const published = noticiasRes.items.filter((n) => n.publicada);
         const avisos = avisosRes?.items ?? [];
         const important = avisos.find((a) => a.prioridad === 'importante') ?? avisos[0] ?? null;
+        setLatestNoticia(published[0] ?? null);
         setLatestAviso(important);
         setCounts({
           noticias: published.length,
@@ -41,49 +43,67 @@ export function HomeInicio({ profile, view }: HomeInicioProps) {
     };
   }, [profile]);
 
+  const canManageNews = profile === 'club_admin' || profile === 'communications_staff';
+
   return (
     <div className="stack">
-      {/* Bloque 1 del prototipo: Próxima convocatoria (G2 — solo vista de referencia) */}
-      <section className="card card--key" aria-label="Próxima convocatoria">
+      {/* Bloque 1: Última noticia destacada del club (gestionada desde Administración / Noticias) */}
+      <section className="card card--key" aria-label="Noticia destacada del club">
         <div className="card-h">
-          <h2>Próxima convocatoria</h2>
-          <span className="badge">Entreno</span>
+          <h2>Última noticia</h2>
+          <span className="badge badge--info">
+            {latestNoticia ? latestNoticia.categoria.toUpperCase() : 'CLUB'}
+          </span>
         </div>
-        <div className="row row--nw">
-          <div className="date" aria-hidden="true">
-            <b>24</b>
-            <span>NOV</span>
+        {latestNoticia ? (
+          <>
+            {latestNoticia.imagenUrl && (
+              <img
+                src={latestNoticia.imagenUrl}
+                alt={latestNoticia.titulo}
+                style={{
+                  width: '100%',
+                  maxHeight: 170,
+                  objectFit: 'cover',
+                  borderRadius: 10
+                }}
+              />
+            )}
+            <div className="stack" style={{ gap: 4 }}>
+              <div className="strong">{latestNoticia.titulo}</div>
+              <div className="muted small">
+                {new Date(latestNoticia.fechaPublicacion).toLocaleDateString('es-ES', {
+                  day: '2-digit',
+                  month: 'long',
+                  year: 'numeric'
+                })}
+              </div>
+              <p className="muted" style={{ margin: 0 }}>
+                {latestNoticia.resumen}
+              </p>
+            </div>
+            <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
+              <Link to={`/noticias/${latestNoticia.id}`} className="btn btn--primary btn--sm">
+                Ver detalle
+              </Link>
+              <Link to="/noticias" className="btn btn--outline btn--sm">
+                Todas las noticias ({counts.noticias})
+              </Link>
+              {canManageNews && (
+                <Link to="/noticias" className="btn btn--link btn--sm">
+                  Editar desde Administración
+                </Link>
+              )}
+            </div>
+          </>
+        ) : (
+          <div className="stack">
+            <p className="muted">Consulta la actualidad, actos y novedades del València Rugby Club.</p>
+            <Link to="/noticias" className="btn btn--outline btn--sm">
+              Ir a Noticias
+            </Link>
           </div>
-          <div className="grow">
-            <div className="strong">Entrenamiento</div>
-            <div className="muted small">mar 24 nov · 20:00 · Polideportivo municipal · Campo 1</div>
-            <div className="muted small">Rugby 7 · Senior · Equipo A</div>
-          </div>
-        </div>
-        <div className="ans" role="group" aria-label="Tu respuesta (módulo G2)">
-          <button type="button" className="btn btn--outline" disabled>
-            <ProtoIcon name="check" />
-            Voy
-          </button>
-          <button type="button" className="btn btn--outline" disabled>
-            <ProtoIcon name="x" />
-            No voy
-          </button>
-          <button type="button" className="btn btn--outline" disabled>
-            <ProtoIcon name="alert" />
-            Lesionado
-          </button>
-        </div>
-        <div className="alert alert--info" role="status">
-          <ProtoIcon name="info" />
-          <div className="tx">
-            <strong>Convocatoria gestionada por G2</strong>
-            <span>La confirmación de asistencia y convocatorias pertenece al módulo G2 (Gestión Deportiva).</span>
-          </div>
-        </div>
-        <Link to="/calendario" className="btn btn--link">
-          Ver detalle de la convocatoria
-        </Link>
+        )}
       </section>
 
       {/* Bloque 2 del prototipo: Aviso importante (G4 funcional) */}

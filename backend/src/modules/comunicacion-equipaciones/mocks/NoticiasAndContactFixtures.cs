@@ -28,7 +28,7 @@ public static class NoticiasAndContactFixtures
             autorUserId: "usr_01HXADMIN",
             publicada: true,
             ahora: BaseTime,
-            imagenUrl: null,
+            imagenUrl: "/images/noticias/puertas-abiertas.jpg",
             cta: new NoticiaCta(
                 Texto: "Quiero unirme",
                 Url: "/quiero-unirme",
@@ -44,7 +44,7 @@ public static class NoticiasAndContactFixtures
             autorUserId: "usr_01HXADMIN",
             publicada: true,
             ahora: BaseTime.AddDays(1).AddHours(1),
-            imagenUrl: null,
+            imagenUrl: "/images/noticias/escuela-base.jpg",
             cta: null),
 
         Noticia.Crear(
@@ -57,7 +57,7 @@ public static class NoticiasAndContactFixtures
             autorUserId: "usr_01HXADMIN",
             publicada: true,
             ahora: BaseTime.AddDays(2).AddHours(2),
-            imagenUrl: null,
+            imagenUrl: "/images/noticias/liga-senior.jpg",
             cta: null),
 
         Noticia.Crear(
@@ -70,7 +70,7 @@ public static class NoticiasAndContactFixtures
             autorUserId: "usr_01HXADMIN",
             publicada: true,
             ahora: BaseTime.AddDays(3),
-            imagenUrl: null,
+            imagenUrl: "/images/noticias/acto-club.jpg",
             cta: new NoticiaCta(
                 Texto: "Quiero unirme",
                 Url: "/quiero-unirme",

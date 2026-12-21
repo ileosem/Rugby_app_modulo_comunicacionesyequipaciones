@@ -224,7 +224,11 @@ public sealed class JwtTokenValidator(
             return new(false, FailureReason: JwtValidationFailureReason.MissingSubject, ErrorDetail: "El token no contiene el claim 'sub'.");
         }
 
-        var roles = ExtractStringOrArray(payloadDoc, "roles");
+        var roles = ExtractStringOrArray(payloadDoc, "roles")
+            .Concat(ExtractStringOrArray(payloadDoc, "role"))
+            .Concat(ExtractStringOrArray(payloadDoc, "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"))
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
         var permissions = ExtractStringOrArray(payloadDoc, "permissions");
 
         return new(

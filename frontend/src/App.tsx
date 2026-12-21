@@ -17,7 +17,11 @@ import { EquipmentView } from './modules/comunicacion-equipaciones/ui/EquipmentV
 import { IncidentForm } from './modules/comunicacion-equipaciones/ui/IncidentForm';
 import { IncidentReview } from './modules/comunicacion-equipaciones/ui/IncidentReview';
 import { HomeInicio } from './modules/comunicacion-equipaciones/ui/HomeInicio';
-import { ExternalModulePlaceholder } from './modules/comunicacion-equipaciones/ui/ExternalModulePlaceholder';
+import {
+  CalendarioG2View,
+  CuotasG3View,
+  PerfilG1View
+} from './modules/comunicacion-equipaciones/ui/ExternalModulesView';
 import es from './modules/comunicacion-equipaciones/i18n/es.json';
 
 function getInitialViewportMode(): ViewportMode {
@@ -266,7 +270,15 @@ function AvisosSection({ profile, view }: { profile: DemoProfile; view: Viewport
   );
 }
 
-function EquipacionesSection({ profile }: { profile: DemoProfile }) {
+function EquipacionesSection({
+  profile,
+  isAuthenticated,
+  roles,
+}: {
+  profile: DemoProfile;
+  isAuthenticated?: boolean;
+  roles?: string[];
+}) {
   const canReport = profile === 'player' || profile === 'tutor' || profile === 'coach';
   const canReview = profile === 'kit_staff' || profile === 'club_admin';
 
@@ -291,8 +303,16 @@ function EquipacionesSection({ profile }: { profile: DemoProfile }) {
     return (
       <section className="alert alert--warn" role="alert" aria-label={es.nav.equipaciones}>
         <div className="tx">
-          <h2>{es.equipment.authRequiredTitle}</h2>
-          <span>{es.equipment.authRequiredDescription}</span>
+          <h2>
+            {isAuthenticated
+              ? 'Tu perfil actual no tiene equipaciones asignadas'
+              : es.equipment.authRequiredTitle}
+          </h2>
+          <span>
+            {isAuthenticated
+              ? `Has iniciado sesión (${roles?.join(', ') || 'sin rol deportivo'}). Para ver equipaciones o avisos deportivos, prueba con un perfil como coach.ana o tutor.familiar.`
+              : es.equipment.authRequiredDescription}
+          </span>
         </div>
       </section>
     );
@@ -359,7 +379,37 @@ function EquipacionesSection({ profile }: { profile: DemoProfile }) {
   );
 }
 
-function mapRolesToProfile(roles: string[]): DemoProfile {
+function extractTokenRoles(token: string | null): string[] {
+  if (!token) return [];
+  try {
+    const payload = token.split('.')[1] ?? '';
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(payload.length / 4) * 4, '=');
+    const json = JSON.parse(atob(base64)) as Record<string, unknown>;
+    const raw =
+      json.roles ??
+      json.role ??
+      json['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+    if (Array.isArray(raw)) return raw.filter((v): v is string => typeof v === 'string');
+    if (typeof raw === 'string') return [raw];
+  } catch {
+    return [];
+  }
+  return [];
+}
+
+function inferRoleFromUserId(userId?: string): DemoProfile {
+  if (!userId) return 'public';
+  const id = userId.toLowerCase();
+  if (id.includes('club_admin') || id.includes('admin')) return 'club_admin';
+  if (id.includes('communications') || id.includes('comunicacion')) return 'communications_staff';
+  if (id.includes('kit_staff') || id.includes('material')) return 'kit_staff';
+  if (id.includes('coach')) return 'coach';
+  if (id.includes('tutor')) return 'tutor';
+  if (id.includes('player') || id.includes('jugador')) return 'player';
+  return 'public';
+}
+
+function mapRolesToProfile(roles: string[], userId?: string): DemoProfile {
   const priority: Array<Exclude<DemoProfile, 'public'>> = [
     'club_admin',
     'communications_staff',
@@ -371,23 +421,34 @@ function mapRolesToProfile(roles: string[]): DemoProfile {
   for (const role of priority) {
     if (roles.includes(role)) return role;
   }
-  return 'public';
+  return inferRoleFromUserId(userId);
 }
 
 function AppShell() {
   const { status, identity, getAccessToken } = useG1Auth();
   const [view, setView] = useState<ViewportMode>(getInitialViewportMode);
+  const [tokenRoles, setTokenRoles] = useState<string[]>([]);
   const navigate = useNavigate();
 
+  const mergedRoles =
+    status === 'authenticated'
+      ? Array.from(new Set([...(identity?.roles ?? []), ...tokenRoles]))
+      : [];
   const profile: DemoProfile =
-    status === 'authenticated' && identity ? mapRolesToProfile(identity.roles) : 'public';
+    status === 'authenticated' ? mapRolesToProfile(mergedRoles, identity?.userId) : 'public';
+  const greetingName =
+    status === 'authenticated'
+      ? identity?.displayName || mergedRoles[0] || es.demo.profiles[profile]
+      : es.demo.profiles[profile];
   const setProfile = useCallback(() => {}, []);
 
   useEffect(() => {
     let active = true;
     if (status === 'authenticated') {
       void getAccessToken().then((token) => {
-        if (active) setAuthToken(token);
+        if (!active) return;
+        setAuthToken(token);
+        setTokenRoles(extractTokenRoles(token));
       });
     } else {
       setAuthToken(null);
@@ -412,7 +473,7 @@ function AppShell() {
         element={
           <ModuleLayout
             title={es.club.name}
-            subtitle={`Hola, ${es.demo.profiles[profile]}`}
+            subtitle={`Hola, ${greetingName}`}
             view={view}
             onViewChange={setView}
             profile={profile}
@@ -433,12 +494,7 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <ExternalModulePlaceholder
-              sectionTitle="Calendario y convocatorias"
-              ownerGroup="G2"
-              ownerName="Gestión Deportiva"
-              description="Consulta de entrenamientos, partidos, convocatorias y confirmación de asistencia."
-            />
+            <CalendarioG2View mode="calendario" />
           </ModuleLayout>
         }
       />
@@ -453,12 +509,7 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <ExternalModulePlaceholder
-              sectionTitle="Cuotas y federación"
-              ownerGroup="G3"
-              ownerName="Socios y Cuotas"
-              description="Consulta de estado de cuotas, recibos, pagos y licencia federativa."
-            />
+            <CuotasG3View section="cuotas" />
           </ModuleLayout>
         }
       />
@@ -473,12 +524,7 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <ExternalModulePlaceholder
-              sectionTitle="Mi perfil y acceso"
-              ownerGroup="G1"
-              ownerName="Identidad y Acceso"
-              description="Datos personales, vínculo tutor-menor, preferencias de contacto e inicio/cierre de sesión."
-            />
+            <PerfilG1View roles={mergedRoles} />
           </ModuleLayout>
         }
       />
@@ -493,12 +539,7 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <ExternalModulePlaceholder
-              sectionTitle="Equipos y plantillas"
-              ownerGroup="G2"
-              ownerName="Gestión Deportiva"
-              description="Gestión de plantillas, categorías deportivas, asistencia y convocatorias."
-            />
+            <CalendarioG2View mode="equipos" />
           </ModuleLayout>
         }
       />
@@ -513,12 +554,7 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <ExternalModulePlaceholder
-              sectionTitle="Socios y patrocinadores"
-              ownerGroup="G3"
-              ownerName="Socios y Cuotas"
-              description="Altas de socios, renovaciones y gestión de patrocinadores."
-            />
+            <CuotasG3View section="socios" />
           </ModuleLayout>
         }
       />
@@ -533,12 +569,7 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <ExternalModulePlaceholder
-              sectionTitle="Tienda y beneficios"
-              ownerGroup="G3"
-              ownerName="Socios y Cuotas"
-              description="Catálogo de tienda del club, beneficios para socios y control de stock."
-            />
+            <CuotasG3View section="tienda" />
           </ModuleLayout>
         }
       />
@@ -553,12 +584,7 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <ExternalModulePlaceholder
-              sectionTitle="Operaciones y facturación"
-              ownerGroup="G3"
-              ownerName="Socios y Cuotas"
-              description="Facturación, remesas, cobros y movimientos económicos."
-            />
+            <CuotasG3View section="operaciones" />
           </ModuleLayout>
         }
       />
@@ -573,12 +599,7 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <ExternalModulePlaceholder
-              sectionTitle="Instalaciones"
-              ownerGroup="G2"
-              ownerName="Gestión Deportiva"
-              description="Campos, reservas de franjas horarias y disponibilidad de instalaciones."
-            />
+            <CalendarioG2View mode="instalaciones" />
           </ModuleLayout>
         }
       />
@@ -593,12 +614,7 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <ExternalModulePlaceholder
-              sectionTitle="Administración del club"
-              ownerGroup="G1"
-              ownerName="Identidad y Acceso"
-              description="Gestión de usuarios, roles, permisos y configuración institucional del club."
-            />
+            <PerfilG1View isAdmin roles={mergedRoles} />
           </ModuleLayout>
         }
       />
@@ -673,7 +689,11 @@ function AppShell() {
             profile={profile}
             onProfileChange={setProfile}
           >
-            <EquipacionesSection profile={profile} />
+            <EquipacionesSection
+              profile={profile}
+              isAuthenticated={status === 'authenticated'}
+              roles={mergedRoles}
+            />
           </ModuleLayout>
         }
       />

@@ -6,6 +6,7 @@ import { ProtoIcon } from '../../../shared/design-system/Icons';
 import type { ProtoIconName } from '../../../shared/design-system/Icons';
 import { AVISOS_SYNC_EVENT, apiClient, getReadAvisoIds } from '../api/apiClient';
 import type { Aviso, DemoProfile } from '../api/apiClient';
+import { loginWithAccountSelection } from '../auth/g1Login';
 import es from '../i18n/es.json';
 
 export type ViewportMode = 'movil' | 'pc';
@@ -47,7 +48,7 @@ export function ModuleLayout({
   profile,
   children
 }: ModuleLayoutProps) {
-  const { status, identity, login, logout } = useG1Auth();
+  const { status, identity, logout } = useG1Auth();
   const navigate = useNavigate();
   const [sheetOpen, setSheetOpen] = useState(false);
   const [avisos, setAvisos] = useState<Aviso[]>([]);
@@ -93,6 +94,15 @@ export function ModuleLayout({
   const isAuthenticated = status === 'authenticated';
   const displayLabel = identity?.displayName || es.demo.profiles[profile];
 
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch {
+      sessionStorage.clear();
+      window.location.assign('/inicio');
+    }
+  };
+
   return (
     <>
       {effectiveView === 'movil' ? (
@@ -108,8 +118,8 @@ export function ModuleLayout({
                 type="button"
                 className="btn btn--outline btn--sm"
                 onClick={() => {
-                  if (isAuthenticated) void logout();
-                  else void login();
+                  if (isAuthenticated) void handleLogout();
+                  else void loginWithAccountSelection();
                 }}
               >
                 {isAuthenticated ? 'Salir' : 'Entrar'}
@@ -262,8 +272,8 @@ export function ModuleLayout({
                   type="button"
                   className="btn btn--outline btn--sm"
                   onClick={() => {
-                    if (isAuthenticated) void logout();
-                    else void login();
+                    if (isAuthenticated) void handleLogout();
+                    else void loginWithAccountSelection();
                   }}
                 >
                   {isAuthenticated ? 'Cerrar sesión' : 'Iniciar sesión'}

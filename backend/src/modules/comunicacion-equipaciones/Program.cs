@@ -1,5 +1,6 @@
 using ComunicacionEquipaciones.Api.Api.Avisos;
 using ComunicacionEquipaciones.Api.Api.Errors;
+using ComunicacionEquipaciones.Api.Api.Externos;
 using ComunicacionEquipaciones.Api.Api.Incidencias;
 using ComunicacionEquipaciones.Api.Api.Noticias;
 using ComunicacionEquipaciones.Api.Api.SolicitudesContacto;
@@ -118,7 +119,7 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<ComunicacionEquipacionesDbContext>();
     db.Database.EnsureCreated();
 
-    if (app.Environment.IsDevelopment())
+    if (!app.Environment.IsEnvironment("Testing"))
     {
         if (!db.Avisos.Any())
         {
@@ -151,6 +152,20 @@ using (var scope = app.Services.CreateScope())
         }
 
         db.SaveChanges();
+
+        var defaultNewsImages = new Dictionary<string, string>
+        {
+            ["not-001"] = "/images/noticias/puertas-abiertas.jpg",
+            ["not-002"] = "/images/noticias/escuela-base.jpg",
+            ["not-003"] = "/images/noticias/liga-senior.jpg",
+            ["not-004"] = "/images/noticias/acto-club.jpg"
+        };
+        foreach (var (newsId, imgPath) in defaultNewsImages)
+        {
+            db.Noticias
+                .Where(n => n.Id == newsId && n.ImagenUrl == null)
+                .ExecuteUpdate(s => s.SetProperty(n => n.ImagenUrl, imgPath));
+        }
     }
 }
 
@@ -177,6 +192,7 @@ app.MapNoticiasEndpoints();
 app.MapSolicitudesContactoEndpoints();
 app.MapEquipacionesEndpoints();
 app.MapIncidenciasEndpoints();
+app.MapExternosEndpoints();
 
 if (File.Exists(Path.Combine(app.Environment.ContentRootPath, "wwwroot", "index.html")))
 {
